@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v3.4)</title>
+  <title>Marlon’s Organ — private bench book (v4.0)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <style>
     :root {
       --alabaster: #F3EEE6; --parchment: #E8E0D4; --surface: #FBF8F2; --surface-soft: rgba(251, 248, 242, 0.94);
@@ -734,6 +734,121 @@
     .accord-parts { margin-top: 12px; padding: 10px 12px; background: var(--amberlight); border: 1px solid var(--hairline); border-radius: 4px; } .accord-parts.hidden { display: none; }
     .accord-parts ul { list-style: none; margin: 8px 0 0; padding: 0; } .accord-parts li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 12.5px; border-top: 1px solid var(--hairline); }
     .bottle-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    /* ===== v4.0 look: frosted glass over a soft sage, cream and lavender light ===== */
+    :root {
+      --alabaster: #FBFCFE; --parchment: rgba(76, 92, 140, 0.075); --surface: rgba(255, 255, 255, 0.72); --surface-soft: rgba(255, 255, 255, 0.8); --hairline: rgba(62, 76, 118, 0.15);
+      --charcoal: #11141D; --slateink: #474E63; --amberlab: #0B57D0; --amberlight: rgba(20, 106, 240, 0.10); --botanical: #14603F; --botanical-soft: rgba(63, 186, 141, 0.18); --danger: #B3152B; --danger-soft: rgba(255, 92, 116, 0.15);
+      --warn: #8F4300; --warn-soft: rgba(255, 176, 116, 0.30); --warn-line: rgba(214, 120, 40, 0.38);
+      --glass: linear-gradient(155deg, rgba(255, 255, 255, 0.86), rgba(247, 249, 255, 0.70)); --glass-solid: rgba(251, 252, 255, 0.94); --bar: linear-gradient(180deg, rgba(255, 255, 255, 0.80), rgba(246, 249, 255, 0.66)); --glass-inner: rgba(255, 255, 255, 0.50); --glass-line: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 24px 60px -18px rgba(52, 66, 116, 0.30), 0 3px 12px rgba(52, 66, 116, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --field: rgba(255, 255, 255, 0.72); --field-shadow: inset 0 1px 3px rgba(52, 66, 116, 0.11); --pill: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(244, 247, 255, 0.78)); --pill-shadow: 0 2px 7px rgba(52, 66, 116, 0.15), inset 0 1px 0 #FFFFFF;
+      --blue: linear-gradient(180deg, #1F6EEA, #0A52D2); --blue-shadow: 0 7px 16px -5px rgba(13, 90, 224, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45); --peach: linear-gradient(180deg, #FFD9B8, #FFC4AE); --pink: linear-gradient(180deg, #FFB9CB, #FF9DB7); --on-warm: #4A1B12;
+      --seg-on: #FFFFFF; --row-on: rgba(255, 255, 255, 0.78); --row-hover: rgba(255, 255, 255, 0.46);
+      --top-ink: #8F4300; --top-bg: rgba(255, 186, 128, 0.36); --heart-ink: #A01C50; --heart-bg: rgba(255, 157, 190, 0.32); --base-ink: #4A3AA8; --base-bg: rgba(150, 140, 240, 0.26);
+      --seg-top: #F7A35C; --seg-heart: #F07AA2; --seg-base: #8B80E6;
+      --inst-bg: transparent; --inst-border: var(--hairline); --inst-divider: var(--hairline); --inst-text: #11141D; --inst-muted: #474E63; --inst-card-bg: rgba(255, 255, 255, 0.5); --inst-card-border: rgba(255, 255, 255, 0.8);
+      --inst-btn-bg: rgba(255, 255, 255, 0.8); --inst-btn-border: var(--hairline); --inst-btn-text: #2B3246; --inst-btn-hover-bg: #FFFFFF; --inst-btn-hover-text: #0B57D0;
+      --inst-cyan-text: #0B57D0; --inst-cyan-border: rgba(11, 87, 208, 0.28); --inst-cyan-bg: rgba(20, 106, 240, 0.09); --inst-amber-text: var(--warn); --inst-amber-border: var(--warn-line); --inst-amber-bg: var(--warn-soft);
+      --inst-viz-bg: #F4F6FC; --inst-viz-header: rgba(255, 255, 255, 0.55); --inst-overlay-bg: rgba(255, 255, 255, 0.82); --inst-overlay-border: rgba(255, 255, 255, 0.9); --inst-caption-title: #0B57D0; --inst-caption-desc: #333A4E;
+      --inst-track: rgba(62, 76, 118, 0.14); --inst-slider-thumb-bg: #1467EA; --inst-tip-bg: rgba(255, 255, 255, 0.96); --inst-tip-border: rgba(11, 87, 208, 0.4); --inst-matcher-bg: rgba(255, 255, 255, 0.55); --inst-matcher-item: rgba(255, 255, 255, 0.7); --inst-matcher-item-hover: #FFFFFF;
+      --page: #C9D3D6;
+      --light: linear-gradient(152deg, transparent 57.6%, rgba(255, 255, 255, 0.55) 59.2%, rgba(255, 249, 226, 0.30) 66%, transparent 78%), linear-gradient(136deg, transparent 65.6%, rgba(255, 246, 214, 0.75) 67.4%, rgba(255, 240, 200, 0.20) 82%), radial-gradient(70% 60% at 92% 4%, #FFF3CF 0%, rgba(255, 243, 207, 0) 72%), radial-gradient(60% 55% at 58% 104%, #F3CFDC 0%, rgba(243, 207, 220, 0) 70%), linear-gradient(168deg, #BDD2C8 0%, #CBD8D3 32%, #C6CCE2 68%, #B4BADA 100%);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; --font-serif: var(--font-sans); --font-mono: var(--font-sans);
+    }
+    body.dark-studio {
+      --alabaster: #0C1020; --parchment: rgba(190, 205, 255, 0.08); --surface: rgba(255, 255, 255, 0.075); --surface-soft: rgba(30, 37, 60, 0.9); --hairline: rgba(196, 208, 255, 0.14);
+      --charcoal: #F3F5FC; --slateink: #B3BCD4; --amberlab: #9CC2FF; --amberlight: rgba(110, 165, 255, 0.16); --botanical: #8CE0B6; --botanical-soft: rgba(74, 200, 150, 0.17); --danger: #FFA3AF; --danger-soft: rgba(255, 84, 110, 0.18);
+      --warn: #FFC68F; --warn-soft: rgba(255, 160, 90, 0.17); --warn-line: rgba(255, 176, 116, 0.36);
+      --glass: linear-gradient(155deg, rgba(50, 60, 95, 0.72), rgba(25, 31, 55, 0.74)); --glass-solid: rgba(32, 39, 64, 0.96); --bar: linear-gradient(180deg, rgba(48, 58, 92, 0.78), rgba(28, 35, 60, 0.74)); --dot: #7F8BAA; --glass-inner: rgba(255, 255, 255, 0.045); --glass-line: rgba(214, 224, 255, 0.17);
+      --glass-shadow: 0 26px 64px -18px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+      --field: rgba(8, 12, 26, 0.38); --field-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3); --pill: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.07)); --pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --blue: linear-gradient(180deg, #2A69DE, #1B50C2); --blue-shadow: 0 7px 18px -5px rgba(28, 92, 230, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.32); --peach: linear-gradient(180deg, #F9C9A4, #EFAD94); --pink: linear-gradient(180deg, #F7A8BE, #EC88A6);
+      --seg-on: rgba(255, 255, 255, 0.19); --row-on: rgba(255, 255, 255, 0.13); --row-hover: rgba(255, 255, 255, 0.06);
+      --top-ink: #FFC68F; --top-bg: rgba(255, 160, 90, 0.18); --heart-ink: #FFB0C8; --heart-bg: rgba(255, 120, 165, 0.18); --base-ink: #C6BEFF; --base-bg: rgba(150, 138, 255, 0.21);
+      --inst-text: #F3F5FC; --inst-muted: #B3BCD4; --inst-card-bg: rgba(255, 255, 255, 0.045); --inst-card-border: rgba(214, 224, 255, 0.1); --inst-btn-bg: rgba(255, 255, 255, 0.09); --inst-btn-text: #DCE3F6; --inst-btn-hover-bg: rgba(255, 255, 255, 0.17); --inst-btn-hover-text: #FFFFFF;
+      --inst-cyan-text: #9CC2FF; --inst-cyan-border: rgba(140, 184, 255, 0.36); --inst-cyan-bg: rgba(110, 165, 255, 0.15); --inst-viz-bg: #0D1222; --inst-viz-header: rgba(255, 255, 255, 0.05); --inst-overlay-bg: rgba(20, 26, 46, 0.8); --inst-overlay-border: rgba(214, 224, 255, 0.16); --inst-caption-title: #9CC2FF; --inst-caption-desc: #D5DCF0;
+      --inst-track: rgba(196, 208, 255, 0.17); --inst-slider-thumb-bg: #7FB0FF; --inst-slider-thumb-border: #161C30; --inst-tip-bg: rgba(32, 39, 64, 0.96); --inst-tip-border: rgba(140, 184, 255, 0.5); --inst-matcher-bg: rgba(255, 255, 255, 0.04); --inst-matcher-item: rgba(255, 255, 255, 0.06); --inst-matcher-item-hover: rgba(255, 255, 255, 0.12);
+      --page: #0E1322;
+      --light: linear-gradient(152deg, transparent 57.6%, rgba(255, 226, 196, 0.075) 59.2%, rgba(255, 226, 196, 0.02) 68%, transparent 78%), linear-gradient(136deg, transparent 65.6%, rgba(150, 170, 255, 0.10) 67.4%, transparent 84%), radial-gradient(60% 55% at 94% 0%, rgba(214, 150, 120, 0.36) 0%, transparent 70%), radial-gradient(60% 60% at 4% 0%, rgba(62, 128, 118, 0.50) 0%, transparent 72%), radial-gradient(70% 60% at 62% 106%, rgba(118, 96, 196, 0.50) 0%, transparent 72%), linear-gradient(168deg, #111B26, #12162B 60%, #1A1738);
+    }
+    body { background: var(--page); letter-spacing: -0.008em; } body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--light); pointer-events: none; }
+    .font-mono, input.font-mono, select.font-mono, .ws-table, .shelf-table { font-variant-numeric: tabular-nums; }
+    /* panes */
+    .detail-card, #organ-side, header .header-top, .blotter-inner { background: var(--glass); border: 1px solid var(--glass-line); border-radius: 26px; box-shadow: var(--glass-shadow); }
+    /* live blur only where content slides underneath: on the big panes it made scrolling three times slower, and the light behind them is already soft */
+    header .header-top, .blotter-inner { -webkit-backdrop-filter: blur(26px) saturate(1.5); backdrop-filter: blur(26px) saturate(1.5); }
+    /* the Organ's search row and list share one pane */
+    #organ-side { overflow: hidden; } #organ-side .filter-card { margin: 0; padding: 14px 14px 12px; background: none; border: none; border-bottom: 1px solid var(--hairline); border-radius: 0; } #organ-side .material-list { background: none; border: none; border-radius: 0; }
+    .bench-layout, .studio-layout, .formula-layout, .formula-trials-panel, .accord-library-panel { gap: 18px; } #formula-bench-view { gap: 16px !important; } main { padding-top: 20px; padding-bottom: 48px; }
+    .editor-section { padding: 18px 22px; } body .editor-top, body:not(.dark-studio) .editor-top { background: none; } .section-heading { font-size: 18px; }
+    /* floating top bar */
+    header { padding-top: 12px; background: none; border: none; -webkit-backdrop-filter: none; backdrop-filter: none; } header .header-top, .blotter-inner { width: calc(100% - 48px); max-width: calc(min(1680px, 98vw) - 48px); border-radius: 999px; } header .header-top { padding: 9px 12px 9px 14px; background: var(--bar); }
+    #rails { pointer-events: none; } .blotter-rail { padding-top: 8px; background: none; border: none; } .blotter-inner { padding: 5px 8px 5px 18px; background: var(--bar); pointer-events: auto; } .blotter-inner .due-chip, .blotter-inner .blotter-chip { background: none; border-color: transparent; box-shadow: none; } .blotter-label { font-size: 12px; letter-spacing: 0; text-transform: none; }
+    .brand-logo { border: 1px solid var(--glass-line); border-radius: 11px; background: var(--pill); box-shadow: var(--pill-shadow); }
+    .pop-panel, .v11-ac-menu, .modal-box, .ws-drag-ghost, #name-ac-menu { background: var(--glass-solid); border: 1px solid var(--glass-line); box-shadow: 0 24px 60px -12px rgba(20, 28, 62, 0.42), 0 2px 8px rgba(20, 28, 62, 0.10); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+    .pop-panel { padding: 7px; border-radius: 20px; } .pop-panel button { padding: 9px 12px; border-radius: 13px; } .v11-ac-menu { padding: 6px; border-radius: 20px; } .v11-ac-item { border-radius: 13px; } .modal-box { border-radius: 28px; } .ws-drag-ghost { border-radius: 14px; }
+    .modal-overlay { background: rgba(38, 46, 82, 0.34); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } body.dark-studio .modal-overlay { background: rgba(4, 6, 16, 0.58); }
+    /* cards inside a pane: one lighter layer, no second frame */
+    .obsidian-instrument { padding: 2px 0 0; border: none; background: none; border-radius: 0; } .wheel-folded.obsidian-instrument { padding: 0; } .obsidian-instrument .obs-title { font-size: 18px; }
+    .stage-card, .quick-dil-bar, .dilution-card, .kpi-box, .v11-ifra-box, .v11-frm-pyr-card, .shelf-drawer, .shelf-empty, .fold, .accord-scale-bar, .accord-state-note, .accord-csv-drop, .accord-csv-preview-item, .list-row, .compare-side, .lists-tabs, .metric-bars, .palette-box, .accord-viz-strip, .matcher-panel, .wheel-tools-bar, .shelf-recipe-strip, .v11-fw-paste-box, .accord-library-item { background: var(--glass-inner); border-radius: 18px; }
+    .wheel-tools-bar { padding: 8px 12px; border-color: transparent; } .viz-card { border-radius: 22px; } .viz-caption-overlay { border-radius: 14px; } .accord-mini-canvas-wrap { border-radius: 14px; } .matcher-item { border-radius: 12px; } .swatch-btn { border-radius: 9px; }
+    .shelf-recipe-strip.is-err { background: var(--danger-soft); } .kpi-box.kpi-accent { background: var(--amberlight); border-color: var(--inst-cyan-border); }
+    .table-container, .shelf-table-wrap, .accord-library-table-wrap { border-radius: 18px; background: var(--glass-inner); } .ws-table th, .shelf-table th, thead tr { background: var(--parchment); }
+    .accord-library-composition th { background: var(--glass-solid); }
+    .ws-table th, .shelf-table th, .accord-library-composition th, .kpi-box .field-label, .formula-group-inline-row label, .accord-meta-label, .v11-ac-section, .accord-tier-pill, .v11-pyr-badge, .source-pill, .wheel-tools-bar .font-mono { text-transform: none !important; letter-spacing: 0 !important; font-size: 11px !important; font-weight: 500 !important; } .accord-tier-pill, .v11-pyr-badge { font-weight: 600 !important; }
+    /* lists */
+    .material-list { padding: 8px; } .mat-item { position: relative; padding: 11px 10px; border-bottom-color: transparent; border-radius: 16px; } .mat-item + .mat-item::before { content: ''; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--hairline); opacity: 0.7; } .mat-item.selected::before, .mat-item.selected + .mat-item::before { display: none; } .mat-code { min-width: 31px; }
+    .mat-item:hover, .formula-child-row:hover, .accord-library-item:hover { background: var(--row-hover); } .mat-item.selected, .formula-child-row.selected, .accord-library-item.selected { background: var(--row-on); border-color: transparent; box-shadow: var(--pill-shadow); }
+    .formula-group-card { border-radius: 20px; background: var(--glass-inner); border-color: transparent; } .formula-group-card.has-selected { border-color: var(--inst-cyan-border); } .formula-group-hdr { padding: 11px 12px; background: none; } .formula-group-hdr:hover { background: var(--row-hover); } .formula-group-children { padding: 4px; }
+    /* same width for Expand and Collapse, so the list can't jump between the two clicks of a rename */
+    #btn-formula-expand-all { min-width: 68px; text-align: right; } #formula-stage-filters .btn-preset { padding: 6px 10px; }
+    #formula-list .formula-group-card.has-selected { border-color: transparent; } .trials-hint { flex: 1 0 100%; margin: 0; }
+    .formula-child-row { padding: 8px 10px 8px 14px; border-bottom: none; border-radius: 14px; } .formula-child-row.verdict-keep:not(.selected) { background: var(--botanical-soft); }
+    .ws-table tbody tr.ws-anchor-row { background: none; box-shadow: inset 3px 0 0 var(--amberlab); } .ws-table tbody tr.ws-active-row { background: var(--amberlight); } .accord-total-row td { background: var(--parchment); border-top-width: 1px; }
+    /* fields */
+    .select-field, .input-field, .textarea-field, .tbl-input, .tbl-select, .search-box input, .ws-search-inp, .lists-add-bar input, .formula-group-inp, .accord-scale-input, .obs-select, .v11-lon-input, .restock-bottles input, .grow-text > textarea, .formula-rename-input, .accord-library-composition input, .accord-library-composition select { background: var(--field) !important; border-color: var(--hairline) !important; border-radius: 13px !important; box-shadow: var(--field-shadow); }
+    select.select-field, select.tbl-select, select.obs-select { padding-left: 10px; } .search-box input, .ws-search-inp { border-radius: 999px !important; } .search-box input { padding: 0 15px; background: var(--field); } .ws-search-inp { padding-left: 30px !important; } .ws-search-icon { left: 12px; }
+    .ws-weigh-inp, .ws-dil-sel, .ws-share-wrap, .shelf-sel, .shelf-gram-inp, .shelf-note-inp { border-radius: 10px; }
+    body.dark-studio select { background-color: transparent; } body.dark-studio select option { background-color: #20273F; }
+    input::placeholder, textarea::placeholder { color: var(--slateink); opacity: 0.85; }
+    :is(button, input, select, textarea, summary, a, [tabindex]):focus-visible { outline: 2px solid #2B7DF7; outline-offset: 2px; } #edit-name:focus-visible, #formula-group-name:focus-visible { border-radius: 8px; } .input-field:focus, .select-field:focus, .textarea-field:focus, .search-box input:focus, .ws-search-inp:focus, .grow-text > textarea:focus { border-color: #2B7DF7 !important; }
+    /* buttons */
+    .btn-amber, .btn-dark, .btn-outline, .btn-preset, .obs-btn, .verdict-btn, .shelf-pill, .shelf-dilute-btn, .accord-fam-pill, .accord-export-btn, .accord-scale-apply, .accord-add-ing-btn, .v11-clear-filters-btn, .due-chip, .mix-chip, .blotter-chip, .dil-badge, .family-badge, .code-badge, .verdict-pill, .due-pill, .formula-dil-pill, .viz-badge, .tab-badge, .ifra-ok, .ifra-warn, .ifra-near, .ifra-neutral, .v11-lon-badge, .v11-ac-pill, .ws-ac-intrial, .accord-tag-chip, .shelf-neat-carrier { border-radius: 999px; }
+    .btn-amber, .btn-dark, .btn-preset.btn-dark, body.dark-studio .btn-amber, body.dark-studio .btn-dark { background: var(--blue); color: #FFFFFF; border-color: transparent; box-shadow: var(--blue-shadow); font-weight: 600; } :is(.btn-amber, .btn-dark):hover, body.dark-studio .btn-dark:hover { background: var(--blue); color: #FFFFFF; border-color: transparent; opacity: 1; filter: brightness(1.07); }
+    .btn-dark { padding: 7px 14px; } .btn-amber { padding: 9px 17px; } .btn-outline { padding: 8px 15px; }
+    #blind-mode-btn.active .status-dot { background: currentColor; } .blind-reveal-bar strong { color: var(--warn) !important; }
+    .status-dot { background: var(--dot, rgba(71, 78, 99, 0.42)); } .lists-add-bar button { border-radius: 999px; }
+    .timer-capsule .btn-dark, body.dark-studio .timer-capsule .btn-dark { background: var(--peach); color: var(--on-warm); box-shadow: 0 5px 13px -5px rgba(240, 140, 100, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+    .btn-outline, .btn-preset, .obs-btn, .verdict-btn, .shelf-pill, .shelf-dilute-btn, .accord-export-btn, .accord-fam-pill, .due-chip, .mix-chip, .blotter-chip, .timer-capsule { background: var(--pill); border-color: var(--glass-line); box-shadow: var(--pill-shadow); }
+    .btn-preset.btn-dark, .btn-preset.btn-dark:hover { background: var(--blue) !important; color: #FFFFFF !important; border-color: transparent; box-shadow: var(--blue-shadow); }
+    .btn-outline:hover, .btn-preset:hover, .shelf-dilute-btn:hover, .obs-btn:hover { background: var(--seg-on); color: var(--charcoal); border-color: var(--glass-line); } .timer-capsule { padding: 3px 3px 3px 12px; border-radius: 999px; }
+    .obs-btn { padding: 6px 12px; font-size: 11.5px; } .obs-select { font-size: 11.5px; padding: 6px 10px; } .btn-preset { padding: 6px 12px; font-size: 12px; } .obs-btn.cyan, .obs-btn.amber, .obs-btn.emerald { background: var(--pill); }
+    .btn-outline.active, body.dark-studio .btn-outline.active { background: var(--blue); color: #FFFFFF; border-color: transparent; box-shadow: var(--blue-shadow); } #blind-mode-btn.active, body.dark-studio #blind-mode-btn.active { background: var(--pink); color: #4A0E22; box-shadow: 0 5px 13px -5px rgba(236, 100, 140, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+    .obs-btn.active-stage, .shelf-pill.active, .accord-fam-pill.active, body.dark-studio :is(.obs-btn.active-stage, .shelf-pill.active, .accord-fam-pill.active) { background: var(--blue); color: #FFFFFF; border-color: transparent; box-shadow: var(--blue-shadow); }
+    #formula-workspace-tabs > div { display: inline-flex !important; gap: 3px !important; } #formula-workspace-tabs .btn-preset { padding: 8px 16px; font-size: 13px; background: none !important; color: var(--slateink) !important; border-color: transparent; box-shadow: none; } #formula-workspace-tabs .btn-preset.btn-dark { background: var(--seg-on) !important; color: var(--charcoal) !important; box-shadow: 0 2px 7px rgba(40, 54, 104, 0.18); }
+    #formula-workspace-tabs > div, .view-switch, .ws-unit-pills, .accord-mode-pills, .v11-pyr-group, .lists-tabs { padding: 3px; border: 1px solid transparent; border-radius: 999px; background: var(--parchment); box-shadow: var(--field-shadow); } .lists-tabs { border-radius: 16px; }
+    .view-switch button, .ws-unit-pills button, .accord-mode-btn, .v11-pyr-btn, .lists-tab-btn { border-radius: 999px; font-family: var(--font-sans); }
+    :is(.view-switch button, .ws-unit-pills button, .accord-mode-btn, .lists-tab-btn).active, body.dark-studio :is(.view-switch button, .ws-unit-pills button, .accord-mode-btn, .lists-tab-btn).active { background: var(--seg-on); color: var(--charcoal); box-shadow: 0 2px 7px rgba(40, 54, 104, 0.18); font-weight: 600; }
+    #organ-side #new-material-btn { border-radius: 50%; } .list-icon-btn { border-radius: 10px; background: var(--pill); } .btn-ghost { border-radius: 10px; }
+    .mat-tabs { gap: 4px; padding: 0 14px; background: none; } .mat-tabs button { padding: 12px 14px; font-size: 14px; } .mat-tabs button.active { box-shadow: inset 0 -2.5px 0 #2B7DF7; border-bottom-color: transparent; border-radius: 0; } .back-btn { background: none; padding: 15px 20px; }
+    .code-badge, .code-badge.active, body.dark-studio .code-badge.active { background: var(--amberlight); color: var(--amberlab); border-color: transparent !important; font-weight: 600; } input.code-badge { background: var(--amberlight) !important; border-radius: 999px !important; box-shadow: none; }
+    /* meaning keeps its color: amber for near or needs care, red for over, green for fine */
+    .ifra-near, .due-pill.is-due, .verdict-pill.rework, .verdict-btn.rework.is-on, .tab-badge { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); } .tab-badge { border-radius: 999px; padding: 2px 8px; } .tab-badge.is-over { background: var(--danger-soft); color: var(--danger); }
+    .ifra-ok, .ifra-warn, .ifra-near, .ifra-neutral { font-size: 11px; padding: 3px 9px; } .ifra-ok { border-color: rgba(40, 150, 105, 0.35); } .ifra-warn { border-color: rgba(200, 40, 70, 0.4); } .ws-warn-sub { color: var(--warn); opacity: 1; }
+    .v11-warn-banner, .mix-changed, .blind-reveal-bar { background: var(--warn-soft); border-color: var(--warn-line); border-radius: 18px; } .accord-parts { border-radius: 18px; }
+    .accord-tier-pill.top, .v11-pyr-badge.top, .v11-pyr-btn.active-top, body.dark-studio :is(.accord-tier-pill.top, .v11-pyr-badge.top, .v11-pyr-btn.active-top) { background: var(--top-bg); color: var(--top-ink); border-color: transparent; box-shadow: none; }
+    .accord-tier-pill.heart, .v11-pyr-badge.heart, .v11-pyr-btn.active-heart, body.dark-studio :is(.accord-tier-pill.heart, .v11-pyr-badge.heart, .v11-pyr-btn.active-heart) { background: var(--heart-bg); color: var(--heart-ink); border-color: transparent; box-shadow: none; }
+    .accord-tier-pill.base, .v11-pyr-badge.base, .v11-pyr-btn.active-base, body.dark-studio :is(.accord-tier-pill.base, .v11-pyr-badge.base, .v11-pyr-btn.active-base) { background: var(--base-bg); color: var(--base-ink); border-color: transparent; box-shadow: none; }
+    .v11-frm-pyr-seg-top, body.dark-studio .v11-frm-pyr-seg-top { background: var(--seg-top); } .v11-frm-pyr-seg-heart, body.dark-studio .v11-frm-pyr-seg-heart { background: var(--seg-heart); } .v11-frm-pyr-seg-base, body.dark-studio .v11-frm-pyr-seg-base { background: var(--seg-base); }
+    .source-pill.stock, body.dark-studio .source-pill.stock { background: var(--parchment); color: var(--slateink); border-color: transparent; } .fill-bar { border-color: color-mix(in srgb, var(--slateink) 55%, transparent); }
+    .toast-msg { padding: 12px 18px; border-radius: 18px; background: rgba(24, 30, 52, 0.94); border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 16px 40px -10px rgba(20, 28, 62, 0.5); } .toast-msg button { color: #9CC2FF; } .toast-msg.error { background: #A3142B; } .calc-sheet { border-radius: 18px; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--slateink) 34%, transparent); border: 3px solid transparent; background-clip: padding-box; border-radius: 999px; } ::-webkit-scrollbar-track { background: transparent; }
+    @media (max-width: 760px) {
+      .editor-section { padding: 16px; } .detail-card, #organ-side { border-radius: 24px; } header { padding-top: 8px; } header .header-top, .blotter-inner { width: calc(100% - 24px); max-width: none; } header .header-top { padding: 8px; border-radius: 26px; gap: 8px 4px; } main.container { padding-left: 12px; padding-right: 12px; }
+      .brand-logo { width: 34px; height: 34px; } .header-tools { gap: 4px; } .sync-light { padding: 10px 7px; } .timer-capsule { padding-left: 9px; } .timer-capsule .btn-dark { padding: 7px 11px; } .header-tools > .btn-outline, #app-menu > summary { padding: 8px 11px; }
+      #formula-editor .editor-top .btn-outline, #formula-editor .editor-top .btn-amber { padding: 8px 12px; }
+    }
+    @media (prefers-reduced-transparency: reduce) { :root { --glass: #F6F8FD; } body.dark-studio { --glass: #1B2136; } .detail-card, #organ-side, header .header-top, .blotter-inner { -webkit-backdrop-filter: none; backdrop-filter: none; } header .header-top, .blotter-inner { background: var(--glass-solid); } }
   </style>
 </head>
 <body>
@@ -949,7 +1064,7 @@
             <div id="bottle-log-drawer" class="shelf-drawer hidden">
               <div class="shelf-drawer-top">
                 <div class="shelf-pill-row" id="quick-dil-pills">
-                  <span class="font-mono" style="font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--slateink); margin-right:4px;">Strength:</span>
+                  <span class="font-mono" style="font-size:10px; color:var(--slateink); margin-right:4px;">Strength:</span>
                   <button type="button" class="shelf-pill" data-qconc="100%" onclick="pickQuickDilConc('100%')">Neat</button>
                   <button type="button" class="shelf-pill" data-qconc="20%" onclick="pickQuickDilConc('20%')">20%</button>
                   <button type="button" class="shelf-pill" data-qconc="10%" onclick="pickQuickDilConc('10%')">10%</button>
@@ -971,7 +1086,7 @@
 
             <div id="bottle-make-drawer" class="shelf-drawer is-make hidden">
               <div class="shelf-drawer-top">
-                <span class="font-mono" style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--amberlab);">Make a dilution</span>
+                <span class="font-mono" style="font-size:10.5px; font-weight:700; color:var(--amberlab);">Make a dilution</span>
                 <button type="button" class="btn-ghost" style="padding:2px 6px;" title="Close" onclick="closeBottleDrawers()">✕</button>
               </div>
               <div class="shelf-make-grid">
@@ -1054,7 +1169,7 @@
 
             <div id="cas-pyramid-panel" class="v11-ifra-box" style="margin-top:14px;">
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-                <span class="field-label" style="margin:0; font-weight:700; color:var(--charcoal); letter-spacing:0.04em;">Identity &amp; limits</span>
+                <span class="field-label" style="margin:0; font-weight:700; color:var(--charcoal);">Identity &amp; limits</span>
                 <div class="v11-link-row">
                   <button type="button" class="link-btn amber" onclick="openIfraLibrary()">IFRA.org ↗</button>
                   <button type="button" class="link-btn" style="color:var(--botanical); font-weight:600;" onclick="openFraterworks()">Fraterworks ↗</button>
@@ -1171,7 +1286,7 @@
 
       <div class="wheel-tools-bar">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
-          <span class="font-mono" style="font-size:10px; color:var(--inst-muted); text-transform:uppercase; margin-right:2px;">Stage:</span>
+          <span class="font-mono" style="font-size:10px; color:var(--inst-muted); margin-right:2px;">Stage:</span>
           <button type="button" id="stage-btn-active" class="obs-btn active-stage" onclick="setEvaporationStage('active')">Overall</button>
           <button type="button" id="stage-btn-top" class="obs-btn" onclick="setEvaporationStage('top')">Top</button>
           <button type="button" id="stage-btn-heart" class="obs-btn" onclick="setEvaporationStage('heart')">Heart</button>
@@ -1189,7 +1304,7 @@
 
       <div id="accord-anchor-bar" class="hidden" style="margin-top:8px; padding:8px 12px; border-radius:4px; background:var(--inst-amber-bg); border:1px solid var(--inst-amber-border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span class="font-mono" style="font-size:10px; font-weight:700; color:var(--inst-amber-text); text-transform:uppercase;">Compared with:</span>
+          <span class="font-mono" style="font-size:10px; font-weight:700; color:var(--inst-amber-text);">Compared with:</span>
           <select id="accord-anchor-select" class="obs-select" onchange="selectAccordAnchorMaterial(this.value)"></select>
           <button type="button" class="obs-btn" onclick="setWorkspaceView('formulas')">← Back to Formula</button>
         </div>
@@ -1228,7 +1343,7 @@
           </div>
           <div id="matcher-results-panel" class="matcher-panel hidden">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="font-mono" style="font-size:10px; text-transform:uppercase; color:var(--inst-cyan-text); letter-spacing:0.06em;">Closest matches</span>
+              <span class="font-mono" style="font-size:10px; color:var(--inst-cyan-text);">Closest matches</span>
               <button type="button" class="obs-btn" style="padding:2px 6px;" onclick="closeMaterialMatcher()">✕</button>
             </div>
             <div id="matcher-results-list"></div>
@@ -1238,7 +1353,7 @@
 
       <div class="precision-sliders-wrap">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="font-mono" style="font-size:10px; text-transform:uppercase; color:var(--inst-muted); letter-spacing:0.06em;">Exact values</span>
+          <span class="font-mono" style="font-size:10px; color:var(--inst-muted);">Exact values</span>
           <button type="button" id="toggle-sliders-btn" class="obs-btn" onclick="togglePrecisionSliders()">Show sliders</button>
         </div>
         <div id="precision-sliders-grid" class="precision-grid hidden"></div>
@@ -1259,12 +1374,12 @@
           <div class="editor-section editor-top" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
             <div>
               <h2 class="section-heading">My Trials</h2>
-              <p class="section-sub">Drag to reorder. Double-click to rename. Right-click or hold to delete.</p>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn-outline" onclick="openRatioMatrixModal()" title="Make a 9:1 to 1:9 two-material strip series as five sub trials">2-Strip Matrix</button>
               <button type="button" class="btn-amber" onclick="createNewFormula()" title="Start a new trial">+ New trial</button>
             </div>
+            <p class="section-sub trials-hint">Drag to reorder. Double-click to rename. Right-click or hold to delete.</p>
           </div>
           <div class="editor-section" style="padding:14px;">
             <div class="formula-sidebar-tools">
@@ -1362,7 +1477,7 @@
                 <input type="number" id="f-line-grams" step="any" min="0.001" value="0.20" placeholder="g" class="input-field font-mono" style="width:74px;" title="Weighed bottle grams to add (defaults to 0.20 g study dose)" onkeydown="if(event.key==='Enter'){event.preventDefault(); addFormulaIngredient();}" />
                 <button type="button" class="btn-dark" onclick="addFormulaIngredient()">+ Add</button>
               </div>
-              <div id="f-line-warn" class="hidden" style="font-size:11px; color:var(--amberlab); margin-bottom:8px;"></div>
+              <div id="f-line-warn" class="hidden" style="font-size:11px; color:var(--warn); margin-bottom:8px;"></div>
 
               <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; align-items:center;">
                 <button type="button" class="btn-preset" id="btn-recipe-undo" onclick="undoRecipe()" title="Undo the last change to the weights" disabled>↶ Undo</button>
@@ -1470,7 +1585,7 @@
                 <div>
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <span class="font-mono" style="font-size:10px; color:var(--inst-muted); text-transform:uppercase; letter-spacing:0.06em;">Strip image</span>
+                      <span class="font-mono" style="font-size:10px; color:var(--inst-muted);">Strip image</span>
                       <span id="accord-anchor-pill" class="family-badge" style="font-size:10px; padding:1px 7px;">Core: —</span>
                     </div>
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -1501,7 +1616,7 @@
 
               <div id="trial-dil-drawer" class="shelf-drawer is-make hidden">
                 <div class="shelf-drawer-top">
-                  <span class="font-mono" style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--amberlab);">Dilute this sub trial</span>
+                  <span class="font-mono" style="font-size:10.5px; font-weight:700; color:var(--amberlab);">Dilute this sub trial</span>
                   <button type="button" class="btn-ghost" style="padding:2px 6px;" title="Close" onclick="closeTrialDilDrawer()">✕</button>
                 </div>
                 <div class="shelf-make-grid">
@@ -1625,7 +1740,7 @@
                   </div>
                   <input type="text" id="formula-re-smell" placeholder="What to check (optional)" aria-label="What to check when smelling again" class="input-field" style="flex:1 1 180px; min-width:0;" oninput="updateActiveFormulaField('reSmellNote', this.value)" />
                   </div>
-                  <div id="formula-re-smell-status" class="font-mono" style="font-size:10.5px; color:var(--amberlab); margin-top:4px;"></div>
+                  <div id="formula-re-smell-status" class="font-mono" style="font-size:10.5px; color:var(--warn); margin-top:4px;"></div>
               </div>
             </div>
           </div>
@@ -1683,7 +1798,7 @@
         <button type="button" class="btn-ghost" aria-label="Close" onclick="closeMixModal()">✕</button>
       </div>
       <div class="editor-section" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
-        <p id="mix-warning" style="margin:0; font-size:12px; color:var(--amberlab);"></p>
+        <p id="mix-warning" style="margin:0; font-size:12px; color:var(--warn);"></p>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div><label class="field-label" for="mix-date">Mixed on</label><input type="date" id="mix-date" class="input-field" style="width:100%;" /></div>
           <div><label class="field-label" for="mix-remind">Smell again</label><select id="mix-remind" class="select-field" style="width:100%;"><option value="">Leave as is</option><option value="1">In 24h</option><option value="2">In 48h</option><option value="7">In 1 week</option><option value="14">In 2 weeks</option></select></div>
@@ -2828,7 +2943,7 @@
         initWheelSVG();
         const active = getActiveMaterial();
         if (active) { updateWheelAndReadouts(active); renderPrecisionSliders(getEffectiveBearings(active)); }
-        const bg = darkStudioTheme ? '#06090E' : '#F8F4EC';
+        const bg = darkStudioTheme ? '#0D1222' : '#F4F6FC';
         if (vizCanvas && vizCtx) { vizCtx.fillStyle = bg; vizCtx.fillRect(0, 0, vizCanvas.width, vizCanvas.height); }
         if (accordCanvas && accordCtx) { accordCtx.fillStyle = bg; accordCtx.fillRect(0, 0, accordCanvas.width, accordCanvas.height); }
       }
@@ -4665,24 +4780,24 @@
     function initWheelSVG() {
       const svg = document.getElementById('bearings-wheel-svg'); if (!svg) return;
       const isDark = darkStudioTheme;
-      const bgCircleFill = isDark ? '#090D14' : '#FFFFFF', bgCircleStroke = isDark ? '#223046' : '#E6E1D6', segStroke = isDark ? '#0D131D' : '#FAF8F5', ringStroke = isDark ? '#233045' : '#DDD6C9', ringLabelFill = isDark ? '#64748B' : '#78716C', spokeStroke = isDark ? '#25344A' : '#DDD6C9', axisLabelFill = isDark ? '#CBD5E1' : '#292524', nodeFill = isDark ? '#F8FAFC' : '#FFFFFF', pctFill = isDark ? '#F8FAFC' : '#1C1B18', pctStyle = isDark ? 'text-shadow:0 1px 4px #000;' : 'paint-order:stroke; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round;', centerDotFill = isDark ? '#E2A458' : '#B85D19';
+      const bgCircleFill = isDark ? 'rgba(10, 14, 30, 0.45)' : 'rgba(255, 255, 255, 0.72)', bgCircleStroke = isDark ? '#36415F' : '#D5DBEA', segStroke = isDark ? '#1C2239' : '#FFFFFF', ringStroke = isDark ? '#36415F' : '#CBD3E6', ringLabelFill = isDark ? '#9AA6C4' : '#5A6279', spokeStroke = isDark ? '#36415F' : '#CBD3E6', axisLabelFill = isDark ? '#D5DCF0' : '#262C3D', nodeFill = isDark ? '#F8FAFC' : '#FFFFFF', pctFill = isDark ? '#F8FAFC' : '#1C1B18', pctStyle = isDark ? 'text-shadow:0 1px 4px #000;' : 'paint-order:stroke; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round;', centerDotFill = isDark ? '#E2A458' : '#B85D19';
       let html = `<defs><radialGradient id="polyGrad" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="${isDark ? '#38BDF8' : '#0284C7'}" stop-opacity="${isDark ? '0.36' : '0.20'}" /><stop offset="60%" stop-color="${isDark ? '#F472B6' : '#DB2777'}" stop-opacity="${isDark ? '0.22' : '0.14'}" /><stop offset="100%" stop-color="${isDark ? '#E2A458' : '#B85D19'}" stop-opacity="${isDark ? '0.44' : '0.28'}" /></radialGradient><filter id="nodeGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${isDark ? '3.5' : '1.4'}" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs><circle cx="${CX}" cy="${CY}" r="${R_FAM_IN}" fill="${bgCircleFill}" stroke="${bgCircleStroke}" stroke-width="1" />`;
       const segAngle = 360 / WHEEL_FAMILIES.length;
       WHEEL_FAMILIES.forEach((fam, idx) => {
         const start = -105 + idx * segAngle, end = start + segAngle - 1.2, mid = (start + end) / 2, labelR = (R_FAM_IN + R_FAM_OUT) / 2, isBottom = mid > 15 && mid < 165;
         const lp1 = polarToCartesian(CX, CY, labelR, isBottom ? end : start), lp2 = polarToCartesian(CX, CY, labelR, isBottom ? start : end);
-        html += `<path id="fam-seg-${idx}" d="${describeArc(CX, CY, R_FAM_IN, R_FAM_OUT, start, end)}" fill="${fam.color}" fill-opacity="${isDark ? '0.62' : '0.82'}" stroke="${segStroke}" stroke-width="1.5" /><defs><path id="fam-arc-${idx}" d="M ${lp1.x} ${lp1.y} A ${labelR} ${labelR} 0 0 ${isBottom ? 0 : 1} ${lp2.x} ${lp2.y}" /></defs><text font-size="7.2" font-family="Inter, sans-serif" font-weight="700" fill="${isDark ? '#0B0F15' : '#1C1B18'}" letter-spacing="0.05em"><textPath href="#fam-arc-${idx}" startOffset="50%" text-anchor="middle" dominant-baseline="central">${fam.label}</textPath></text>`;
+        html += `<path id="fam-seg-${idx}" d="${describeArc(CX, CY, R_FAM_IN, R_FAM_OUT, start, end)}" fill="${fam.color}" fill-opacity="${isDark ? '0.8' : '0.82'}" stroke="${segStroke}" stroke-width="1.5" /><defs><path id="fam-arc-${idx}" d="M ${lp1.x} ${lp1.y} A ${labelR} ${labelR} 0 0 ${isBottom ? 0 : 1} ${lp2.x} ${lp2.y}" /></defs><text font-size="7.2" font-family="Inter, sans-serif" font-weight="700" fill="${isDark ? '#0B0F15' : '#1C1B18'}" letter-spacing="0.05em"><textPath href="#fam-arc-${idx}" startOffset="50%" text-anchor="middle" dominant-baseline="central">${fam.label}</textPath></text>`;
       });
       [{ r: valueToRadius(33), label: 'FUGITIVE (TOP) • 0–2h' }, { r: valueToRadius(66), label: 'RADIANT (HEART) • 2–12h' }, { r: valueToRadius(100), label: 'TENACIOUS (BASE) • 12–48h+' }].forEach((ring, i) => {
-        html += `<circle cx="${CX}" cy="${CY}" r="${ring.r}" fill="none" stroke="${ringStroke}" stroke-width="1" stroke-dasharray="${i === 2 ? 'none' : '3 3'}" /><text x="${CX}" y="${CY - ring.r + 11}" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono, monospace" fill="${ringLabelFill}">${ring.label}</text>`;
+        html += `<circle cx="${CX}" cy="${CY}" r="${ring.r}" fill="none" stroke="${ringStroke}" stroke-width="1" stroke-dasharray="${i === 2 ? 'none' : '3 3'}" /><text x="${CX}" y="${CY - ring.r + 11}" text-anchor="middle" font-size="7.5" font-family="-apple-system, Inter, sans-serif" fill="${ringLabelFill}">${ring.label}</text>`;
       });
       BEARING_SCALES.forEach(ax => {
         const pOuter = polarToCartesian(CX, CY, R_MAX, ax.angleDeg), pLabel = polarToCartesian(CX, CY, R_FAM_OUT + 20, ax.angleDeg), anchor = Math.abs(pLabel.x - CX) < 22 ? 'middle' : (pLabel.x > CX ? 'start' : 'end');
-        html += `<line x1="${CX}" y1="${CY}" x2="${pOuter.x}" y2="${pOuter.y}" stroke="${spokeStroke}" stroke-width="1.2" /><line x1="${CX}" y1="${CY}" x2="${pOuter.x}" y2="${pOuter.y}" stroke="transparent" stroke-width="18" class="wheel-spoke-hit" data-axis="${ax.key}" /><text x="${pLabel.x}" y="${pLabel.y}" text-anchor="${anchor}" dominant-baseline="central" font-size="9.2" font-family="JetBrains Mono, monospace" fill="${axisLabelFill}" font-weight="500">${ax.left} ↔ ${ax.right}</text>`;
+        html += `<line x1="${CX}" y1="${CY}" x2="${pOuter.x}" y2="${pOuter.y}" stroke="${spokeStroke}" stroke-width="1.2" /><line x1="${CX}" y1="${CY}" x2="${pOuter.x}" y2="${pOuter.y}" stroke="transparent" stroke-width="18" class="wheel-spoke-hit" data-axis="${ax.key}" /><text x="${pLabel.x}" y="${pLabel.y}" text-anchor="${anchor}" dominant-baseline="central" font-size="9.2" font-family="-apple-system, Inter, sans-serif" fill="${axisLabelFill}" font-weight="500">${ax.left} ↔ ${ax.right}</text>`;
       });
       html += `<polygon id="wheel-ghost-polygon" points="" fill="rgba(16, 185, 129, 0.14)" stroke="#10B981" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" style="display:none; pointer-events:none;" /><polygon id="wheel-polygon" points="" fill="url(#polyGrad)" stroke="${isDark ? '#38BDF8' : '#0284C7'}" stroke-width="2" stroke-linejoin="round" ${isDark ? 'filter="url(#nodeGlow)"' : ''} />`;
       BEARING_SCALES.forEach(ax => {
-        html += `<g><circle id="node-halo-${ax.key}" cx="${CX}" cy="${CY}" r="11" fill="${isDark ? '#38BDF8' : '#0284C7'}" fill-opacity="${isDark ? '0.22' : '0.16'}" pointer-events="none" /><circle id="node-dot-${ax.key}" cx="${CX}" cy="${CY}" r="6.5" fill="${nodeFill}" stroke="${isDark ? '#38BDF8' : '#0284C7'}" stroke-width="2.5" class="wheel-node" data-axis="${ax.key}" ${isDark ? 'filter="url(#nodeGlow)"' : ''} /><text id="node-pct-${ax.key}" x="${CX}" y="${CY}" font-size="8.2" font-family="JetBrains Mono, monospace" fill="${pctFill}" font-weight="600" text-anchor="middle" pointer-events="none" style="${pctStyle}"></text></g>`;
+        html += `<g><circle id="node-halo-${ax.key}" cx="${CX}" cy="${CY}" r="11" fill="${isDark ? '#38BDF8' : '#0284C7'}" fill-opacity="${isDark ? '0.22' : '0.16'}" pointer-events="none" /><circle id="node-dot-${ax.key}" cx="${CX}" cy="${CY}" r="6.5" fill="${nodeFill}" stroke="${isDark ? '#38BDF8' : '#0284C7'}" stroke-width="2.5" class="wheel-node" data-axis="${ax.key}" ${isDark ? 'filter="url(#nodeGlow)"' : ''} /><text id="node-pct-${ax.key}" x="${CX}" y="${CY}" font-size="8.2" font-family="-apple-system, Inter, sans-serif" fill="${pctFill}" font-weight="600" text-anchor="middle" pointer-events="none" style="${pctStyle}"></text></g>`;
       });
       html += `<circle cx="${CX}" cy="${CY}" r="4" fill="${centerDotFill}" />`;
       svg.innerHTML = html;
@@ -4777,8 +4892,8 @@
       WHEEL_FAMILIES.forEach((wf, idx) => {
         const seg = document.getElementById(`fam-seg-${idx}`); if (!seg) return;
         const matched = famLow && wf.match.some(k => famLow.includes(k));
-        seg.setAttribute('fill-opacity', matched ? '1' : (isDark ? '0.45' : '0.68'));
-        seg.setAttribute('stroke', matched ? (isDark ? '#FFFFFF' : '#1C1B18') : (isDark ? '#0D131D' : '#FAF8F5'));
+        seg.setAttribute('fill-opacity', matched ? '1' : (isDark ? '0.8' : '0.72'));
+        seg.setAttribute('stroke', matched ? (isDark ? '#FFFFFF' : '#11141D') : (isDark ? '#1C2239' : '#FFFFFF'));
         seg.setAttribute('stroke-width', matched ? '2.2' : '1.4');
       });
       const points = [], warmRatio = b.temp / 100;
@@ -4840,13 +4955,13 @@
     function drawScentFrame(ctx, w, h, state, particles, strength, time) {
       const isDark = darkStudioTheme, temp = state.temp / 100, weight = state.weight / 100, texture = state.texture / 100, depth = state.depth / 100, tenacity = state.tenacity / 100, aura = state.character / 100, floral = (100 - state.floweryFruity) / 100, green = (100 - state.greenCandied) / 100;
       const fadeAlpha = 0.25 - tenacity * 0.14;
-      ctx.fillStyle = isDark ? `rgba(6, 9, 14, ${fadeAlpha.toFixed(3)})` : `rgba(248, 244, 236, ${fadeAlpha.toFixed(3)})`;
+      ctx.fillStyle = isDark ? `rgba(13, 18, 34, ${fadeAlpha.toFixed(3)})` : `rgba(244, 246, 252, ${fadeAlpha.toFixed(3)})`;
       ctx.fillRect(0, 0, w, h);
       const hue1 = temp < 0.48 ? (195 - temp * 58) : (44 - (temp - 0.48) * 32), hue2 = floral > 0.56 ? 328 : (green > 0.58 ? 142 : (hue1 + 32) % 360);
       const grad = ctx.createRadialGradient(w * 0.5, h * (0.4 + weight * 0.24), 8, w * 0.5, h * 0.5, Math.max(w, h) * (0.52 + aura * 0.28));
       grad.addColorStop(0, `hsla(${hue1}, ${isDark ? 82 : 74}%, ${(isDark ? 56 : 54) - weight * 15}%, ${0.14 + aura * 0.11})`);
       grad.addColorStop(0.6, `hsla(${hue2}, 70%, 46%, ${0.06 + aura * 0.05})`);
-      grad.addColorStop(1, isDark ? 'rgba(6, 9, 14, 0)' : 'rgba(248, 244, 236, 0)');
+      grad.addColorStop(1, isDark ? 'rgba(13, 18, 34, 0)' : 'rgba(244, 246, 252, 0)');
       ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
       const ribbonCount = 4 + Math.round(texture * 4), strFactor = 0.75 + (strength / 10) * 0.45;
       ctx.save(); ctx.globalCompositeOperation = isDark ? 'lighter' : 'multiply';
@@ -5408,7 +5523,7 @@
       const anchorMat = materials.find(m => m.id === matId);
       if (anchorMat) {
         accordAnchorTarget = { ...getEffectiveBearings(anchorMat) };
-        if (accordCanvas && accordCtx) { accordCtx.fillStyle = darkStudioTheme ? '#06090E' : '#F8F4EC'; accordCtx.fillRect(0, 0, accordCanvas.width, accordCanvas.height); }
+        if (accordCanvas && accordCtx) { accordCtx.fillStyle = darkStudioTheme ? '#0D1222' : '#F4F6FC'; accordCtx.fillRect(0, 0, accordCanvas.width, accordCanvas.height); }
         showToast(`Core Anchor set to ${anchorMat.code} ${isMaterialMasked(anchorMat) ? 'Blind Sample' : anchorMat.name}`);
       }
       if (activeAccordOverlay && activeAccordOverlay.formulaId === f.id) activeAccordOverlay.anchorMaterialId = matId;
@@ -6375,9 +6490,9 @@
     }
     function getFormulaIfraDotColor(f) {
       const nLines = (f.lines || []).length; if (!nLines) return 'var(--slateink)';
-      try { const aud = computeCumulativeAudit(f); if (aud.overCount > 0) return 'var(--danger)'; if (aud.nearCount > 0) return 'var(--amberlab)'; return aud.unchecked.length ? 'var(--slateink)' : 'var(--botanical)'; } catch (_) { return 'var(--slateink)'; }
+      try { const aud = computeCumulativeAudit(f); if (aud.overCount > 0) return 'var(--danger)'; if (aud.nearCount > 0) return 'var(--warn)'; return aud.unchecked.length ? 'var(--slateink)' : 'var(--botanical)'; } catch (_) { return 'var(--slateink)'; }
     }
-    function getFormulaIfraDotTitle(f) { return ({ 'var(--danger)': 'IFRA: over a limit', 'var(--amberlab)': 'IFRA: near a limit', 'var(--botanical)': 'IFRA: within limits' })[getFormulaIfraDotColor(f)] || 'IFRA: not fully checked'; }
+    function getFormulaIfraDotTitle(f) { return ({ 'var(--danger)': 'IFRA: over a limit', 'var(--warn)': 'IFRA: near a limit', 'var(--botanical)': 'IFRA: within limits' })[getFormulaIfraDotColor(f)] || 'IFRA: not fully checked'; }
     function renderFormulaList() {
       renderDueStrip(); const el = document.getElementById('formula-list'); if (!el || inlineRename) return;
       const q = formulaListSearch.trim().toLowerCase();
@@ -6409,7 +6524,7 @@
         const hasSelected = grp.items.some(f => f.id === selectedFormulaId), isCollapsed = collapsedFormulaGroups.has(grp.key);
         const totalDils = grp.items.reduce((s, f) => s + (f.dilutions || []).length, 0);
         const dots = grp.items.map(getFormulaIfraDotColor);
-        const grpDot = dots.includes('var(--danger)') ? 'var(--danger)' : (dots.includes('var(--amberlab)') ? 'var(--amberlab)' : (dots.includes('var(--slateink)') ? 'var(--slateink)' : 'var(--botanical)'));
+        const grpDot = dots.includes('var(--danger)') ? 'var(--danger)' : (dots.includes('var(--warn)') ? 'var(--warn)' : (dots.includes('var(--slateink)') ? 'var(--slateink)' : 'var(--botanical)'));
         const stages = [...new Set(grp.items.map(f => String(f.stage || 'Study').replace('Ratio Trial (A/B)', 'Ratio').replace('Accord Study', 'Study').replace('Finished Trial', 'Finished').replace('Subtractive Edit', 'Cuts')))];
         const safeKey = escapeHtml(grp.key).replace(/'/g, "\\'");
         const all = accordMembers(grp.key);
@@ -6472,7 +6587,7 @@
       document.getElementById('kpi-neat-grams').textContent = `${formatBenchGrams(totalNeatG)} g`;
       document.getElementById('kpi-carrier-grams').textContent = `${formatBenchGrams(carrierInPreDils)} g carrier in pre-dils`;
       const isOverDiluted = totalNeatG > 0 && topUpG < -0.0005, kpiTopUpEl = document.getElementById('kpi-solvent-topup'), kpiTopNoteEl = document.getElementById('kpi-topup-note');
-      if (isOverDiluted) { kpiTopUpEl.textContent = 'None'; kpiTopUpEl.style.color = 'var(--amberlab)'; kpiTopNoteEl.textContent = `Vial ${vialStrengthPct.toFixed(1)}% (< ${finishedPct}% target)`; }
+      if (isOverDiluted) { kpiTopUpEl.textContent = 'None'; kpiTopUpEl.style.color = 'var(--warn)'; kpiTopNoteEl.textContent = `Vial ${vialStrengthPct.toFixed(1)}% (< ${finishedPct}% target)`; }
       else { kpiTopUpEl.style.color = ''; kpiTopUpEl.textContent = addedSolventG > 0 ? `+${formatBenchGrams(addedSolventG)} g` : '0.000 g'; kpiTopNoteEl.textContent = addedSolventG > 0 ? `To hit ${finishedPct}% · vial ${vialStrengthPct.toFixed(1)}%` : (totalNeatG > 0 ? `Vial already ${vialStrengthPct.toFixed(1)}%` : `To hit ${finishedPct}% spray`); }
       const kpiFinalConcEl = document.getElementById('kpi-final-conc'), kpiFinalClassEl = document.getElementById('kpi-final-class');
       if (kpiFinalConcEl) kpiFinalConcEl.textContent = `${totalPctInFinished.toFixed(2)}%`;
@@ -6480,7 +6595,7 @@
       const sumEl = document.getElementById('formula-topup-summary');
       if (sumEl) {
         if (totalNeatG > 0) {
-          if (isOverDiluted) { sumEl.style.color = 'var(--amberlab)'; sumEl.textContent = `⚠ ${formatBenchGrams(totalLoggedG)} g weighed is only ${vialStrengthPct.toFixed(1)}%, so it can’t reach your ${finishedPct}% target. IFRA is checked at ${vialStrengthPct.toFixed(1)}%.`; }
+          if (isOverDiluted) { sumEl.style.color = 'var(--warn)'; sumEl.textContent = `⚠ ${formatBenchGrams(totalLoggedG)} g weighed is only ${vialStrengthPct.toFixed(1)}%, so it can’t reach your ${finishedPct}% target. IFRA is checked at ${vialStrengthPct.toFixed(1)}%.`; }
           else { sumEl.style.color = 'var(--slateink)'; const finishedG = totalNeatG / finMult; const solv = Math.max(0, finishedG - totalLoggedG); sumEl.textContent = `${formatBenchGrams(totalLoggedG)} g weighed${solv > 0.0005 ? ` + ${formatBenchGrams(solv)} g solvent` : ''} = ${formatBenchGrams(finishedG)} g at ${finishedPct}%`; }
         } else { sumEl.style.color = 'var(--slateink)'; sumEl.textContent = 'Totals and strength'; }
       }
@@ -6509,13 +6624,13 @@
       if (lines.length) {
         const totalShareStr = totalNeatG > 0 ? (isPermille ? '1000.0‰' : '100.00%') : (isPermille ? '0.0‰' : '0.00%');
         const activeSub = vialStrengthPct < 99.95 ? `<div class="ws-active-sub" style="padding-right:0;">Active ${formatBenchGrams(totalNeatG)} g</div>` : '';
-        tbody.insertAdjacentHTML('beforeend', `<tr id="formula-total-row" class="accord-total-row"><td class="font-mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em;">Total</td><td class="font-mono" style="font-size:11px; font-weight:500; color:var(--slateink);">${lines.length} material${lines.length === 1 ? '' : 's'}</td><td class="num">${formatBenchGrams(totalLoggedG)} g${activeSub}</td><td></td><td class="num">${totalPctInFinished.toFixed(2)}%</td><td class="num">${totalShareStr}</td><td></td></tr>`);
+        tbody.insertAdjacentHTML('beforeend', `<tr id="formula-total-row" class="accord-total-row"><td class="font-mono" style="font-size:11px;">Total</td><td class="font-mono" style="font-size:11px; font-weight:500; color:var(--slateink);">${lines.length} material${lines.length === 1 ? '' : 's'}</td><td class="num">${formatBenchGrams(totalLoggedG)} g${activeSub}</td><td></td><td class="num">${totalPctInFinished.toFixed(2)}%</td><td class="num">${totalShareStr}</td><td></td></tr>`);
       }
       const warnEl = document.getElementById('f-line-warn');
       if (warnEl) { const uniqWarns = [...new Set(bottleWarns)]; if (uniqWarns.length) { warnEl.classList.remove('hidden'); warnEl.textContent = `⚠ ${uniqWarns.length} row(s) don't match logged shelf bottles — flagged inline below.`; } else { warnEl.classList.add('hidden'); warnEl.textContent = ''; } }
       const topP = totalNeatG ? (topG / totalNeatG) * 100 : 0, heartP = totalNeatG ? (heartG / totalNeatG) * 100 : 0, baseP = totalNeatG ? (baseG / totalNeatG) * 100 : 0;
       document.getElementById('formula-balance').textContent = totalNeatG > 0 ? `Top ${Math.round(topP)} · Heart ${Math.round(heartP)} · Base ${Math.round(baseP)}` : '';
-      document.getElementById('frm-pyr-card').innerHTML = `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;"><div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-family:var(--font-mono); font-size:11px;"><span style="font-weight:700; text-transform:uppercase;">Balance:</span><span><span class="v11-pyr-badge top">Top</span> <strong>${topP.toFixed(1)}%</strong></span><span><span class="v11-pyr-badge heart">Heart</span> <strong>${heartP.toFixed(1)}%</strong></span><span><span class="v11-pyr-badge base">Base</span> <strong>${baseP.toFixed(1)}%</strong></span></div></div><div class="v11-frm-pyr-track"><div class="v11-frm-pyr-seg-top" style="width:${topP.toFixed(1)}%;"></div><div class="v11-frm-pyr-seg-heart" style="width:${heartP.toFixed(1)}%;"></div><div class="v11-frm-pyr-seg-base" style="width:${baseP.toFixed(1)}%;"></div></div>`;
+      document.getElementById('frm-pyr-card').innerHTML = `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;"><div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-family:var(--font-mono); font-size:11px;"><span style="font-weight:700;">Balance:</span><span><span class="v11-pyr-badge top">Top</span> <strong>${topP.toFixed(1)}%</strong></span><span><span class="v11-pyr-badge heart">Heart</span> <strong>${heartP.toFixed(1)}%</strong></span><span><span class="v11-pyr-badge base">Base</span> <strong>${baseP.toFixed(1)}%</strong></span></div></div><div class="v11-frm-pyr-track"><div class="v11-frm-pyr-seg-top" style="width:${topP.toFixed(1)}%;"></div><div class="v11-frm-pyr-seg-heart" style="width:${heartP.toFixed(1)}%;"></div><div class="v11-frm-pyr-seg-base" style="width:${baseP.toFixed(1)}%;"></div></div>`;
       const res = computeFormulaBlendedBearings(f), anchorMat = materials.find(m => m.id === anchorId), anchorPill = document.getElementById('accord-anchor-pill');
       if (res) {
         accordHasLines = true; accordTarget = res.blended; const anchorB = anchorMat ? getEffectiveBearings(anchorMat) : res.blended; accordAnchorTarget = { ...anchorB };
@@ -6709,7 +6824,7 @@
       document.getElementById('mix-lines').innerHTML = planMix().map((p, i) => {
         const name = !p.mat ? 'Unknown material' : (isMaterialMasked(p.mat) ? `Blind Sample ${p.mat.code}` : `${p.mat.code} ${p.mat.name}`), strength = p.pct === 100 ? 'neat' : `${p.pct}%`;
         const note = !p.bottles.length ? `No ${strength} bottle logged, so nothing to subtract` : (p.short > 0.00005 ? `Bottle is ${formatBenchGrams(p.short)} g short, it will go to 0` : '');
-        return `<div class="mix-line"><div style="flex:1 1 180px; min-width:0;"><strong>${escapeHtml(name)}</strong><div class="font-mono" style="font-size:11px; color:var(--slateink);">Plan ${formatBenchGrams(p.grams)} g ${strength}</div>${note ? `<div style="font-size:11px; color:var(--amberlab);">${escapeHtml(note)}</div>` : ''}</div><label class="mix-weighed">Weighed <input type="number" id="mix-w-${i}" step="any" min="0" inputmode="decimal" class="input-field font-mono" value="${formatBenchGrams(p.weighed)}" onchange="setMixWeighed(${i}, this.value)" /> g</label>${p.bottles.length ? `<select class="select-field font-mono" style="flex:1 1 190px; min-width:0; font-size:11px;" aria-label="Bottle for ${escapeHtml(name)}" onchange="pickMixBottle(${i}, this.value)">${p.bottles.map(id => { const d = p.mat.dilutions.find(x => x.id === id); return d ? `<option value="${escapeHtml(id)}" ${id === p.bottleId ? 'selected' : ''}>${escapeHtml(bottleLabel(d))}</option>` : ''; }).join('')}<option value="" ${p.bottleId ? '' : 'selected'}>Don't subtract</option></select>` : ''}</div>`;
+        return `<div class="mix-line"><div style="flex:1 1 180px; min-width:0;"><strong>${escapeHtml(name)}</strong><div class="font-mono" style="font-size:11px; color:var(--slateink);">Plan ${formatBenchGrams(p.grams)} g ${strength}</div>${note ? `<div style="font-size:11px; color:var(--warn);">${escapeHtml(note)}</div>` : ''}</div><label class="mix-weighed">Weighed <input type="number" id="mix-w-${i}" step="any" min="0" inputmode="decimal" class="input-field font-mono" value="${formatBenchGrams(p.weighed)}" onchange="setMixWeighed(${i}, this.value)" /> g</label>${p.bottles.length ? `<select class="select-field font-mono" style="flex:1 1 190px; min-width:0; font-size:11px;" aria-label="Bottle for ${escapeHtml(name)}" onchange="pickMixBottle(${i}, this.value)">${p.bottles.map(id => { const d = p.mat.dilutions.find(x => x.id === id); return d ? `<option value="${escapeHtml(id)}" ${id === p.bottleId ? 'selected' : ''}>${escapeHtml(bottleLabel(d))}</option>` : ''; }).join('')}<option value="" ${p.bottleId ? '' : 'selected'}>Don't subtract</option></select>` : ''}</div>`;
       }).join('');
     }
     function commitMix() {
@@ -6941,7 +7056,7 @@
     function renderAccordParts(mat) {
       const box = document.getElementById('accord-parts'), r = !isMaterialMasked(mat) && mat.accordRecipe; box.classList.toggle('hidden', !r); if (!r) return;
       const f = accordSource(mat), changed = accordRecipeChanged(mat);
-      box.innerHTML = `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;"><span class="field-label" style="margin:0; flex:1 1 160px;">Made from ${escapeHtml(f ? accordLabel(f) : `${r.label} (deleted)`)}</span>${changed ? `<button type="button" class="btn-amber" onclick="updateAccordMaterial('${escapeHtml(mat.id)}')">Update recipe</button>` : ''}${f ? `<button type="button" class="btn-outline" onclick="openAccordSource('${escapeHtml(mat.id)}')">${f.libraryId ? 'Open accord' : 'Open trial'}</button>` : ''}</div>${changed ? '<p class="section-sub" style="color:var(--amberlab);">The recipe has changed since. This is the earlier recipe.</p>' : ''}<ul>${partsOfMaterial(mat).map(p => `<li><span>${escapeHtml(p.mat ? `${p.mat.code} ${isMaterialMasked(p.mat) ? 'Blind Sample' : p.mat.name}` : `${p.name || 'Unknown material'} (removed)`)}</span><span class="font-mono">${(p.share * 100).toFixed(2)}%</span></li>`).join('')}</ul>`;
+      box.innerHTML = `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;"><span class="field-label" style="margin:0; flex:1 1 160px;">Made from ${escapeHtml(f ? accordLabel(f) : `${r.label} (deleted)`)}</span>${changed ? `<button type="button" class="btn-amber" onclick="updateAccordMaterial('${escapeHtml(mat.id)}')">Update recipe</button>` : ''}${f ? `<button type="button" class="btn-outline" onclick="openAccordSource('${escapeHtml(mat.id)}')">${f.libraryId ? 'Open accord' : 'Open trial'}</button>` : ''}</div>${changed ? '<p class="section-sub" style="color:var(--warn);">The recipe has changed since. This is the earlier recipe.</p>' : ''}<ul>${partsOfMaterial(mat).map(p => `<li><span>${escapeHtml(p.mat ? `${p.mat.code} ${isMaterialMasked(p.mat) ? 'Blind Sample' : p.mat.name}` : `${p.name || 'Unknown material'} (removed)`)}</span><span class="font-mono">${(p.share * 100).toFixed(2)}%</span></li>`).join('')}</ul>`;
     }
 
     /* ----- Compare two versions ----- */
