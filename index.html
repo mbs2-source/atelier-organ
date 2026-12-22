@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v4.0)</title>
+  <title>Marlon’s Organ — private bench book (v4.1)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -192,9 +192,10 @@
     /* Sensory Engine Instrument */
     .obsidian-instrument { background: var(--inst-bg); color: var(--inst-text); border: 1px solid var(--inst-border); border-radius: 4px; padding: 18px; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
     .obsidian-instrument .obs-muted { color: var(--inst-muted); }
-    #wheel-fold-btn { display: inline-flex; align-items: baseline; gap: 8px; padding: 0; border: none; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; } #wheel-fold-btn::before { content: '▾'; font-size: 13px; color: var(--inst-muted); } .wheel-folded #wheel-fold-btn::before { content: '▸'; }
-    .wheel-folded.obsidian-instrument { padding: 11px 18px; } .wheel-folded > :not(:first-child), .wheel-folded .obs-muted, .wheel-folded .obs-preset-row { display: none !important; } .wheel-folded > :first-child { padding: 0 !important; border: none !important; }
-    .obsidian-instrument .obs-title { margin: 0; font-family: var(--font-sans); font-size: 21px; font-weight: 600; color: var(--inst-text); letter-spacing: -0.015em; }
+    .smell-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 38px; }
+    .fold-btn { display: inline-flex; align-items: baseline; gap: 8px; padding: 0; border: none; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; } .fold-btn::before { content: '▾'; font-size: 13px; color: var(--slateink); } .fold-btn[aria-expanded="false"]::before { content: '▸'; }
+    .smell-head .btn-outline, .smell-head .btn-amber { height: 36px; padding: 0 16px; }
+    .wheel-folded > :not(:first-child), .wheel-folded .obs-preset-row { display: none !important; }
     .obs-preset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .obs-btn { padding: 4px 9px; border-radius: 3px; font-family: var(--font-mono); font-size: 10px; background: var(--inst-btn-bg); border: 1px solid var(--inst-btn-border); color: var(--inst-btn-text); cursor: pointer; transition: all 0.15s ease; }
     .obs-btn:hover { border-color: var(--amberlab); color: var(--inst-btn-hover-text); background: var(--inst-btn-hover-bg); }
@@ -717,8 +718,11 @@
     @media (max-width: 760px) { .fill-bar { width: 26px; } }
     /* v2.3 */
     .material-list { container-type: inline-size; }
-    .mat-nums { display: flex; flex-shrink: 0; gap: 8px; font-family: var(--font-mono); font-size: 11px; line-height: 1.35; color: var(--slateink); white-space: nowrap; text-align: right; } .mat-nums > :first-child { min-width: 34px; } .mat-nums > :last-child { min-width: 54px; }
-    @container (max-width: 399px) { .mat-nums { flex-direction: column; gap: 0; margin: -5px 0; } .mat-nums > :last-child { min-width: 0; } }
+    .mat-nums { display: flex; flex-shrink: 0; gap: 8px; font-family: var(--font-mono); font-size: 11px; line-height: 1.35; color: var(--slateink); white-space: nowrap; text-align: right; } .mat-nums { align-items: center; } .mat-nums > :first-child { width: 72px; text-align: left; } .mat-nums > :last-child { min-width: 52px; }
+    .family-pill { display: inline-block; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; padding: 2px 8px; border-radius: 999px; font-family: var(--font-sans); font-size: 11px; font-weight: 600; background: color-mix(in srgb, var(--fam) 20%, transparent); color: color-mix(in srgb, var(--fam) 45%, #111827); }
+    body.dark-studio .family-pill { background: color-mix(in srgb, var(--fam) 28%, transparent); color: color-mix(in srgb, var(--fam) 40%, #FFFFFF); }
+    @media (min-width: 1024px) { .bench-layout { grid-template-columns: minmax(280px, 1.12fr) minmax(0, 2fr); } }
+    @container (max-width: 399px) { .mat-nums { flex-direction: column; align-items: flex-end; gap: 2px; margin: -7px 0; } .mat-nums > :first-child { width: auto; } .mat-nums > :last-child { min-width: 0; } }
     .restock-row { flex-wrap: wrap; } .restock-row h4 { flex: 1 1 0; } .restock-bottles { display: flex; flex-direction: column; gap: 4px; margin: -4px 0; } .restock-bottles.many { flex: 0 0 100%; margin: 0; }
     .restock-bottles label { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--slateink); cursor: default; } .restock-bottles label > span:last-child { min-width: 58px; }
     .restock-bottles input { width: 58px; height: 28px; padding: 0 6px; text-align: right; font-family: var(--font-mono); font-size: 12.5px; color: var(--charcoal); background: var(--surface); border: 1px solid var(--hairline); border-radius: 3px; }
@@ -789,9 +793,9 @@
     .pop-panel { padding: 7px; border-radius: 20px; } .pop-panel button { padding: 9px 12px; border-radius: 13px; } .v11-ac-menu { padding: 6px; border-radius: 20px; } .v11-ac-item { border-radius: 13px; } .modal-box { border-radius: 28px; } .ws-drag-ghost { border-radius: 14px; }
     .modal-overlay { background: rgba(38, 46, 82, 0.34); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } body.dark-studio .modal-overlay { background: rgba(4, 6, 16, 0.58); }
     /* cards inside a pane: one lighter layer, no second frame */
-    .obsidian-instrument { padding: 2px 0 0; border: none; background: none; border-radius: 0; } .wheel-folded.obsidian-instrument { padding: 0; } .obsidian-instrument .obs-title { font-size: 18px; }
+    .obsidian-instrument { padding: 0; border: none; background: none; border-radius: 0; }
     .stage-card, .quick-dil-bar, .dilution-card, .kpi-box, .v11-ifra-box, .v11-frm-pyr-card, .shelf-drawer, .shelf-empty, .fold, .accord-scale-bar, .accord-state-note, .accord-csv-drop, .accord-csv-preview-item, .list-row, .compare-side, .lists-tabs, .metric-bars, .palette-box, .accord-viz-strip, .matcher-panel, .wheel-tools-bar, .shelf-recipe-strip, .v11-fw-paste-box, .accord-library-item { background: var(--glass-inner); border-radius: 18px; }
-    .wheel-tools-bar { padding: 8px 12px; border-color: transparent; } .viz-card { border-radius: 22px; } .viz-caption-overlay { border-radius: 14px; } .accord-mini-canvas-wrap { border-radius: 14px; } .matcher-item { border-radius: 12px; } .swatch-btn { border-radius: 9px; }
+    .wheel-tools-bar { margin-top: 12px; padding: 8px 12px; border-color: transparent; } .viz-card { border-radius: 22px; } .viz-caption-overlay { border-radius: 14px; } .accord-mini-canvas-wrap { border-radius: 14px; } .matcher-item { border-radius: 12px; } .swatch-btn { border-radius: 9px; }
     .shelf-recipe-strip.is-err { background: var(--danger-soft); } .kpi-box.kpi-accent { background: var(--amberlight); border-color: var(--inst-cyan-border); }
     .table-container, .shelf-table-wrap, .accord-library-table-wrap { border-radius: 18px; background: var(--glass-inner); } .ws-table th, .shelf-table th, thead tr { background: var(--parchment); }
     .accord-library-composition th { background: var(--glass-solid); }
@@ -1017,11 +1021,12 @@
           <div id="mat-panel-smell" role="tabpanel" aria-labelledby="mat-tab-smell">
             <div class="editor-section"><div id="organ-sensory-slot"></div></div>
             <div class="editor-section">
-              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-                <h3 class="section-heading">Strip checks</h3>
+              <div class="smell-head">
+                <h3 class="section-heading"><button type="button" id="strips-fold-btn" class="fold-btn" aria-expanded="true" aria-controls="strips-body" onclick="foldStrips(!stripsFolded, true)">Strip checks</button></h3>
                 <button type="button" class="btn-amber" onclick="stampCurrentTimeNote()">+ Add strip check</button>
               </div>
-              <div id="timed-logs-container" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+              <div id="strips-body">
+              <div id="timed-logs-container" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
               <div id="older-notes" class="hidden" style="margin-top:12px;">
             <div class="stage-card">
               <label class="field-label" style="color:var(--amberlab); font-weight:600;">First sniff</label>
@@ -1035,6 +1040,7 @@
               <label class="field-label" style="color:var(--botanical); font-weight:600;">Drydown</label>
               <textarea id="edit-note-base" rows="2" class="textarea-field" style="width:100%; background:var(--surface);" oninput="updateActiveField('noteBase', this.value)"></textarea>
             </div>
+              </div>
               </div>
             </div>
           </div>
@@ -1257,15 +1263,12 @@
 
     <!-- ==================== REUSABLE SENSORY ENGINE INSTRUMENT ==================== -->
     <div id="sensory-engine-host" class="obsidian-instrument hidden">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--inst-divider);">
-        <div>
-          <h3 class="obs-title"><button type="button" id="wheel-fold-btn" aria-expanded="true" onclick="foldWheel(!wheelFolded, true)">Scent wheel</button></h3>
-          <p class="obs-muted" style="margin:2px 0 0; font-size:12px;">Drag a point to match what you smell.</p>
-        </div>
+      <div class="smell-head">
+        <h3 class="section-heading"><button type="button" id="wheel-fold-btn" class="fold-btn" aria-expanded="true" onclick="foldWheel(!wheelFolded, true)" title="Drag a point to match what you smell">Scent wheel</button></h3>
         <div class="obs-preset-row">
           <button type="button" id="wheel-undo-btn" class="obs-btn amber hidden" onclick="undoWheel()">↶ Undo</button>
           <details class="pop">
-            <summary class="obs-btn">Start from a preset ▾</summary>
+            <summary class="btn-outline">Start from a preset ▾</summary>
             <div class="pop-panel">
               <button type="button" onclick="loadStockProfileForActive()">This material’s reference</button>
               <button type="button" onclick="resetBearings()">Center everything</button>
@@ -4470,6 +4473,12 @@
       if (remember) try { localStorage.setItem(WHEEL_FOLD_KEY, fold ? '1' : ''); } catch (e) {}
       if (!fold) requestAnimationFrame(() => resizeAllCanvases());
     }
+    const STRIPS_FOLD_KEY = 'atelier_organ_strips_folded_v1';
+    let stripsFolded = false;
+    function foldStrips(fold, remember = false) {
+      stripsFolded = fold; document.getElementById('strips-body').classList.toggle('hidden', fold); document.getElementById('strips-fold-btn').setAttribute('aria-expanded', String(!fold));
+      if (remember) try { localStorage.setItem(STRIPS_FOLD_KEY, fold ? '1' : ''); } catch (e) {}
+    }
     function mountSensoryEngine(targetSlotId) {
       const host = document.getElementById('sensory-engine-host'), slot = document.getElementById(targetSlotId);
       if (!host || !slot) return;
@@ -5092,6 +5101,10 @@
       renderMaterialList(filtered, 'material-list');
       renderBlotterRail();
     }
+    function familyPillHtml(family) {
+      const fam = String(family || '').trim(); if (!fam) return '';
+      return `<span class="family-pill" style="--fam:${getAccordFamilyColor(fam)};" title="Family: ${escapeHtml(fam)}">${escapeHtml(fam)}</span>`;
+    }
     function renderMaterialList(filtered, containerId) {
       const el = document.getElementById(containerId); if (!el) return;
       if (showRestock && filtered.length) return renderRestockList(filtered, el);
@@ -5099,7 +5112,7 @@
       if (!filtered.length) { el.innerHTML = `<div class="mat-item" style="cursor:default;">${noMatchHtml()}</div>`; return; }
       el.innerHTML = filtered.map(mat => {
         const sel = mat.id === selectedId, masked = isMaterialMasked(mat), note = normalizePyramidNote(mat.pyramidNote) || inferPyramidNote(mat), studying = Boolean(mat.studying);
-        return `<div class="mat-item ${sel ? 'selected' : ''}" data-mat-id="${escapeHtml(mat.id)}" onclick="pickMaterial('${mat.id}')"><button type="button" class="study-star-btn ${studying ? 'on' : ''}" title="${studying ? 'Remove from blotter' : 'Add to blotter'}" onclick="event.stopPropagation(); toggleStudy('${mat.id}')">${studying ? '★' : '☆'}</button><span class="mat-code">${escapeHtml(mat.code)}</span>${fillBarHtml(mat)}<h4 title="${escapeHtml(masked ? '' : mat.name)}" style="${masked ? 'font-style:italic; color:var(--slateink);' : ''}">${escapeHtml(masked ? `Blind Sample ${mat.code}` : (mat.name || 'Untitled Material'))}</h4>${masked ? '' : `<span class="v11-pyr-badge ${note.toLowerCase()}">${note}</span>`}<span class="mat-nums"><span title="Strength">${mat.strength}/10</span><span title="${escapeHtml(masked ? '' : `Longevity: ${mat.longevity || 'not set'}`)}">${escapeHtml(masked ? '' : shortLongevity(mat.longevity))}</span></span></div>`;
+        return `<div class="mat-item ${sel ? 'selected' : ''}" data-mat-id="${escapeHtml(mat.id)}" onclick="pickMaterial('${mat.id}')"><button type="button" class="study-star-btn ${studying ? 'on' : ''}" title="${studying ? 'Remove from blotter' : 'Add to blotter'}" onclick="event.stopPropagation(); toggleStudy('${mat.id}')">${studying ? '★' : '☆'}</button><span class="mat-code">${escapeHtml(mat.code)}</span>${fillBarHtml(mat)}<h4 title="${escapeHtml(masked ? '' : mat.name)}" style="${masked ? 'font-style:italic; color:var(--slateink);' : ''}">${escapeHtml(masked ? `Blind Sample ${mat.code}` : (mat.name || 'Untitled Material'))}</h4>${masked ? '' : `<span class="v11-pyr-badge ${note.toLowerCase()}">${note}</span>`}<span class="mat-nums"><span>${masked ? '' : familyPillHtml(mat.family)}</span><span title="${escapeHtml(masked ? '' : `Longevity: ${mat.longevity || 'not set'}`)}">${escapeHtml(masked ? '' : shortLongevity(mat.longevity))}</span></span></div>`;
       }).join('');
     }
     function autoMarkInStockIfDiluted(mat, concStr) { const pct = parseFloat(String(concStr || '').replace('%', '')); if (mat && mat.stockStatus === 'Needs Dilution' && !isNaN(pct) && pct < 100) { mat.stockStatus = 'In Stock'; return true; } return false; }
@@ -5381,7 +5394,7 @@
       if (workspaceView === 'formulas') renderFormulaLinesAndKpis();
       showToast(`Logged ${neat ? '100% Neat' : `${conc} ${solvent}`} (${grams} g)${flipped ? ' · In Stock' : ''}`);
     }
-    function stampCurrentTimeNote() { const mat = getActiveMaterial(); if (!mat) return; const log = newTimedLog(); mat.timedLogs.unshift(log); saveData(); renderTimedLogs(mat); const box = document.getElementById('strip-' + log.id); box?.focus(); box?.closest('.strip-row').scrollIntoView({ block: 'nearest' }); }
+    function stampCurrentTimeNote() { const mat = getActiveMaterial(); if (!mat) return; foldStrips(false, true); const log = newTimedLog(); mat.timedLogs.unshift(log); saveData(); renderTimedLogs(mat); const box = document.getElementById('strip-' + log.id); box?.focus(); box?.closest('.strip-row').scrollIntoView({ block: 'nearest' }); }
     function updateTimedLogText(logId, text) { const e = getActiveMaterial()?.timedLogs.find(l => l.id === logId); if (e) { e.text = text; saveData(); } }
     function removeTimedLog(logId) { const m = getActiveMaterial(); if (m) { m.timedLogs = m.timedLogs.filter(l => l.id !== logId); saveData(); renderTimedLogs(m); } }
     function getNextBottleCode() { const maxNum = materials.reduce((max, m) => { const match = String(m.code || '').match(/(\d+)/); return Math.max(max, match ? parseInt(match[1], 10) : 0); }, 0); return '#' + String(maxNum + 1).padStart(3, '0'); }
@@ -7190,7 +7203,7 @@
     }
     async function initApp() {
       updateSessionLine(); loadSyncBase();
-      applyTheme(localStorage.getItem(THEME_KEY) === 'dark'); foldWheel(localStorage.getItem(WHEEL_FOLD_KEY) === '1');
+      applyTheme(localStorage.getItem(THEME_KEY) === 'dark'); foldWheel(localStorage.getItem(WHEEL_FOLD_KEY) === '1'); foldStrips(localStorage.getItem(STRIPS_FOLD_KEY) === '1');
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) { try { const parsed = JSON.parse(saved); materials = Array.isArray(parsed) && parsed.length ? parsed.map(normalizeMaterial) : buildStarterMaterials(); } catch { materials = buildStarterMaterials(); } }
       else materials = buildStarterMaterials();
