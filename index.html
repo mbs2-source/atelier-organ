@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v5.8)</title>
+  <title>Marlon’s Organ — private bench book (v5.9)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -214,7 +214,7 @@
     .legend-line-solid { width: 16px; height: 2.5px; border-radius: 2px; background: var(--inst-cyan-text); }
     .legend-line-dashed { width: 16px; height: 0; border-top: 2px dashed #10B981; }
     .wheel-stage { display: flex; flex-direction: column; align-items: center; position: relative; }
-    #bearings-wheel-svg { width: 90%; max-width: 612px; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; overflow: visible; }
+    #bearings-wheel-svg { width: 76.5%; max-width: 520px; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; overflow: visible; }
     .wheel-node { cursor: grab; }
     .wheel-node:active { cursor: grabbing; }
     .wheel-spoke-hit { cursor: pointer; }
@@ -860,7 +860,7 @@
     #trials-dock .formula-sidebar-list { display: grid; grid-auto-rows: max-content; align-content: start; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); align-items: start; gap: 10px; padding: 2px 18px 16px; }
     .wheel-stage { margin-top: 14px; } .wheel-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; } .wheel-foot .obs-btn { padding: 7px 13px; font-size: 11px; font-weight: 600; }
     .wheel-float-tip { top: -14px; white-space: nowrap; }
-    @media (max-width: 600px) { #bearings-wheel-svg { width: calc(93% + 26px); } }
+    @media (max-width: 600px) { #bearings-wheel-svg { width: calc(79% + 22px); } }
     .blotter-inner .blotter-chip { gap: 6px; padding: 4px 6px 4px 11px; border: none; border-radius: 999px; box-shadow: none; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--fam, #64708C) 20%, transparent); color: color-mix(in srgb, var(--fam, #64708C) 45%, #111827); } .blotter-chip :is(.code, .name, .x) { color: inherit; font-family: var(--font-sans); } .blotter-chip .code { font-weight: 500; opacity: 0.85; } .blotter-chip .x { opacity: 0.7; }
     body.dark-studio .blotter-inner .blotter-chip { background: color-mix(in srgb, var(--fam, #A8B4D0) 28%, transparent); color: color-mix(in srgb, var(--fam, #A8B4D0) 40%, #FFFFFF); } .blotter-chip:hover { filter: brightness(0.96); } .due-chip { border-radius: 999px; padding: 3px 10px; }
     .list-gap { grid-column: 1 / -1; }
@@ -886,7 +886,8 @@
       .bench-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; } #organ-side { height: calc(100vh - var(--bench-top, 90px) - 40px); max-height: none; }
       .formula-trials-panel { height: max(620px, calc(100vh - var(--bench-top, 90px) - 40px)); grid-template-rows: minmax(0, 1fr) auto; } :is(#trial-card, #accord-peek) { grid-column: 2; grid-row: 1 / 3; } #trial-materials { grid-column: 1; grid-row: 1; } #trials-dock { grid-column: 1; grid-row: 2; } main:has(#formula-bench-view:not(.hidden)) { padding-bottom: 20px; }
       :is(#trial-card, #accord-peek) { overflow-y: auto; overscroll-behavior: contain; } #trial-card::-webkit-scrollbar-track { margin: 22px 0; }
-      #trials-dock .formula-sidebar-list { height: max(150px, 27vh); max-height: none; } #trials-dock.folded :is(.formula-sidebar-list, .dock-head > .input-field, #formula-stage-filters, #btn-formula-expand-all) { display: none; }
+      #trials-dock .formula-sidebar-list { height: max(150px, min(27vh + 88px, max(620px, 100vh - var(--bench-top, 90px) - 40px) - 371px)); max-height: none; }
+      .dock-head > .input-field { max-width: none; } .dock-head :is(#btn-formula-expand-all, .dock-actions) { order: 2; } #trials-dock:not(.folded) .dock-head::before { content: ''; flex: 0 0 100%; order: 1; margin-top: -8px; } #trials-dock.folded :is(.formula-sidebar-list, .dock-head > .input-field, #formula-stage-filters, #btn-formula-expand-all) { display: none; }
     }
     @media (max-width: 960px) {
       .formula-trials-panel { grid-template-columns: minmax(0, 1fr); } .dock-head { padding: 16px; } .dock-head .trials-hint { display: block; flex: 1 0 100%; margin: 0; } .dock-head > .input-field { flex: 1 0 100%; max-width: none; order: 2; } .dock-head #formula-stage-filters, .dock-head #btn-formula-expand-all { order: 3; }
@@ -4926,7 +4927,7 @@
     function initWheelSVG() {
       const svg = document.getElementById('bearings-wheel-svg'); if (!svg) return;
       // On a phone the letters are larger next to the wheel, so they are just as readable
-      const isDark = darkStudioTheme, small = NARROW.matches && window.innerWidth <= 600, T = small ? { label: 19, pct: 15, ring: 13, fam: 14, side: 84, top: 34, dot: 10, halo: 17 } : { label: 14.5, pct: 12.4, ring: 10.8, fam: 11, side: 66, top: 28, dot: 7.5, halo: 13 };
+      const isDark = darkStudioTheme, small = NARROW.matches && window.innerWidth <= 600, T = small ? { label: 21.5, pct: 17, ring: 12.4, fam: 15, side: 84, top: 34, dot: 10, halo: 17 } : { label: 16.5, pct: 14, ring: 11.4, fam: 11.6, side: 66, top: 28, dot: 7.5, halo: 13 };
       svg.setAttribute('viewBox', `${CX - R_FAM_OUT - T.side} ${CY - R_FAM_OUT - T.top} ${2 * (R_FAM_OUT + T.side)} ${2 * (R_FAM_OUT + T.top)}`); wheelText = T;
       const bgCircleFill = isDark ? 'rgba(10, 14, 30, 0.45)' : 'rgba(255, 255, 255, 0.72)', bgCircleStroke = isDark ? '#36415F' : '#D5DBEA', segStroke = isDark ? '#1C2239' : '#FFFFFF', ringStroke = isDark ? '#36415F' : '#CBD3E6', ringLabelFill = isDark ? '#9AA6C4' : '#5A6279', spokeStroke = isDark ? '#36415F' : '#CBD3E6', axisLabelFill = isDark ? '#D5DCF0' : '#262C3D', nodeFill = isDark ? '#F8FAFC' : '#FFFFFF', pctFill = isDark ? '#F8FAFC' : '#1C1B18', pctStyle = isDark ? 'text-shadow:0 1px 4px #000;' : 'paint-order:stroke; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round;', centerDotFill = isDark ? '#E2A458' : '#B85D19';
       let html = `<defs><radialGradient id="polyGrad" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="${isDark ? '#38BDF8' : '#0284C7'}" stop-opacity="${isDark ? '0.36' : '0.20'}" /><stop offset="60%" stop-color="${isDark ? '#F472B6' : '#DB2777'}" stop-opacity="${isDark ? '0.22' : '0.14'}" /><stop offset="100%" stop-color="${isDark ? '#E2A458' : '#B85D19'}" stop-opacity="${isDark ? '0.44' : '0.28'}" /></radialGradient><filter id="nodeGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${isDark ? '3.5' : '1.4'}" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs><circle cx="${CX}" cy="${CY}" r="${R_FAM_IN}" fill="${bgCircleFill}" stroke="${bgCircleStroke}" stroke-width="1" />`;
