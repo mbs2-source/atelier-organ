@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v5.2)</title>
+  <title>Marlon’s Organ — private bench book (v5.3)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -835,6 +835,8 @@
     .accord-detail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--hairline); } .accord-detail-row:last-child { border-bottom: none; } .accord-detail-row > .field-label { flex: 0 0 140px; margin: 0; } .accord-detail-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .formula-trials-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
     .library-detail-wrap { container-type: inline-size; }
+    .acc-tags { display: flex; flex-shrink: 0; align-items: center; gap: 8px; } .acc-tags .v11-pyr-badge { box-sizing: border-box; min-width: 46px; text-align: center; } .acc-count { box-sizing: border-box; min-width: 46px; padding: 2px 8px; border-radius: 999px; text-align: center; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--slateink); box-shadow: inset 0 0 0 1px rgba(62, 76, 118, 0.28); } body.dark-studio .acc-count { box-shadow: inset 0 0 0 1px rgba(214, 224, 255, 0.24); } .acc-count.all { color: #0B5B3B; background: #C9F0DC; box-shadow: none; } body.dark-studio .acc-count.all { color: #8CF0C0; background: rgba(52, 211, 153, 0.22); box-shadow: none; }
+    @container (max-width: 399px) { .acc-tags { flex-direction: column-reverse; align-items: flex-end; gap: 3px; margin: -7px 0; } .acc-tags > * { font-size: 10px; } .acc-count { min-width: 0; padding: 1px 7px; } }
     .ing-head { display: flex; justify-content: space-between; align-items: center; padding: 0 10px 6px; font-size: 12px; color: var(--slateink); }
     .ing-list { container-type: inline-size; padding: 6px; border-radius: 18px; background: var(--glass-inner); } .ing-row { cursor: default; } .ing-row[onclick] { cursor: pointer; } .ing-row .mat-code { min-width: 30px; }
     .ing-name { flex: 1; min-width: 0; } .ing-sub { margin-top: 3px; font-size: 11px; color: var(--slateink); } .ing-dil { font-size: 11.5px; font-weight: 500; color: var(--slateink); }
@@ -3635,15 +3637,21 @@
       rows.forEach(r => { const n = getAccordIngredientTier(r.ingredient, r.material); notes[n] = (notes[n] || 0) + r.w; });
       // A strip smells of something for about as long as its longest-lasting material. Traces don't count, and it needs hours for at least half of the recipe.
       const timed = rows.map(r => ({ ...r, text: shortLongevity(r.material?.longevity) })).filter(r => r.text), known = timed.reduce((t, r) => t + r.w, 0), longest = timed.filter(r => r.w >= total * 0.1).sort((x, y) => hoursIn(y.text) - hoursIn(x.text))[0];
-      return { owned: rows.filter(r => r.material && ['In Stock', 'Low Stock'].includes(r.material.stockStatus)).length, total: rows.length, note: total ? Object.keys(notes).sort((x, y) => notes[y] - notes[x])[0] : '', lasts: longest && known >= total / 2 ? '~' + longest.text.replace(/^[<>]/, '') : '', lastsBy: longest?.material.name || '' };
+      const missing = rows.filter(r => !(r.material && ['In Stock', 'Low Stock'].includes(r.material.stockStatus)));
+      return { owned: rows.length - missing.length, total: rows.length, missing: missing.map(r => r.ingredient.name || 'Unnamed'), note: total ? Object.keys(notes).sort((x, y) => notes[y] - notes[x])[0] : '', lasts: longest && known >= total / 2 ? '~' + longest.text.replace(/^[<>]/, '') : '', lastsBy: longest?.material.name || '' };
     }
     function hoursIn(text) { const m = text.match(/([\d.]+)(?:–([\d.]+))? (min|hr|day|wk|mo)/); return m ? Number(m[2] || m[1]) * { min: 1 / 60, hr: 1, day: 24, wk: 168, mo: 730 }[m[3]] : 0; }
     // One accord in a list, with the same parts in the same places as a material
     function accordRowHtml(a, attrs, cls = '', lead = '') {
-      const x = accordFacts(a), all = x.total > 0 && x.owned === x.total, have = x.total ? `You have ${x.owned} of ${x.total} materials` : 'No materials yet', bottled = accordBottles(libraryMaterial(a.id)).length > 0;
-      const bar = x.total ? `<span class="fill-bar ${all ? 'green' : 'yellow'}" role="img" aria-label="${have}" title="${have}"><i style="width:${x.owned ? Math.max(8, Math.round(x.owned / x.total * 100)) : 0}%"></i></span>` : `<span class="fill-bar none" role="img" aria-label="${have}" title="${have}"></span>`;
-      return `<div class="mat-item ${cls} ${x.owned || bottled ? '' : 'not-owned'}" ${attrs}>${lead}<span class="mat-code">${accordNumber(a)}</span>${bar}<h4 title="${escapeHtml(a.name)}">${escapeHtml(a.name)}</h4>${x.note ? `<span class="v11-pyr-badge ${x.note.toLowerCase()}">${x.note}</span>` : ''}<span class="mat-nums"><span>${familyPillHtml(getAccordDominantFamily(a))}</span><span title="${escapeHtml(x.lasts ? `Lasts about as long as ${x.lastsBy}` : '')}">${x.lasts}</span></span></div>`;
+      const x = accordFacts(a), bottled = accordBottles(libraryMaterial(a.id)).length > 0;
+      return `<div class="mat-item ${cls} ${x.owned || bottled ? '' : 'not-owned'}" ${attrs}>${lead}<span class="mat-code">${accordNumber(a)}</span>${accordBarHtml(a)}<h4 title="${escapeHtml(a.name)}">${escapeHtml(a.name)}</h4><span class="acc-tags">${accordCountHtml(x)}${x.note ? `<span class="v11-pyr-badge ${x.note.toLowerCase()}">${x.note}</span>` : ''}</span><span class="mat-nums"><span>${familyPillHtml(getAccordDominantFamily(a))}</span><span title="${escapeHtml(x.lasts ? `Lasts about as long as ${x.lastsBy}` : '')}">${x.lasts}</span></span></div>`;
     }
+    function accordCountHtml(x) {
+      if (!x.total) return ''; const all = !x.missing.length, text = escapeHtml(all ? `All ${x.total} ingredients in stock` : `${x.owned} of ${x.total} ingredients in stock. Missing: ${x.missing.join(', ')}`);
+      return `<span class="acc-count ${all ? 'all' : ''}" role="img" aria-label="${text}" title="${text}">${x.owned}/${x.total}</span>`;
+    }
+    // How much is left of what you mixed of it. Empty until there is a bottle.
+    function accordBarHtml(a) { const mat = libraryMaterial(a.id); return stockLevel(mat) ? fillBarHtml({ dilutions: mat.dilutions }) : '<span class="fill-bar none" role="img" aria-label="No bottle mixed yet" title="No bottle mixed yet"></span>'; }
     function accordStarHtml(a) { const on = Boolean(libraryMaterial(a.id)?.studying); return `<button type="button" class="study-star-btn ${on ? 'on' : ''}" title="${on ? 'Remove from blotter' : 'Add to blotter'}" onclick="event.stopPropagation(); toggleAccordStudy('${escapeHtml(a.id)}')">${on ? '★' : '☆'}</button>`; }
     function toggleAccordStudy(id) {
       let mat = libraryMaterial(id); const a = accordLibrary.find(x => x.id === id); if (!a) return;
@@ -3783,7 +3791,7 @@
       const head = `<div class="ing-head"><span>${all.length} material${all.length === 1 ? '' : 's'}</span>${editing ? '' : `<button type="button" class="link-btn" title="Change the order" onclick="toggleAccordPartsSort()">${sortText}</button>`}</div>`;
       return `<div class="editor-section" style="padding-top:12px !important;">${head}<div class="ing-list ${editing ? 'editing' : ''}">${rows || `<p class="section-sub" style="padding:18px; text-align:center;">No materials yet.${readOnly ? '' : ' Press "+ Add ingredient" to start.'}</p>`}</div>${readOnly ? '' : `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;"><button type="button" class="accord-add-ing-btn" onclick="addIngredientRowFromButton('${accord.id}')">+ Add ingredient</button><span class="section-sub" style="margin:0;">Loading it uses <strong>100% Neat</strong> active weights</span></div>`}</div>`;
     }
-    function accordMetaText(a) { const fam = getAccordDominantFamily(a), x = accordFacts(a), mat = libraryMaterial(a.id) || newAccordMaterial(libraryAsVersion(a)); return [fam === 'Unclassified' ? '' : fam, x.note, `Strength ${mat.strength || 5}/10`, x.lasts, x.total ? `You have ${x.owned} of ${x.total}` : ''].filter(Boolean).join(' · '); }
+    function accordMetaText(a) { const fam = getAccordDominantFamily(a), x = accordFacts(a), mat = libraryMaterial(a.id) || newAccordMaterial(libraryAsVersion(a)); return [fam === 'Unclassified' ? '' : fam, x.note, `Strength ${mat.strength || 5}/10`, x.lasts, x.total ? `${x.owned} of ${x.total} in stock` : ''].filter(Boolean).join(' · '); }
     function renderAccordLibraryDetail(asHtml = false) {
       const host = document.getElementById('accord-library-detail'), accord = accordLibrary.find(a => a.id === selectedAccordId); if (!host) return;
       if (accordDraftIsClean()) accordDraft = null; // the recipe may have changed
@@ -5196,7 +5204,7 @@
       renderFilterButtons();
       const filtered = getFilteredMaterials();
       document.getElementById('inventory-count').textContent = `${filtered.length} of ${rawMaterials().length}`;
-      renderMaterialList(filtered, 'material-list'); if (workspaceView === 'formulas') renderTrialMaterials();
+      refreshAccordRows(); renderMaterialList(filtered, 'material-list'); if (workspaceView === 'formulas') renderTrialMaterials();
       renderBlotterRail();
     }
     function familyPillHtml(family) {
@@ -5372,11 +5380,11 @@
       chips.innerHTML = list.map(mat => `<div class="blotter-chip" ${isMaterialMasked(mat) ? '' : `style="--fam:${getAccordFamilyColor(mat.family)};"`} title="Open ${escapeHtml(codeOf(mat))}" onclick="openFromBlotter('${mat.id}')"><span class="code">${escapeHtml(codeOf(mat))}</span><span class="name">${escapeHtml(isMaterialMasked(mat) ? `Blind ${mat.code}` : (mat.name || 'Untitled'))}</span><button type="button" class="x" onclick="event.stopPropagation(); toggleStudy('${mat.id}', false)">×</button></div>`).join('');
     }
     function openFromBlotter(id) { const lib = accordSource(materials.find(m => m.id === id))?.libraryId; if (lib) return openAccordPage(lib); selectMaterial(id); if (workspaceView !== 'organ' || organMode !== 'materials') { organMode = 'materials'; setWorkspaceView('organ'); } showItem(); }
-    function toggleStudy(id, force) { const mat = materials.find(m => m.id === id); if (!mat) return; const next = typeof force === 'boolean' ? force : !mat.studying; mat.studying = next; mat.studyStartedAt = next ? (new Date().toISOString()) : null; saveData(); renderFilteredViews(); refreshAccordStars(); if (mat.id === getActiveMaterial()?.id) updateStudyToggleButton(mat); showToast(next ? `${codeOf(mat)} → blotter` : `${codeOf(mat)} off blotter`); }
-    function refreshAccordStars() { document.querySelectorAll('#accord-library-list [data-accord-id]').forEach(row => { const a = accordLibrary.find(x => x.id === row.dataset.accordId), star = row.querySelector('.study-star-btn'); if (a && star) star.outerHTML = accordStarHtml(a); }); }
+    function toggleStudy(id, force) { const mat = materials.find(m => m.id === id); if (!mat) return; const next = typeof force === 'boolean' ? force : !mat.studying; mat.studying = next; mat.studyStartedAt = next ? (new Date().toISOString()) : null; saveData(); renderFilteredViews(); if (mat.id === getActiveMaterial()?.id) updateStudyToggleButton(mat); showToast(next ? `${codeOf(mat)} → blotter` : `${codeOf(mat)} off blotter`); }
+    function refreshAccordRows() { document.querySelectorAll('#accord-library-list [data-accord-id]').forEach(row => { const a = accordLibrary.find(x => x.id === row.dataset.accordId), star = row.querySelector('.study-star-btn'); if (!a || !star) return; star.outerHTML = accordStarHtml(a); row.querySelector('.fill-bar').outerHTML = accordBarHtml(a); }); }
     function toggleStudyActive() { const mat = getActiveMaterial(); if (!mat) return; if (accordDraft?.mat === mat) keepAccordDraft(true); toggleStudy(mat.id); }
     function updateStudyToggleButton(mat) { if (!mat) return; const on = Boolean(mat.studying); document.querySelectorAll('#btn-study-toggle, #accord-blotter-btn').forEach(btn => { btn.textContent = on ? '★ On blotter' : '☆ Blotter'; btn.classList.toggle('btn-amber', on); btn.classList.toggle('btn-outline', !on); }); }
-    function clearBlotter() { const n = materials.filter(m => m.studying).length; if (!n) return; materials.forEach(m => { m.studying = false; m.studyStartedAt = null; }); saveData(); renderFilteredViews(); refreshAccordStars(); const active = getActiveMaterial(); if (active) updateStudyToggleButton(active); showToast(`Cleared ${n} from blotter`); }
+    function clearBlotter() { const n = materials.filter(m => m.studying).length; if (!n) return; materials.forEach(m => { m.studying = false; m.studyStartedAt = null; }); saveData(); renderFilteredViews(); const active = getActiveMaterial(); if (active) updateStudyToggleButton(active); showToast(`Cleared ${n} from blotter`); }
     function selectMaterial(id) { if (selectedId !== id) closeBottleDrawers(false); selectedId = id; try { if (id) localStorage.setItem(LAST_SELECTED_KEY, id); } catch (_) {} renderFilteredViews(); renderDetailEditor(); requestAnimationFrame(() => resizeAllCanvases()); }
     function resolveDefaultSelectedId() {
       try { const last = localStorage.getItem(LAST_SELECTED_KEY); if (last && materials.some(m => m.id === last && !m.accordRecipe)) return last; } catch (_) {}
@@ -5563,6 +5571,7 @@
       const rawG = (batchG * targetPct) / src.stockPct, concStr = `${targetPct}%`;
       if (!customLists.dilutions.includes(concStr)) { customLists.dilutions.push(concStr); saveCustomLists(false); }
       const finalNote = (document.getElementById('make-dil-note')?.value?.trim() || '') || `${batchG}g from ${src.label}`;
+      if (mat.accordRecipe && mat.stockStatus === 'Out of Stock') mat.stockStatus = 'In Stock';
       mat.dilutions.push({ id: 'dil-' + Date.now(), conc: concStr, solvent: carrier, grams: Number(batchG.toFixed(3)), date: todayIsoDate(), note: finalNote });
       const shouldDeduct = src.isShelfBottle && Boolean(document.getElementById('make-dil-deduct')?.checked);
       if (shouldDeduct && src.bottle) src.bottle.grams = Number(Math.max(0, (parseFloat(src.bottle.grams) || 0) - rawG).toFixed(2));
@@ -5574,6 +5583,7 @@
     function quickLogPresetBottle(concStr, solventStr, grams) {
       const mat = getActiveMaterial(); if (!mat) return;
       const neat = isNeatConc(concStr), finalConc = neat ? '100%' : concStr, finalSolv = neat ? 'Neat' : (solventStr || getLiquidCarriers()[0]);
+      if (mat.accordRecipe && mat.stockStatus === 'Out of Stock') mat.stockStatus = 'In Stock';
       mat.dilutions.push({ id: 'dil-' + Date.now(), conc: finalConc, solvent: finalSolv, grams: Number((parseFloat(grams) || 10).toFixed(2)), date: todayIsoDate(), note: '' });
       const flipped = autoMarkInStockIfDiluted(mat, finalConc);
       saveData(); renderDetailEditor(); renderFilteredViews(); populateFormulaMaterialSelect();
@@ -5653,6 +5663,7 @@
       const conc = document.getElementById('quick-dil-conc').value, neat = isNeatConc(conc), solvent = neat ? 'Neat' : document.getElementById('quick-dil-solvent').value;
       if (conc === EDIT_LIST_SENTINEL || (!neat && solvent === EDIT_LIST_SENTINEL)) return;
       const grams = Math.max(0, parseFloat(document.getElementById('quick-dil-grams').value) || 0), note = document.getElementById('quick-dil-note').value.trim();
+      if (mat.accordRecipe && mat.stockStatus === 'Out of Stock') mat.stockStatus = 'In Stock';
       mat.dilutions.push({ id: 'dil-' + Date.now(), conc: neat ? '100%' : conc, solvent, grams, date: todayIsoDate(), note });
       const flipped = autoMarkInStockIfDiluted(mat, conc);
       document.getElementById('quick-dil-grams').value = '10'; document.getElementById('quick-dil-note').value = '';
