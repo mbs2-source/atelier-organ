@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v4.1)</title>
+  <title>Marlon’s Organ — private bench book (v4.2)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -748,7 +748,7 @@
       --field: rgba(255, 255, 255, 0.72); --field-shadow: inset 0 1px 3px rgba(52, 66, 116, 0.11); --pill: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(244, 247, 255, 0.78)); --pill-shadow: 0 2px 7px rgba(52, 66, 116, 0.15), inset 0 1px 0 #FFFFFF;
       --blue: linear-gradient(180deg, #1F6EEA, #0A52D2); --blue-shadow: 0 7px 16px -5px rgba(13, 90, 224, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45); --peach: linear-gradient(180deg, #FFD9B8, #FFC4AE); --pink: linear-gradient(180deg, #FFB9CB, #FF9DB7); --on-warm: #4A1B12;
       --seg-on: #FFFFFF; --row-on: rgba(255, 255, 255, 0.78); --row-hover: rgba(255, 255, 255, 0.46);
-      --top-ink: #8F4300; --top-bg: rgba(255, 186, 128, 0.36); --heart-ink: #A01C50; --heart-bg: rgba(255, 157, 190, 0.32); --base-ink: #4A3AA8; --base-bg: rgba(150, 140, 240, 0.26);
+      --note-ink: #475066; --note-bg: rgba(100, 112, 140, 0.15);
       --seg-top: #F7A35C; --seg-heart: #F07AA2; --seg-base: #8B80E6;
       --inst-bg: transparent; --inst-border: var(--hairline); --inst-divider: var(--hairline); --inst-text: #11141D; --inst-muted: #474E63; --inst-card-bg: rgba(255, 255, 255, 0.5); --inst-card-border: rgba(255, 255, 255, 0.8);
       --inst-btn-bg: rgba(255, 255, 255, 0.8); --inst-btn-border: var(--hairline); --inst-btn-text: #2B3246; --inst-btn-hover-bg: #FFFFFF; --inst-btn-hover-text: #0B57D0;
@@ -768,7 +768,7 @@
       --field: rgba(8, 12, 26, 0.38); --field-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3); --pill: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.07)); --pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       --blue: linear-gradient(180deg, #2A69DE, #1B50C2); --blue-shadow: 0 7px 18px -5px rgba(28, 92, 230, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.32); --peach: linear-gradient(180deg, #F9C9A4, #EFAD94); --pink: linear-gradient(180deg, #F7A8BE, #EC88A6);
       --seg-on: rgba(255, 255, 255, 0.19); --row-on: rgba(255, 255, 255, 0.13); --row-hover: rgba(255, 255, 255, 0.06);
-      --top-ink: #FFC68F; --top-bg: rgba(255, 160, 90, 0.18); --heart-ink: #FFB0C8; --heart-bg: rgba(255, 120, 165, 0.18); --base-ink: #C6BEFF; --base-bg: rgba(150, 138, 255, 0.21);
+      --note-ink: #CBD3E4; --note-bg: rgba(200, 212, 240, 0.14);
       --inst-text: #F3F5FC; --inst-muted: #B3BCD4; --inst-card-bg: rgba(255, 255, 255, 0.045); --inst-card-border: rgba(214, 224, 255, 0.1); --inst-btn-bg: rgba(255, 255, 255, 0.09); --inst-btn-text: #DCE3F6; --inst-btn-hover-bg: rgba(255, 255, 255, 0.17); --inst-btn-hover-text: #FFFFFF;
       --inst-cyan-text: #9CC2FF; --inst-cyan-border: rgba(140, 184, 255, 0.36); --inst-cyan-bg: rgba(110, 165, 255, 0.15); --inst-viz-bg: #0D1222; --inst-viz-header: rgba(255, 255, 255, 0.05); --inst-overlay-bg: rgba(20, 26, 46, 0.8); --inst-overlay-border: rgba(214, 224, 255, 0.16); --inst-caption-title: #9CC2FF; --inst-caption-desc: #D5DCF0;
       --inst-track: rgba(196, 208, 255, 0.17); --inst-slider-thumb-bg: #7FB0FF; --inst-slider-thumb-border: #161C30; --inst-tip-bg: rgba(32, 39, 64, 0.96); --inst-tip-border: rgba(140, 184, 255, 0.5); --inst-matcher-bg: rgba(255, 255, 255, 0.04); --inst-matcher-item: rgba(255, 255, 255, 0.06); --inst-matcher-item-hover: rgba(255, 255, 255, 0.12);
@@ -840,9 +840,8 @@
     .ifra-near, .due-pill.is-due, .verdict-pill.rework, .verdict-btn.rework.is-on, .tab-badge { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); } .tab-badge { border-radius: 999px; padding: 2px 8px; } .tab-badge.is-over { background: var(--danger-soft); color: var(--danger); }
     .ifra-ok, .ifra-warn, .ifra-near, .ifra-neutral { font-size: 11px; padding: 3px 9px; } .ifra-ok { border-color: rgba(40, 150, 105, 0.35); } .ifra-warn { border-color: rgba(200, 40, 70, 0.4); } .ws-warn-sub { color: var(--warn); opacity: 1; }
     .v11-warn-banner, .mix-changed, .blind-reveal-bar { background: var(--warn-soft); border-color: var(--warn-line); border-radius: 18px; } .accord-parts { border-radius: 18px; }
-    .accord-tier-pill.top, .v11-pyr-badge.top, .v11-pyr-btn.active-top, body.dark-studio :is(.accord-tier-pill.top, .v11-pyr-badge.top, .v11-pyr-btn.active-top) { background: var(--top-bg); color: var(--top-ink); border-color: transparent; box-shadow: none; }
-    .accord-tier-pill.heart, .v11-pyr-badge.heart, .v11-pyr-btn.active-heart, body.dark-studio :is(.accord-tier-pill.heart, .v11-pyr-badge.heart, .v11-pyr-btn.active-heart) { background: var(--heart-bg); color: var(--heart-ink); border-color: transparent; box-shadow: none; }
-    .accord-tier-pill.base, .v11-pyr-badge.base, .v11-pyr-btn.active-base, body.dark-studio :is(.accord-tier-pill.base, .v11-pyr-badge.base, .v11-pyr-btn.active-base) { background: var(--base-bg); color: var(--base-ink); border-color: transparent; box-shadow: none; }
+    :is(.accord-tier-pill, .v11-pyr-badge):is(.top, .heart, .base), body.dark-studio :is(.accord-tier-pill, .v11-pyr-badge):is(.top, .heart, .base) { background: var(--note-bg); color: var(--note-ink); border-color: transparent; box-shadow: none; }
+    .v11-pyr-btn:is(.active-top, .active-heart, .active-base), body.dark-studio .v11-pyr-btn:is(.active-top, .active-heart, .active-base) { background: var(--seg-on); color: var(--obsidian); border-color: transparent; box-shadow: 0 1px 4px rgba(20, 30, 60, 0.16); }
     .v11-frm-pyr-seg-top, body.dark-studio .v11-frm-pyr-seg-top { background: var(--seg-top); } .v11-frm-pyr-seg-heart, body.dark-studio .v11-frm-pyr-seg-heart { background: var(--seg-heart); } .v11-frm-pyr-seg-base, body.dark-studio .v11-frm-pyr-seg-base { background: var(--seg-base); }
     .source-pill.stock, body.dark-studio .source-pill.stock { background: var(--parchment); color: var(--slateink); border-color: transparent; } .fill-bar { border-color: color-mix(in srgb, var(--slateink) 55%, transparent); }
     .toast-msg { padding: 12px 18px; border-radius: 18px; background: rgba(24, 30, 52, 0.94); border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 16px 40px -10px rgba(20, 28, 62, 0.5); } .toast-msg button { color: #9CC2FF; } .toast-msg.error { background: #A3142B; } .calc-sheet { border-radius: 18px; }
