@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v5.6)</title>
+  <title>Marlon’s Organ — private bench book (v5.7)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -872,6 +872,10 @@
     .bl-edit-box { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 2px 0 8px; padding: 12px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--glass-inner); } .bl-edit-box label { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 11.5px; color: var(--slateink); } .bl-edit-box :is(input, select) { width: 100%; min-width: 0; font-size: 13px; }
     .bl-wide { grid-column: 1 / 3; } .bl-actions { grid-column: 3 / -1; display: flex; flex-wrap: wrap; align-items: center; align-self: end; justify-content: flex-end; gap: 6px; font-size: 11.5px; color: var(--slateink); } .bl-actions .btn-outline, .bl-foot .btn-outline { padding: 6px 12px; font-size: 12px; }
     .bl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px 0 10px; } #stock-status-row { display: flex; align-items: center; gap: 7px; margin-left: auto; font-size: 12px; color: var(--slateink); } #stock-status-row.hidden { display: none; } #stock-status-row select { width: 132px; padding-top: 5px; padding-bottom: 5px; font-size: 12px; } #bottle-panel .shelf-drawer { margin: 10px 0 0; }
+    .bl-used { display: block; padding: 7px 10px; border: none; background: none; text-align: left; font-size: 12.5px; color: var(--slateink); cursor: pointer; } .bl-used strong { font-weight: 600; color: var(--charcoal); } .bl-used:hover { color: var(--charcoal); } .bl-caret { display: inline-block; width: 15px; }
+    .bl-mixes { max-height: 236px; overflow-y: auto; margin: 0 0 6px; padding: 4px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--glass-inner); } .bl-mixes button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 7px 10px; border: none; border-radius: 12px; background: none; text-align: left; font-size: 12.5px; color: var(--charcoal); cursor: pointer; } .bl-mixes button:hover { background: var(--row-hover); }
+    .bl-day { flex: 0 0 auto; min-width: 46px; color: var(--slateink); } .bl-trial { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; } .bl-took { flex-shrink: 0; max-width: 50%; text-align: right; font-variant-numeric: tabular-nums; } .bl-took small { display: block; font-size: 11.5px; color: var(--slateink); }
+    @media (pointer: coarse) { .bl-used { padding: 11px 10px; } .bl-mixes button { min-height: 44px; } }
     #bottle-changed { padding: 6px 10px; font-size: 12.5px; color: var(--slateink); } .ws-bottle-sub { margin-top: 2px; font-size: 11.5px; color: var(--slateink); }
     @container (max-width: 520px) { .bl-edit-box { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bl-wide, .bl-actions { grid-column: 1 / -1; } }
     @media (pointer: coarse) { .bl-edit-box :is(input, select), .bl-foot select { font-size: 16px; } .bl-line { min-height: 46px; } .bl-edit { padding: 10px 4px 10px 8px; } }
@@ -1721,6 +1725,7 @@
     <div id="bottle-panel">
       <div id="bottle-changed" class="hidden"></div>
       <div id="active-dilutions-list"></div>
+      <div id="bottle-usage" class="hidden"></div>
       <div class="bl-foot">
         <button type="button" id="btn-toggle-log-bottle" class="btn-outline" onclick="toggleBottleDrawer('log')">+ Add bottle</button>
         <button type="button" id="btn-toggle-make-dil" class="btn-outline" onclick="toggleBottleDrawer('make')">Make dilution</button>
@@ -3338,7 +3343,7 @@
         if (compareMaterialId === oldId) compareMaterialId = nextId;
         formulas.forEach(f => {
           if (f.anchorMaterialId === oldId) f.anchorMaterialId = nextId;
-          (f.lines || []).forEach(l => { if (l.materialId === oldId) l.materialId = nextId; });
+          (f.lines || []).forEach(l => { if (l.materialId === oldId) l.materialId = nextId; }); relinkMixes(f, oldId, nextId);
         });
         Object.keys(accordIngredientMappings || {}).forEach(key => { if (accordIngredientMappings[key] === oldId) accordIngredientMappings[key] = nextId; });
         try { if (localStorage.getItem(LAST_SELECTED_KEY) === oldId) localStorage.setItem(LAST_SELECTED_KEY, nextId); } catch (e) {}
@@ -4315,9 +4320,13 @@
     }
     function sigOfState(st) { return { materials: makeSig(st.materials), formulas: makeSig(st.formulas), accordLibrary: makeSig(st.accordLibrary), accordIngredientMappings: makeSig(st.accordIngredientMappings), lists: pickLists(st.lists) }; }
     function relinkAccordParts(mats, oldId, nextId) { mats.forEach(m => m.accordRecipe?.parts.forEach(p => { if (p.materialId === oldId) p.materialId = nextId; })); }
+    function relinkMixes(f, oldId, nextId) {
+      const fix = x => x.materialId === oldId ? { ...x, materialId: nextId } : x;
+      if ((f.mixes || []).some(m => [...(m.taken || []), ...(m.recipe?.lines || [])].some(x => x.materialId === oldId))) f.mixes = f.mixes.map(m => ({ ...m, taken: (m.taken || []).map(fix), ...(m.recipe?.lines ? { recipe: { ...m.recipe, lines: m.recipe.lines.map(fix) } } : {}) }));
+    }
     function relinkMaterialId(st, oldId, nextId) {
       relinkAccordParts(st.materials, oldId, nextId);
-      st.formulas.forEach(f => { if (f.anchorMaterialId === oldId) f.anchorMaterialId = nextId; f.lines.forEach(l => { if (l.materialId === oldId) l.materialId = nextId; }); });
+      st.formulas.forEach(f => { if (f.anchorMaterialId === oldId) f.anchorMaterialId = nextId; f.lines.forEach(l => { if (l.materialId === oldId) l.materialId = nextId; }); relinkMixes(f, oldId, nextId); });
       Object.keys(st.accordIngredientMappings).forEach(k => { if (st.accordIngredientMappings[k] === oldId) st.accordIngredientMappings[k] = nextId; });
     }
     function freeMaterialId(code, taken) { const num = (String(code || '').match(/\d+/) || ['0'])[0].padStart(3, '0'); let id = `mat-${num}`, n = 2; while (taken.has(id)) id = `mat-${num}-${n++}`; return id; }
@@ -5673,6 +5682,7 @@
       const neatEq = dils.reduce((n, d) => n + bottleGrams(d) * (parseConcNumber(d.conc) / 100), 0); sumEl.textContent = dils.length > 1 && neatEq > 0 ? `${neatEq >= 1 ? neatEq.toFixed(1) : formatBenchGrams(neatEq)} g neat in all` : '';
       const changed = Boolean(mat.accordRecipe) && dils.length > 0 && accordRecipeChanged(mat); noteEl.classList.toggle('hidden', !changed);
       noteEl.innerHTML = changed ? `The recipe has changed since you made this. <button type="button" class="link-btn amber" onclick="updateAccordMaterial('${escapeHtml(mat.id)}')">Use the current recipe</button>` : '';
+      renderUsage(mat);
       const used = new Set(inTrial && !isVersionMasked(inTrial) ? inTrial.lines.map(l => lineBottle(l, mat)?.id).filter(Boolean) : []);
       const baseDils = customLists.dilutions || ['100%', '20%', '10%', '5%', '1%', '0.1%'], carriers = getLiquidCarriers(), id = escapeHtml(mat.id);
       const html = !dils.length ? `<div class="bl-none"><span>No bottles yet.</span><button type="button" class="link-btn amber" onclick="quickLogPresetBottle('100%', 'Neat', 10)">Log 10 g neat</button><button type="button" class="link-btn amber" onclick="openMakeDilutionDrawer(null, 10, 10)">Make 10 g at 10% ${escapeHtml(carriers[0])}</button></div>`
@@ -5687,6 +5697,33 @@
       const back = field && host.querySelector(`[data-bottle-edit="${CSS.escape(on)}"] [data-f="${field}"]`);
       if (back) { back.focus({ preventScroll: true }); if (el.tagName === 'INPUT') { if (!force && el.value !== el.defaultValue) back.value = el.value; else back.select(); } }
       if (activeBottleDrawer === 'make') recalculateInlineMakeDilution();
+    }
+    /* ----- v5.7 WHAT WENT INTO MIXES -----
+       Counted from what "Mixed it" recorded, whether or not a bottle was subtracted. A 10% bottle counts for a tenth of its
+       weight, so different strengths add up to one amount. Trials that are blind stay out, or the list would give them away. */
+    let usageOpenFor = '', usageKey = '';
+    function materialUsage(mat) {
+      const seen = new Set(), rows = [];
+      formulas.forEach(f => { if (!isVersionMasked(f)) (f.mixes || []).forEach(mix => {
+        if (seen.has(mix.id)) return; seen.add(mix.id);
+        const parts = mix.recipe?.lines ? mix.recipe.lines.filter(l => l.materialId === mat.id).map(l => ({ grams: Number(l.weighed ?? l.grams) || 0, pct: Number(l.pct) || 100 }))
+          : mix.taken.filter(t => t.materialId === mat.id).map(t => ({ grams: Number(t.grams) || 0, pct: parseConcNumber(mat.dilutions.find(d => d.id === t.bottleId)?.conc || '100%') })); // recorded before mixes kept their recipe
+        const poured = new Map(); parts.forEach(p => { if (p.grams > 0) poured.set(p.pct, (poured.get(p.pct) || 0) + p.grams); });
+        if (poured.size) rows.push({ f, mix, poured: [...poured], neat: [...poured].reduce((n, [pct, g]) => n + g * pct / 100, 0) });
+      }); });
+      return rows.sort((a, b) => b.mix.date.localeCompare(a.mix.date));
+    }
+    function usageGrams(g) { return `${g >= 0.1 ? Number(g.toFixed(2)) : Number(g.toFixed(4))} g`; }
+    function renderUsage(mat) {
+      const el = document.getElementById('bottle-usage'), rows = isMaterialMasked(mat) ? [] : materialUsage(mat), open = usageOpenFor === mat.id, diluted = rows.some(r => r.poured.some(([pct]) => pct < 100));
+      const day = iso => shortDay(iso) + (iso.slice(0, 4) === todayIsoDate().slice(0, 4) ? '' : ` ${iso.slice(0, 4)}`);
+      const html = !rows.length ? '' : `<button type="button" class="bl-used" aria-expanded="${open}" title="From the mixes you recorded with Mixed it" onclick="toggleUsage()"><span class="bl-caret" aria-hidden="true">${open ? '▾' : '▸'}</span>Used <strong>${usageGrams(rows.reduce((n, r) => n + r.neat, 0))}</strong> in ${rows.length} mix${rows.length === 1 ? '' : 'es'}${diluted ? ', counted as neat' : ''}</button>${open ? `<div class="bl-mixes">${rows.map(r => `<button type="button" title="See this mix" onclick="openUsedMix('${escapeHtml(r.f.id)}', '${escapeHtml(r.mix.id)}')"><span class="bl-day">${escapeHtml(day(r.mix.date))}</span><span class="bl-trial">${escapeHtml(formulaFullTitle(r.f))}</span><span class="bl-took">${r.poured.map(([pct, g]) => `${usageGrams(g)} ${pct >= 100 ? 'neat' : `at ${pct}%`}`).join(' + ')}${r.poured.some(([pct]) => pct < 100) ? `<small>${usageGrams(r.neat)} as neat</small>` : ''}</span></button>`).join('')}</div>` : ''}`;
+      el.classList.toggle('hidden', !html); if (html !== usageKey) { const had = el.contains(document.activeElement) && document.activeElement.classList.contains('bl-used'); el.innerHTML = html; if (had) el.querySelector('.bl-used')?.focus({ preventScroll: true }); usageKey = html; }
+    }
+    function toggleUsage() { const mat = bottleMaterial(); if (!mat) return; usageOpenFor = usageOpenFor === mat.id ? '' : mat.id; renderUsage(mat); showOpenBottles(); }
+    function openUsedMix(formulaId, mixId) {
+      if (workspaceView !== 'formulas') carryOpenRow('formulas'); closeAccordPeek(); openVersion(formulaId); setFormulaTab('weigh');
+      if (getActiveFormula()?.id === formulaId) openMixRecipe(mixId);
     }
     function toggleBottleLine(id) { openBottleId = openBottleId === id ? '' : id; renderBottlePanel(true); if (openBottleId) document.querySelector('.bl-edit-box')?.scrollIntoView({ block: 'nearest' }); }
     // Redraws once the cursor has reached the next box, so Tab goes from one to the other
