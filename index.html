@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v5.3)</title>
+  <title>Marlon’s Organ — private bench book (v5.4)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -3556,7 +3556,6 @@
       hideAccordIngAutocomplete(); hideFormulaMatSearchMenu(); renderFormulaBench();
     }
     function openAccordPage(id) {
-      if (accordEditDirty() && accordEditDraft.id !== id) return afterAccordEdit(() => openAccordPage(id));
       selectedAccordId = id; keepDirtyAccordEdit(); accordTab = 'smell'; organMode = 'accords'; closeBottleDrawers();
       if (!getFilteredAccords().some(a => a.id === id)) { accordLibraryFamilyFilter = 'ALL'; accordLibraryKindFilter = 'all'; accordLibrarySearch = ''; showAllNotes(); }
       setWorkspaceView('organ'); showItem();
@@ -3674,7 +3673,7 @@
       list.innerHTML = filtered.length ? filtered.map(a => accordRowHtml(a, `data-accord-id="${escapeHtml(a.id)}" onclick="selectAccordLibraryRecord('${escapeHtml(a.id)}')"`, a.id === selectedAccordId ? 'selected' : '', accordStarHtml(a))).join('') : '<div class="mat-item" style="cursor:default;"><p class="mat-snippet" style="margin:0; white-space:normal;">No accords match.</p></div>';
       renderAccordLibraryDetail();
     }
-    function selectAccordLibraryRecord(id) { if (accordEditDraft?.id === id && id === selectedAccordId) return showItem(); if (accordEditDirty()) return afterAccordEdit(() => selectAccordLibraryRecord(id)); if (id !== selectedAccordId) closeBottleDrawers(); selectedAccordId = id; accordEditDraft = null; hideAccordIngAutocomplete(); renderAccordLibraryList(); showItem(); }
+    function selectAccordLibraryRecord(id) { if (id !== selectedAccordId) closeBottleDrawers(); selectedAccordId = id; hideAccordIngAutocomplete(); renderAccordLibraryList(); showItem(); }
     function toggleAccordPartsSort() { setTimeout(() => { if (peekAccordId) renderAccordPeek(); }); accordSortMode = accordSortMode === 'parts-desc' ? 'parts-asc' : (accordSortMode === 'parts-asc' ? 'order' : 'parts-desc'); renderAccordLibraryDetail(); }
     function applyAccordScaleToActive() {
       const target = parseFloat(document.getElementById('accord-scale-target-input')?.value);
@@ -3801,23 +3800,27 @@
         host.innerHTML = `<div style="padding:46px 26px; text-align:center;"><div class="code-badge" style="display:inline-block; margin-bottom:10px;">Accords</div><h2 class="font-serif" style="margin:0 0 8px; font-size:22px;">${accordLibrary.length ? 'Choose an accord' : 'Ready to load from Google Sheets'}</h2><p class="section-sub" style="max-width:440px; margin:0 auto 16px;">${accordLibrary.length ? 'Pick an accord from the list to see its recipe or load it into My Trials.' : 'Pull your saved accords from Google Sheets, build a brand-new accord from scratch, or import a CSV file.'}</p><div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">${!accordLibrary.length ? `<button type="button" class="btn-amber" onclick="${sheetsWebAppUrl ? 'syncNow()' : 'openSyncModal()'}">${sheetsWebAppUrl ? '↻ Pull from Google Sheet' : 'Connect Google Sheet'}</button>` : ''}<button type="button" class="btn-outline" onclick="createNewAccordFromScratch()">+ New Accord</button><button type="button" class="btn-outline" onclick="openAccordCsvImportModal()">↑ Import CSV</button></div></div>`;
         placeMaterialPanels(); return;
       }
-      const editing = Boolean(accordEditDraft && accordEditDraft.id === accord.id), a = editing ? accordEditDraft : accord;
-      const rawTotal = (a.ingredients || []).reduce((s, i) => s + Math.max(0, Number(i.parts) || 0), 0), previewTarget = (!editing && a.isReference && accordPreviewScaleMap[a.id]) ? accordPreviewScaleMap[a.id] : null;
-      const scaleFactor = (previewTarget && rawTotal > 0) ? (previewTarget / rawTotal) : 1, shownTotal = rawTotal * scaleFactor, scaleInputVal = previewTarget || (rawTotal > 0 ? Math.round(rawTotal) : 1000);
-      const load = computeAccordAromaticLoad(a.ingredients), domFam = getAccordDominantFamily(a), tags = (Array.isArray(a.tags) && a.tags.length) ? a.tags : (domFam && domFam !== 'Unclassified' ? [domFam] : []);
-      const tab = editing ? 'recipe' : accordTab;
+      const editing = asHtml, a = editing ? accordEditDraft : accord;
+      const domFam = getAccordDominantFamily(a), tags = (Array.isArray(a.tags) && a.tags.length) ? a.tags : (domFam && domFam !== 'Unclassified' ? [domFam] : []);
+      const tab = accordTab;
       const titleHtml = editing ? `<input class="input-field" style="width:100%; font-size:20px; font-weight:600;" value="${escapeHtml(a.name)}" placeholder="Accord name…" oninput="updateAccordDraftName(this.value)" />` : `<h2 class="font-serif accord-title">${escapeHtml(a.name)}</h2>`;
       const actionsHtml = editing ? `<button type="button" class="btn-outline" onclick="cancelAccordEdit()">Cancel</button><button type="button" class="btn-amber" onclick="saveAccordEditDraft()">Save Accord</button>` : `<button type="button" class="btn-outline" onclick="startAccordEdit('${a.id}')">Edit</button><button type="button" class="btn-outline" onclick="duplicateAccord('${a.id}')">Duplicate</button><button type="button" id="accord-blotter-btn" class="btn-outline" onclick="toggleStudyActive()" title="Pin this accord to the blotter rail">☆ Blotter</button><button type="button" class="btn-amber" onclick="beginLoadAccordIntoTrial('${a.id}')">Load into My Trials (Neat)</button>`;
       const tagsHtml = tags.map(t => `<span class="accord-tag-chip">${escapeHtml(t)}<button type="button" aria-label="Remove tag" onclick="removeTagFromAccord('${a.id}','${escapeHtml(t).replace(/'/g, "\\'")}')">×</button></span>`).join('');
       const meta = accordMetaText(a);
       const head = `<div class="editor-section editor-top"><div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;"><div style="min-width:210px; flex:1;"><div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;"><span class="code-badge">${accordNumber(a)}</span>${a.isReference ? '' : '<span class="v11-pyr-badge base">Custom</span>'}</div>${titleHtml}<div class="font-mono accord-meta-line">${escapeHtml(meta)}</div></div><div class="accord-library-actions">${actionsHtml}</div></div></div>`;
-      const tabs = editing ? '' : `<div class="mat-tabs" role="tablist" aria-label="Accord">${[['smell', 'Smell'], ['bottles', 'Bottles'], ['recipe', 'Recipe'], ['details', 'Details']].map(([k, t]) => `<button type="button" role="tab" id="accord-tab-${k}" class="${tab === k ? 'active' : ''}" aria-selected="${tab === k}" onclick="setAccordTab('${k}')">${t}</button>`).join('')}</div>`;
-      const scale = `<div class="editor-section" style="padding-bottom:0 !important; border-bottom:none;"><div class="accord-scale-bar" style="margin-top:0;"><span class="parts-strong" id="accord-summary-parts">${shownTotal.toFixed(2)} parts</span><span class="muted-seg">normalized to 1000</span><span style="display:inline-flex; align-items:center; gap:6px;"><span class="muted-seg">Scale to</span><input type="number" id="accord-scale-target-input" class="accord-scale-input" min="1" step="10" value="${scaleInputVal}" onkeydown="if(event.key==='Enter'){event.preventDefault();applyAccordScaleToActive();}" /><button type="button" class="accord-scale-apply" onclick="applyAccordScaleToActive()">Apply</button>${previewTarget ? `<button type="button" class="link-btn" onclick="resetAccordPreviewScale('${a.id}')">Reset</button>` : ''}</span><span class="muted-seg" id="accord-summary-load" style="margin-left:auto;">Aromatic load ${load.toFixed(1)}%</span></div></div>`;
+      const tabs = editing ? '' : `<div class="mat-tabs" role="tablist" aria-label="Accord">${[['smell', 'Smell'], ['bottles', 'Bottles'], ['details', 'Details']].map(([k, t]) => `<button type="button" role="tab" id="accord-tab-${k}" class="${tab === k ? 'active' : ''}" aria-selected="${tab === k}" onclick="setAccordTab('${k}')">${t}</button>`).join('')}</div>`;
       const row = (label, html) => `<div class="accord-detail-row"><span class="field-label">${label}</span><div>${html}</div></div>`;
       const details = `<div class="editor-section">${row('Tags', `${tagsHtml}<button type="button" class="accord-export-btn" onclick="addTagToAccord('${a.id}')">+ Tag</button>`)}${row('Matched materials', `<button type="button" class="btn-outline" onclick="openAccordMappingModal('${a.id}')">Mappings</button>`)}${row('Export', `<button type="button" class="btn-outline" onclick="exportAccordCSV('${a.id}')">CSV</button><button type="button" class="btn-outline" onclick="exportAccordPDF('${a.id}')">PDF</button>`)}${row('Source', `<span class="section-sub" style="margin:0;">${a.isReference ? 'From your Google Sheet. Your changes save here and in the sheet.' : 'Your own accord. It saves here and in your Google Sheet.'}</span>`)}</div><div class="editor-section" style="text-align:right;"><button type="button" class="btn-outline" onclick="deleteLibraryAccord('${a.id}')">Delete this accord</button></div>`;
-      const page = head + tabs + (tab === 'details' ? details : tab === 'recipe' ? scale + (editing ? heldNote(a.id) : '') + renderAccordComposition(a, editing, scaleFactor) : ''); if (asHtml) return page;
-      host.innerHTML = page; placeMaterialPanels();
-      if (!editing) { const mat = libraryMaterial(a.id), n = mat?.dilutions.length || 0; document.getElementById('accord-tab-bottles').textContent = n ? `Bottles (${n})` : 'Bottles'; updateStudyToggleButton(mat || { studying: false }); }
+      if (editing) return head + accordScale(a, true).html + heldNote(a.id) + renderAccordComposition(a, true, 1);
+      host.innerHTML = head + tabs + (tab === 'details' ? details : ''); placeMaterialPanels();
+      const mat = libraryMaterial(a.id), n = mat?.dilutions.length || 0; document.getElementById('accord-tab-bottles').textContent = n ? `Bottles (${n})` : 'Bottles'; updateStudyToggleButton(mat || { studying: false });
+    }
+    // Total parts, scaling and aromatic load, above the recipe
+    function accordScale(a, editing = false) {
+      const rawTotal = (a.ingredients || []).reduce((s, i) => s + Math.max(0, Number(i.parts) || 0), 0), previewTarget = (!editing && a.isReference && accordPreviewScaleMap[a.id]) ? accordPreviewScaleMap[a.id] : null;
+      const scaleFactor = (previewTarget && rawTotal > 0) ? (previewTarget / rawTotal) : 1, shownTotal = rawTotal * scaleFactor, scaleInputVal = previewTarget || (rawTotal > 0 ? Math.round(rawTotal) : 1000);
+      const load = computeAccordAromaticLoad(a.ingredients);
+      return { scaleFactor, html: `<div class="editor-section" style="padding-bottom:0 !important; border-bottom:none;"><div class="accord-scale-bar" style="margin-top:0;"><span class="parts-strong" id="accord-summary-parts">${shownTotal.toFixed(2)} parts</span><span class="muted-seg">normalized to 1000</span><span style="display:inline-flex; align-items:center; gap:6px;"><span class="muted-seg">Scale to</span><input type="number" id="accord-scale-target-input" class="accord-scale-input" min="1" step="10" value="${scaleInputVal}" onkeydown="if(event.key==='Enter'){event.preventDefault();applyAccordScaleToActive();}" /><button type="button" class="accord-scale-apply" onclick="applyAccordScaleToActive()">Apply</button>${previewTarget ? `<button type="button" class="link-btn" onclick="resetAccordPreviewScale('${a.id}')">Reset</button>` : ''}</span><span class="muted-seg" id="accord-summary-load" style="margin-left:auto;">Aromatic load ${load.toFixed(1)}%</span></div></div>` };
     }
     // Said while editing an accord that is already in a bottle or a trial
     function heldNote(id) {
@@ -3833,13 +3836,13 @@
     }
     function showSelectedAccord() { document.querySelector(workspaceView === 'formulas' ? `#tm-body [data-pick="${CSS.escape(selectedAccordId)}"]` : '#accord-library-list .selected')?.scrollIntoView({ block: 'nearest' }); }
     function createNewAccordFromScratch() {
-      if (accordEditDraft) return afterAccordEdit(createNewAccordFromScratch);
+      if (blindStopsEdit()) return; if (accordEditDraft) return afterAccordEdit(createNewAccordFromScratch);
       const customNum = accordLibrary.filter(a => !a.isReference).length + 1, nowIso = new Date().toISOString();
       const blank = normalizeAccordRecord({ id: 'acc-custom-' + Date.now(), name: `New Accord ${customNum}`, tags: [], sourceFile: '', sourceFiles: [], totalWeight: 100, normalizedTotal: 1000, aromaticLoadPct: 100, isReference: false, recordType: 'custom', createdAt: nowIso, updatedAt: nowIso, ingredients: [{ order: 1, name: '', cas: '', family: customLists.families[0] || 'Floral', tier: 'Heart', dilutionPct: 100, parts: 100, normalizedParts: 1000 }] });
-      accordLibrary.unshift(blank); accordTab = 'recipe'; accordLibraryFamilyFilter = 'ALL'; accordLibraryKindFilter = 'all'; accordLibrarySearch = ''; showAllNotes();
+      accordLibrary.unshift(blank); accordLibraryFamilyFilter = 'ALL'; accordLibraryKindFilter = 'all'; accordLibrarySearch = ''; showAllNotes();
       numberAccords(accordLibrary); openAccordEdit(blank);
       saveAccordLibrary(); renderAccordLibrary(); showSelectedAccord(); showItem();
-      setTimeout(() => { const nameInp = document.querySelector(':is(#accord-library-detail, #accord-peek) .editor-top input'); if (nameInp) { nameInp.focus(); nameInp.select(); } }, 30);
+      setTimeout(() => { const nameInp = document.querySelector('#accord-peek .editor-top input'); if (nameInp) { nameInp.focus(); nameInp.select(); } }, 30);
       showToast('New accord. Add its materials, then save');
     }
     function addIngredientRowFromButton(accordId) {
@@ -3967,16 +3970,18 @@
       saveAccordLibrary(); closeAccordCsvImportModal(); renderAccordLibrary(); showToast(`Imported ${importedCount} itemized accord(s) and queued Google Sheet sync`);
     }
     function duplicateAccord(id) {
-      if (accordEditDraft) return afterAccordEdit(() => duplicateAccord(id));
+      if (blindStopsEdit()) return; if (accordEditDraft) return afterAccordEdit(() => duplicateAccord(id));
       const source = accordLibrary.find(a => a.id === id); if (!source) return;
       const copy = normalizeAccordRecord(JSON.parse(JSON.stringify(source)));
       delete copy.num; copy.id = 'acc-copy-' + Date.now(); copy.name = source.name + ' — Copy'; copy.isReference = false; copy.recordType = 'custom'; copy.sourceAccordId = source.id; copy.createdAt = new Date().toISOString(); copy.updatedAt = copy.createdAt;
       accordLibrary.unshift(copy); numberAccords(accordLibrary); openAccordEdit(copy);
       saveAccordLibrary(); renderAccordLibrary(); showSelectedAccord(); showItem(); showToast(`Made ${copy.name}. ${source.name} stays as it is`);
     }
-    /* ----- v5.2 EDITING: any accord, on its own page or in Formulas where its recipe shows -----
+    /* ----- v5.2 EDITING: any accord, in Formulas, where its recipe is. Edit in Organ goes there -----
        Changes stay in accordEditDraft until Save. Bottles and trials keep the recipe they were made with (followLibraryAccord). */
-    function openAccordEdit(a) { selectedAccordId = a.id; accordTab = 'recipe'; accordEditDraft = structuredClone(a); accordEditFrom = JSON.stringify(accordEditDraft); if (workspaceView === 'formulas') { organMode = 'accords'; applyOrganMode(); peekAccordId = a.id; } }
+    function openAccordEdit(a) { accordEditDraft = structuredClone(a); accordEditFrom = JSON.stringify(accordEditDraft); showAccordEditor(a.id); }
+    function showAccordEditor(id) { selectedAccordId = peekAccordId = id; organMode = 'accords'; if (workspaceView === 'formulas') applyOrganMode(); else { peekFromOrgan = id; setWorkspaceView('formulas'); } }
+    function blindStopsEdit() { if (blindMode) showToast('Turn Blind off to work on a recipe'); return blindMode; }
     function accordEditDirty() { return Boolean(accordEditDraft) && JSON.stringify(accordEditDraft) !== accordEditFrom; }
     function keepDirtyAccordEdit() { if (!accordEditDirty()) accordEditDraft = null; }
     // Unsaved changes are never dropped without asking
@@ -3986,8 +3991,9 @@
     }
     function startAccordEdit(id) {
       const a = accordLibrary.find(x => x.id === id); if (!a) return;
-      const show = () => { renderAccordLibrary(); showItem(); if (workspaceView === 'formulas') { const card = document.getElementById('accord-peek'); card.scrollTop = 0; if (NARROW.matches) scrollUnderHeader(card); } };
-      if (accordEditDraft?.id === id) { peekAccordId = workspaceView === 'formulas' ? id : ''; return show(); }
+      if (blindStopsEdit()) return;
+      const show = () => { renderAccordLibrary(); showSelectedAccord(); showItem(); const card = document.getElementById('accord-peek'); card.scrollTop = 0; if (NARROW.matches) scrollUnderHeader(card); };
+      if (accordEditDraft?.id === id) { showAccordEditor(id); return show(); }
       afterAccordEdit(() => { openAccordEdit(a); show(); });
     }
     function updateAccordDraftName(value) { if (accordEditDraft) accordEditDraft.name = value; }
@@ -4102,9 +4108,10 @@
       const totalActiveParts = activeList.reduce((s, x) => s + x.activeParts, 0); if (totalActiveParts <= 0) return showToast('Total active aromatic parts must be greater than 0.', 'error');
       const stampNow = Date.now(), lines = activeList.map(({ row, activeParts }, i) => ({ id: 'fl-acc-' + stampNow + '-' + i + '-' + Math.random().toString(36).slice(2, 6), materialId: row.material.id, bottleConcPct: 100, grams: Number((targetGrams * (activeParts / totalActiveParts)).toFixed(6)), roleNote: '' }));
       const siblings = accordMembers(accordKey({ groupName: accord.name })), trial = normalizeFormula({ id: 'frm-accord-' + Date.now(), code: 'v' + nextVersionNumber(siblings), name: siblings.length ? 'From library' : 'Original', groupName: siblings[0]?.groupName || accord.name, accordId: siblings[0]?.accordId || 'acc-' + stampNow, accordNamedAt: siblings[0]?.accordNamedAt || stampNow, stage: 'Accord Study', finishedPct: 20, targetGrams, accordDilutionPct: 100, anchorMaterialId: lines[0]?.materialId || '', sourceAccordId: accord.id, sourceAccordName: accord.name, notes: '', lines }, formulas.length + 1);
-      insertVersion(trial);
-      saveFormulas(true); setWorkspaceView('formulas'); setFormulaWorkspaceTab('trials'); renderFormulaBench();
-      showToast(`Created ${formulaFullTitle(trial)} from your library at 100% Neat (10.00 g active).`);
+      closeAccordPeek(); insertVersion(trial);
+      saveFormulas(true); setWorkspaceView('formulas'); setFormulaTab('weigh'); renderFormulaBench(); showItem(); if (NARROW.matches) window.scrollTo(0, 0);
+      document.querySelector(`#formula-list [data-trial-id="${CSS.escape(trial.id)}"]`)?.scrollIntoView({ block: 'nearest' });
+      showToast(`Created ${formulaFullTitle(trial)} with each material at 100% (10 g in all)`);
     }
 
     // One dot: green when all is saved, fading in and out while syncing, red for a problem, an empty ring with no sheet connected
@@ -4461,7 +4468,7 @@
       const el = document.activeElement, typing = document.hasFocus() && el && el !== document.body && el.matches('input:not([type="checkbox"]), textarea, select');
       if (typing || inlineRename || stDrag || wsDragState || pickDrag || activeDragAxis) { remoteRenderTimer = setTimeout(renderAfterSync, 400); return; }
       applyCustomListsToSelects(); populateCompareSelect(); populateFormulaMaterialSelect(); renderFilteredViews(); renderDetailEditor(); renderFormulaBench();
-      if (organMode === 'accords' && !accordEditDraft) renderAccordLibrary();
+      if (organMode === 'accords' && (workspaceView === 'organ' || !accordEditDraft)) renderAccordLibrary();
     }
 
     async function readSheetJson(res) {
@@ -4608,7 +4615,7 @@
     let pressTimer = null, pressStart = null, pressOpenedAt = 0;
     function rowActions(row) {
       const { matId, accordId, pick, trialId, lineId, groupKey: key } = row.dataset, inAccords = organMode === 'accords';
-      if (accordId || (pick && inAccords)) return [['Delete this accord', () => deleteLibraryAccord(accordId || pick)], ['Duplicate', () => duplicateAccord(accordId || pick)], ['Edit', () => startAccordEdit(accordId || pick)]];
+      if (accordId || (pick && inAccords)) return [['Delete this accord', () => deleteLibraryAccord(accordId || pick)], ['Duplicate', () => duplicateAccord(accordId || pick)], ['Edit', () => startAccordEdit(accordId || pick)], ['Load into My Trials (Neat)', () => beginLoadAccordIntoTrial(accordId || pick)]];
       if (matId || pick) return [['Delete this material', () => deleteRowById(matId || pick)]];
       if (lineId) return [['Remove from this sub trial', () => removeFormulaLine(lineId)]];
       if (trialId) return [['Delete this sub trial', () => deleteFormulaById(trialId)], ['Save as an accord', () => saveTrialAsAccord(trialId)]];
@@ -4868,7 +4875,7 @@
       // The list keeps its place when going between Organ and Formulas
       const from = document.getElementById(workspaceView === 'formulas' ? 'tm-body' : document.body.dataset.list === 'accords' ? 'accord-library-list' : 'material-list').scrollTop;
       document.body.dataset.view = view;
-      workspaceView = view; hideFormulaMatSearchMenu(); if (view === 'organ') document.getElementById('accord-peek').innerHTML = '';
+      workspaceView = view; hideFormulaMatSearchMenu(); if (view === 'organ') { document.getElementById('accord-peek').innerHTML = ''; hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft && peekAccordId === accordEditDraft.id) { const left = accordEditDraft.id; showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } peekFromOrgan = ''; }
       document.getElementById('view-organ-btn').classList.toggle('active', view === 'organ');
       document.getElementById('view-formulas-btn').classList.toggle('active', view === 'formulas');
       document.getElementById('organ-bench-view').classList.toggle('hidden', view !== 'organ');
@@ -5278,16 +5285,16 @@
     function setFormulaPick(id) { document.getElementById('f-line-mat').value = id; if (!id) document.getElementById('f-line-mat-search').value = ''; updateFormulaSearchClearBtn(); }
     let pickDrag = null;
     // v5.1: clicking an accord beside a trial shows its recipe where the trial was. The trial itself is not touched.
-    let peekAccordId = '';
-    function peekAccord(id) { if (blindMode) return; if (peekAccordId === id) return accordEditDraft?.id === id ? undefined : closeAccordPeek(); if (accordEditDraft && accordEditDraft.id !== id && peekAccordId === accordEditDraft.id) return afterAccordEdit(() => peekAccord(id)); peekAccordId = id; renderAccordPeek(); const card = document.getElementById('accord-peek'); card.scrollTop = 0; if (NARROW.matches) scrollUnderHeader(card); }
-    function closeAccordPeek() { if (peekAccordId) { const left = peekAccordId; peekAccordId = ''; if (accordEditDraft?.id === left) { hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft) showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } renderAccordPeek(); requestAnimationFrame(resizeAllCanvases); } }
+    let peekAccordId = '', peekFromOrgan = '';
+    function peekAccord(id) { if (blindMode) return; if (peekAccordId === id) return accordEditDraft?.id === id ? undefined : closeAccordPeek(); if (accordEditDraft && accordEditDraft.id !== id && peekAccordId === accordEditDraft.id) return afterAccordEdit(() => peekAccord(id)); peekFromOrgan = ''; peekAccordId = id; renderAccordPeek(); const card = document.getElementById('accord-peek'); card.scrollTop = 0; if (NARROW.matches) scrollUnderHeader(card); }
+    function closeAccordPeek() { if (peekAccordId) { const left = peekAccordId; peekAccordId = peekFromOrgan = ''; if (accordEditDraft?.id === left) { hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft) showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } renderAccordPeek(); requestAnimationFrame(resizeAllCanvases); } }
     function renderAccordPeek() {
       const a = !blindMode && organMode === 'accords' && accordLibrary.find(x => x.id === peekAccordId), card = document.getElementById('accord-peek'); if (!a) peekAccordId = '';
       card.classList.toggle('hidden', !a); document.getElementById('trial-card').classList.toggle('hidden', Boolean(a));
       document.querySelectorAll('#tm-body [data-pick]').forEach(r => r.classList.toggle('selected', r.dataset.pick === peekAccordId)); if (!a) { card.innerHTML = ''; return; }
       if (accordEditDraft?.id === a.id) { selectedAccordId = a.id; card.innerHTML = renderAccordLibraryDetail(true); return; }
-      const f = getActiveFormula(), id = escapeHtml(a.id);
-      card.innerHTML = `<button type="button" class="peek-back" onclick="closeAccordPeek()">‹ Back to ${escapeHtml(f ? formulaFullTitle(f) : 'My Trials')}</button><div class="editor-section editor-top"><div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;"><div style="min-width:180px; flex:1;"><span class="code-badge" style="display:inline-block; margin-bottom:8px;">${accordNumber(a)}</span><h2 class="font-serif accord-title">${escapeHtml(a.name)}</h2><div class="accord-meta-line">${escapeHtml(accordMetaText(a))}</div></div><div class="accord-library-actions"><button type="button" class="btn-outline" onclick="startAccordEdit('${id}')">Edit</button><button type="button" class="btn-outline" onclick="openAccordPage('${id}')">Open in Organ</button>${f ? `<button type="button" class="btn-amber" onclick="addToTrial('${id}')">+ Add to trial</button>` : ''}</div></div></div>${renderAccordComposition(a, false, 1, true)}`;
+      selectedAccordId = a.id; const f = getActiveFormula(), id = escapeHtml(a.id), scale = accordScale(a), organ = peekFromOrgan === a.id;
+      card.innerHTML = `<button type="button" class="peek-back" onclick="${organ ? `openAccordPage('${id}')` : 'closeAccordPeek()'}">‹ Back to ${escapeHtml(organ ? 'Organ' : f ? formulaFullTitle(f) : 'My Trials')}</button><div class="editor-section editor-top"><div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;"><div style="min-width:180px; flex:1;"><span class="code-badge" style="display:inline-block; margin-bottom:8px;">${accordNumber(a)}</span><h2 class="font-serif accord-title">${escapeHtml(a.name)}</h2><div class="accord-meta-line">${escapeHtml(accordMetaText(a))}</div></div><div class="accord-library-actions"><button type="button" class="btn-outline" onclick="startAccordEdit('${id}')">Edit</button><button type="button" class="btn-outline" onclick="openAccordPage('${id}')">Open in Organ</button>${f ? `<button type="button" class="btn-outline" title="Adds it to the open trial as one prepared bottle" onclick="addToTrial('${id}')">+ Add to trial</button>` : ''}<button type="button" class="btn-amber" title="Makes a new trial with each material on its own line at 100%" onclick="beginLoadAccordIntoTrial('${id}')">Load into My Trials (Neat)</button></div></div></div>${scale.html}${renderAccordComposition(a, false, scale.scaleFactor, true)}`;
     }
     function endPickDrag() {
       if (!pickDrag) return; const d = pickDrag; pickDrag = null; clearTimeout(d.wait); d.ghost?.remove(); cancelAnimationFrame(d.raf); document.body.classList.remove('ws-is-dragging'); document.getElementById('trial-card').classList.remove('drop-here');
@@ -5418,7 +5425,7 @@
       const smell = document.getElementById('mat-panel-smell'), bottles = document.getElementById('mat-panel-bottles'), slot = document.getElementById('accord-mat-slot');
       if (!onAccordPage()) { if (smell.parentElement === slot) document.getElementById('mat-panel-details').before(smell, bottles); setMaterialTab(materialTab); return; }
       if (smell.parentElement !== slot) slot.append(smell, bottles);
-      const a = accordLibrary.find(x => x.id === selectedAccordId), tab = a && accordEditDraft?.id !== a.id ? accordTab : '';
+      const a = accordLibrary.find(x => x.id === selectedAccordId), tab = a ? accordTab : '';
       slot.classList.toggle('hidden', !['smell', 'bottles'].includes(tab)); smell.classList.toggle('hidden', tab !== 'smell'); bottles.classList.toggle('hidden', tab !== 'bottles');
       if (tab !== 'smell' && tab !== 'bottles') return;
       const mat = accordPageMaterial(), r = mat.accordRecipe, note = document.getElementById('accord-page-note'), missing = libraryAsVersion(a).missing.length;
