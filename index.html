@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.4.1)</title>
+  <title>Marlon’s Organ — private bench book (v6.5)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -3278,8 +3278,8 @@
     }
     function resetCustomLists() {
       openConfirmModal('Reset Dropdown Lists', 'Reset Families, Tiers, Dilutions, and Carriers back to defaults?', () => {
-        customLists = JSON.parse(JSON.stringify(DEFAULT_LISTS)); mergeDataValuesIntoLists(); saveCustomLists(true);
-        renderListsManager(); renderFilteredViews(); renderDetailEditor(); showToast('Dropdown lists reset');
+        const was = JSON.parse(JSON.stringify(customLists)), use = lists => { customLists = JSON.parse(JSON.stringify(lists)); mergeDataValuesIntoLists(); editingListTarget = null; saveCustomLists(true); renderListsManager(); renderFilteredViews(); renderDetailEditor(); };
+        use(DEFAULT_LISTS); showToast('Dropdown lists reset', 'info', { label: 'Undo', run: () => use(was) });
       });
     }
     function countBottlesUsingListValue(category, val) {
@@ -3752,9 +3752,11 @@
       if (!acc.tags.some(t => t.toLowerCase() === clean.toLowerCase())) { acc.tags.push(clean); saveAccordLibrary(); renderAccordFamilyFilter(); renderAccordLibraryDetail(); }
     }
     function removeTagFromAccord(accordId, tagText) {
-      if (accordEditDraft && accordEditDraft.id === accordId) { accordEditDraft.tags = (accordEditDraft.tags || []).filter(t => t !== tagText); renderAccordLibraryDetail(); return; }
-      const acc = accordLibrary.find(a => a.id === accordId); if (!acc) return;
-      acc.tags = (acc.tags || []).filter(t => t !== tagText); saveAccordLibrary(); renderAccordFamilyFilter(); renderAccordLibraryDetail();
+      const draft = accordEditDraft?.id === accordId ? accordEditDraft : null, held = () => draft ? (accordEditDraft === draft ? draft : null) : accordLibrary.find(a => a.id === accordId);
+      const at = (held()?.tags || []).indexOf(tagText); if (at < 0) return;
+      const show = () => { if (!draft) { saveAccordLibrary(); renderAccordFamilyFilter(); } renderAccordLibraryDetail(); };
+      held().tags = held().tags.filter(t => t !== tagText); show();
+      showToast(`Removed the tag "${tagText}"`, 'info', { label: 'Undo', run: () => { const acc = held(); if (!acc || acc.tags.includes(tagText)) return; acc.tags.splice(at, 0, tagText); show(); } });
     }
     function exportAccordCSV(accordId) {
       const isEditing = Boolean(accordEditDraft && accordEditDraft.id === accordId), accord = isEditing ? accordEditDraft : accordLibrary.find(a => a.id === accordId); if (!accord) return;
@@ -4053,7 +4055,11 @@
       if (field === 'dilutionPct' || field === 'parts') { accordEditDraft.ingredients[index][field] = parseFloat(value) || 0; refreshAccordLiveMath(); }
       else { const row = accordEditDraft.ingredients[index]; row[field] = value; if (field === 'family') return refreshAccordLiveMath(); delete row.materialId; if (field === 'name') { row.cas = ''; document.getElementById(`accord-ing-sub-${index}`).innerHTML = accordIngEditSub(row); } } // the CAS number belonged to the old name
     }
-    function removeAccordDraftIngredient(index) { if (!accordEditDraft) return; accordEditDraft.ingredients.splice(index, 1); accordEditDraft.ingredients.forEach((x, i) => x.order = i + 1); renderAccordLibraryDetail(); }
+    function removeAccordDraftIngredient(index) {
+      const draft = accordEditDraft; if (!draft) return;
+      const [gone] = draft.ingredients.splice(index, 1), show = () => { draft.ingredients.forEach((x, i) => { x.order = i + 1; }); renderAccordLibraryDetail(); }; show(); if (!gone) return;
+      showToast(`Removed ${ingredientName(gone) || 'the empty line'}`, 'info', { label: 'Undo', run: () => { if (accordEditDraft !== draft) return; draft.ingredients.splice(Math.min(index, draft.ingredients.length), 0, gone); refreshAccordLiveMath(); show(); } });
+    }
     // From the menu of a recipe line. Outside editing, removing it is saved right away.
     function editIngredient(idx) {
       const id = peekAccordId; if (!editingRecipe()) startAccordEdit(id);
@@ -4061,8 +4067,7 @@
     }
     function removeFromRecipe(idx) {
       if (editingRecipe()) {
-        const draft = accordEditDraft, gone = draft.ingredients[idx]; if (!gone) return; removeAccordDraftIngredient(idx);
-        return showToast(`Removed ${ingredientName(gone) || 'the empty line'}`, 'info', { label: 'Undo', run: () => { if (accordEditDraft !== draft) return; draft.ingredients.splice(Math.min(idx, draft.ingredients.length), 0, gone); draft.ingredients.forEach((x, i) => { x.order = i + 1; }); refreshAccordLiveMath(); renderAccordLibraryDetail(); } });
+        if (accordEditDraft.ingredients[idx]) removeAccordDraftIngredient(idx); return;
       }
       const a = accordLibrary.find(x => x.id === peekAccordId), gone = a?.ingredients[idx]; if (!gone || blindStopsEdit()) return;
       if (a.ingredients.length < 2) return showToast('This is its only material. Delete the accord instead', 'error');
@@ -4765,7 +4770,9 @@
         const el = e.target; if (!el.matches?.(FIELDS) || e.isComposing) return;
         if (e.key === 'Tab') {
           const all = [...document.querySelectorAll(`${FIELDS}, button, a[href], summary, [tabindex]`)].filter(x => x === el || (x.tabIndex >= 0 && !x.disabled && x.getClientRects().length)), next = all[all.indexOf(el) + (e.shiftKey ? -1 : 1)];
-          if (next) later(remember(next), true);
+          if (!next) return; const spot = remember(next); later(spot, true);
+          // In a number box or a list, finish the field here and go on at once, so no key gets lost while the table redraws
+          if (el.matches('input[type="number"], select') && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); el.blur(); if (next.isConnected) { next.focus(); if (next.matches('input')) next.select?.(); } else back(spot, true); }
         } else if (['Enter', 'ArrowUp', 'ArrowDown'].includes(e.key) && el.matches('input, select')) later(remember(el), false);
       }, true);
       let pressed = null, at = null;
@@ -5528,7 +5535,12 @@
     function refreshAccordRows() { document.querySelectorAll('#accord-library-list [data-accord-id]').forEach(row => { const a = accordLibrary.find(x => x.id === row.dataset.accordId), star = row.querySelector('.study-star-btn'); if (!a || !star) return; star.outerHTML = accordStarHtml(a); row.querySelector('.fill-bar').outerHTML = accordBarHtml(a); }); }
     function toggleStudyActive() { const mat = getActiveMaterial(); if (!mat) return; if (accordDraft?.mat === mat) keepAccordDraft(true); toggleStudy(mat.id); }
     function updateStudyToggleButton(mat) { if (!mat) return; const on = Boolean(mat.studying); document.querySelectorAll('#btn-study-toggle, #accord-blotter-btn').forEach(btn => { btn.textContent = on ? '★ On blotter' : '☆ Blotter'; btn.classList.toggle('btn-amber', on); btn.classList.toggle('btn-outline', !on); }); }
-    function clearBlotter() { const n = materials.filter(m => m.studying).length; if (!n) return; materials.forEach(m => { m.studying = false; m.studyStartedAt = null; }); saveData(); renderFilteredViews(); const active = getActiveMaterial(); if (active) updateStudyToggleButton(active); showToast(`Cleared ${n} from blotter`); }
+    function clearBlotter() {
+      const was = materials.filter(m => m.studying).map(m => ({ id: m.id, at: m.studyStartedAt })), n = was.length; if (!n) return;
+      const show = () => { saveData(); renderFilteredViews(); const active = getActiveMaterial(); if (active) updateStudyToggleButton(active); };
+      materials.forEach(m => { m.studying = false; m.studyStartedAt = null; }); show();
+      showToast(`Cleared ${n} from blotter`, 'info', { label: 'Undo', run: () => { was.forEach(x => { const m = materials.find(y => y.id === x.id); if (m && !m.studying) { m.studying = true; m.studyStartedAt = x.at; } }); show(); } });
+    }
     function selectMaterial(id) { if (selectedId !== id) { closeBottleDrawers(); openBottleId = ''; bottlesFolded = false; } selectedId = id; try { if (id) localStorage.setItem(LAST_SELECTED_KEY, id); } catch (_) {} renderFilteredViews(); renderDetailEditor(); }
     function resolveDefaultSelectedId() {
       try { const last = localStorage.getItem(LAST_SELECTED_KEY); if (last && materials.some(m => m.id === last && !m.accordRecipe)) return last; } catch (_) {}
@@ -7401,10 +7413,14 @@
     function undoMix(id) {
       const f = getActiveFormula(), mix = f?.mixes.find(m => m.id === id), fid = f?.id; if (!mix) return;
       openConfirmModal('Undo this mix?', `Remove ${mix.vial ? `${vialCode(mix)}, mixed ${shortDay(mix.date)},` : `the ${shortDay(mix.date)} mix`} and put its grams back in the bottles?${mix.vial ? ' Its code won’t be used again.' : ''}`, () => {
-        const f = formulas.find(x => x.id === fid), mix = f?.mixes.find(m => m.id === id); if (!mix) return; let missing = 0;
-        mix.taken.forEach(t => { const d = materials.find(m => m.id === t.materialId)?.dilutions.find(x => x.id === t.bottleId); if (d) d.grams = Number(((parseFloat(d.grams) || 0) + t.grams).toFixed(4)); else missing++; });
+        const f = formulas.find(x => x.id === fid), mix = f?.mixes.find(m => m.id === id); if (!mix) return; let missing = 0; const at = f.mixes.indexOf(mix), bottleOf = t => materials.find(m => m.id === t.materialId)?.dilutions.find(x => x.id === t.bottleId), putBack = [];
+        mix.taken.forEach(t => { const d = bottleOf(t); if (d) { d.grams = Number(((parseFloat(d.grams) || 0) + t.grams).toFixed(4)); putBack.push(t); } else missing++; });
         f.mixes = f.mixes.filter(m => m.id !== id); if (mix.taken.length) saveData(); saveFormulas(true); renderAfterBottleChange();
-        showToast(missing ? `Mix removed. ${missing} bottle(s) no longer exist, so those grams were not put back` : 'Mix removed and grams put back');
+        showToast(missing ? `Mix removed. ${missing} bottle(s) no longer exist, so those grams were not put back` : 'Mix removed and grams put back', 'info', { label: 'Undo', run: () => {
+          const now = formulas.find(x => x.id === fid); if (!now || now.mixes.some(m => m.id === id)) return;
+          putBack.forEach(t => { const d = bottleOf(t); if (d) d.grams = Number(Math.max(0, (parseFloat(d.grams) || 0) - t.grams).toFixed(4)); });
+          now.mixes.splice(Math.min(at, now.mixes.length), 0, mix); if (putBack.length) saveData(); saveFormulas(true); renderAfterBottleChange();
+        } });
       });
     }
     function renderAfterBottleChange() { renderFilteredViews(); renderDetailEditor(); populateFormulaMaterialSelect(); renderFormulaBench(); }
