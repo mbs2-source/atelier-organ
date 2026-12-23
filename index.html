@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.0)</title>
+  <title>Marlon’s Organ — private bench book (v6.1)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -233,9 +233,7 @@
     .metric-track { width: 100%; height: 5px; border-radius: 999px; background: var(--inst-track); overflow: hidden; }
     .metric-fill { height: 100%; border-radius: 999px; transition: width 0.15s ease, background 0.2s ease; }
     .palette-box { margin-top: 12px; background: var(--inst-card-bg); border: 1px solid var(--inst-card-border); border-radius: 4px; padding: 10px 12px; }
-    .swatch-grid-8 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-top: 6px; }
-    .swatch-btn { height: 28px; border-radius: 2px; border: 1px solid var(--inst-swatch-border); cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease; padding: 0; }
-    .swatch-btn:hover { transform: translateY(-2px); border-color: var(--inst-text); }
+
     .precision-sliders-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--inst-divider); }
     .precision-grid { display: grid; grid-template-columns: 1fr; gap: 10px 20px; margin-top: 10px; }
     @media (min-width: 640px) { .precision-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -270,6 +268,7 @@
     .formula-group-meta { margin-top: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--slateink); }
     .formula-group-children { display: flex; flex-direction: column; border-top: 1px solid var(--hairline); }
     .formula-child-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--hairline); background: transparent; cursor: pointer; transition: background-color 0.12s ease; }
+    .vial-code { font-weight: 700; white-space: nowrap; } .vial-pill { padding: 1px 7px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 10.5px; font-weight: 600; white-space: nowrap; } #accord-shift { margin: 10px 0 0; }
     .formula-child-row:last-child { border-bottom: none; }
     .formula-child-row:hover { background: var(--surface); }
     .formula-child-row.selected { background: var(--surface); box-shadow: inset 3px 0 0 var(--amberlab); }
@@ -386,15 +385,6 @@
     .ifra-near { font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px; background-color: var(--amberlight); color: var(--amberlab); border: 1px solid var(--inst-amber-border); display: inline-block; }
     .ifra-neutral { font-family: var(--font-mono); font-size: 10px; padding: 2px 7px; border-radius: 2px; background-color: var(--parchment); color: var(--slateink); border: 1px solid var(--hairline); display: inline-block; }
 
-    .accord-viz-strip { margin-top: 14px; background: var(--inst-card-bg); border: 1px solid var(--inst-border); border-radius: 4px; padding: 12px; color: var(--inst-text); display: grid; grid-template-columns: 1fr; gap: 12px; align-items: center; transition: border-color 0.15s ease; }
-    .accord-viz-strip:hover { border-color: var(--amberlab); }
-    @media (min-width: 640px) { .accord-viz-strip { grid-template-columns: 200px 1fr; } }
-    .accord-mini-canvas-wrap { width: 100%; height: 86px; border-radius: 4px; overflow: hidden; border: 1px solid var(--inst-border); background: var(--inst-viz-bg); cursor: pointer; }
-    .accord-mini-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
-    .accord-mode-pills { display: inline-flex; background: var(--alabaster); border: 1px solid var(--hairline); border-radius: 3px; padding: 2px; gap: 2px; }
-    .accord-mode-btn { border: none; background: transparent; padding: 2px 7px; border-radius: 2px; font-family: var(--font-mono); font-size: 9.5px; color: var(--slateink); cursor: pointer; }
-    .accord-mode-btn.active { background: var(--amberlab); color: #FFFFFF; font-weight: 600; }
-    body.dark-studio .accord-mode-btn.active { color: #0E131C; }
 
     .v11-ifra-box { margin-top: 14px; padding: 14px; border-radius: 4px; background-color: var(--alabaster); border: 1px solid var(--hairline); }
     .v11-ifra-row { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: end; }
@@ -769,7 +759,7 @@
     /* cards inside a pane: one lighter layer, no second frame */
     .obsidian-instrument { padding: 0; border: none; background: none; border-radius: 0; }
     .stage-card, .quick-dil-bar, .dilution-card, .kpi-box, .v11-ifra-box, .v11-frm-pyr-card, .shelf-drawer, .shelf-empty, .fold, .accord-scale-bar, .accord-state-note, .accord-csv-drop, .accord-csv-preview-item, .list-row, .compare-side, .lists-tabs, .metric-bars, .palette-box, .accord-viz-strip, .matcher-panel, .wheel-tools-bar, .shelf-recipe-strip, .v11-fw-paste-box, .accord-library-item { background: var(--glass-inner); border-radius: 18px; }
-    .wheel-tools-bar { margin-top: 12px; padding: 8px 12px; border-color: transparent; } .accord-mini-canvas-wrap { border-radius: 14px; } .matcher-item { border-radius: 12px; } .swatch-btn { border-radius: 9px; }
+    .wheel-tools-bar { margin-top: 12px; padding: 8px 12px; border-color: transparent; } .matcher-item { border-radius: 12px; }
     .shelf-recipe-strip.is-err { background: var(--danger-soft); } .kpi-box.kpi-accent { background: var(--amberlight); border-color: var(--inst-cyan-border); }
     .table-container, .shelf-table-wrap { border-radius: 18px; background: var(--glass-inner); } .ws-table th, .shelf-table th, thead tr { background: var(--parchment); }
     .ws-table th, .shelf-table th, .kpi-box .field-label, .formula-group-inline-row label, .accord-meta-label, .v11-ac-section, .accord-tier-pill, .v11-pyr-badge, .source-pill, .wheel-tools-bar .font-mono { text-transform: none !important; letter-spacing: 0 !important; font-size: 11px !important; font-weight: 500 !important; } .accord-tier-pill, .v11-pyr-badge { font-weight: 600 !important; }
@@ -803,9 +793,9 @@
     .btn-outline.active, body.dark-studio .btn-outline.active { background: var(--blue); color: #FFFFFF; border-color: transparent; box-shadow: var(--blue-shadow); } #blind-mode-btn.active, body.dark-studio #blind-mode-btn.active { background: var(--pink); color: #4A0E22; box-shadow: 0 5px 13px -5px rgba(236, 100, 140, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
     .obs-btn.active-stage, .shelf-pill.active, .accord-fam-pill.active, body.dark-studio :is(.obs-btn.active-stage, .shelf-pill.active, .accord-fam-pill.active) { background: var(--blue); color: #FFFFFF; border-color: transparent; box-shadow: var(--blue-shadow); }
     #formula-workspace-tabs > div { display: inline-flex !important; gap: 3px !important; } #formula-workspace-tabs .btn-preset { padding: 8px 16px; font-size: 13px; background: none !important; color: var(--slateink) !important; border-color: transparent; box-shadow: none; } #formula-workspace-tabs .btn-preset.btn-dark { background: var(--seg-on) !important; color: var(--charcoal) !important; box-shadow: 0 2px 7px rgba(40, 54, 104, 0.18); }
-    #formula-workspace-tabs > div, .view-switch, .ws-unit-pills, .accord-mode-pills, .v11-pyr-group, .lists-tabs { padding: 3px; border: 1px solid transparent; border-radius: 999px; background: var(--parchment); box-shadow: var(--field-shadow); } .lists-tabs { border-radius: 16px; }
-    .view-switch button, .ws-unit-pills button, .accord-mode-btn, .v11-pyr-btn, .lists-tab-btn { border-radius: 999px; font-family: var(--font-sans); }
-    :is(.view-switch button, .ws-unit-pills button, .accord-mode-btn, .lists-tab-btn).active, body.dark-studio :is(.view-switch button, .ws-unit-pills button, .accord-mode-btn, .lists-tab-btn).active { background: var(--seg-on); color: var(--charcoal); box-shadow: 0 2px 7px rgba(40, 54, 104, 0.18); font-weight: 600; }
+    #formula-workspace-tabs > div, .view-switch, .ws-unit-pills, .v11-pyr-group, .lists-tabs { padding: 3px; border: 1px solid transparent; border-radius: 999px; background: var(--parchment); box-shadow: var(--field-shadow); } .lists-tabs { border-radius: 16px; }
+    .view-switch button, .ws-unit-pills button, .v11-pyr-btn, .lists-tab-btn { border-radius: 999px; font-family: var(--font-sans); }
+    :is(.view-switch button, .ws-unit-pills button, .lists-tab-btn).active, body.dark-studio :is(.view-switch button, .ws-unit-pills button, .lists-tab-btn).active { background: var(--seg-on); color: var(--charcoal); box-shadow: 0 2px 7px rgba(40, 54, 104, 0.18); font-weight: 600; }
     :is(#organ-side, #trial-materials) #new-material-btn { border-radius: 50%; } .list-icon-btn { border-radius: 10px; background: var(--pill); } .btn-ghost { border-radius: 10px; }
     .mat-tabs { gap: 4px; padding: 0 14px; background: none; } .mat-tabs button { padding: 12px 14px; font-size: 14px; } .mat-tabs button.active { box-shadow: inset 0 -2.5px 0 #2B7DF7; border-bottom-color: transparent; border-radius: 0; } .back-btn { background: none; padding: 15px 20px; }
     .code-badge, .code-badge.active, body.dark-studio .code-badge.active { background: var(--amberlight); color: var(--amberlab); border-color: transparent !important; font-weight: 600; } input.code-badge { background: var(--amberlight) !important; border-radius: 999px !important; box-shadow: none; }
@@ -1460,7 +1450,7 @@
                 </table>
               </div>
               <details id="formula-totals" class="fold" style="margin-top:10px;">
-                <summary title="Totals, strength and strip image"><span id="formula-topup-summary" class="font-mono"></span><span id="formula-balance" class="font-mono"></span></summary>
+                <summary title="Totals, strength and balance"><span id="formula-topup-summary" class="font-mono"></span><span id="formula-balance" class="font-mono"></span></summary>
                 <div class="fold-body">
               <div class="editor-meta-grid blind-hide" style="margin-top:0; padding-top:0; border-top:none; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));">
                 <div>
@@ -1507,29 +1497,6 @@
 
               <div id="frm-pyr-card" class="v11-frm-pyr-card blind-hide"></div>
 
-              <div class="accord-viz-strip blind-hide">
-                <div class="accord-mini-canvas-wrap" onclick="inspectBlendedAccordOnWheel()" title="Click to overlay this blended accord onto the full 10-axis Sensory Wheel">
-                  <canvas id="accord-visualizer-canvas"></canvas>
-                </div>
-                <div>
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <span class="font-mono" style="font-size:10px; color:var(--inst-muted);">Strip image</span>
-                      <span id="accord-anchor-pill" class="family-badge" style="font-size:10px; padding:1px 7px;">Core: —</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <div class="accord-mode-pills" role="group" aria-label="Strip image Mode">
-                        <button type="button" id="accord-mode-anchored" class="accord-mode-btn active" onclick="setAccordVizMode('anchored')" title="Core Anchor aura woven with Blended Accord">Anchored</button>
-                        <button type="button" id="accord-mode-anchor" class="accord-mode-btn" onclick="setAccordVizMode('anchor')" title="Pure Core Anchor signature">Core</button>
-                        <button type="button" id="accord-mode-blend" class="accord-mode-btn" onclick="setAccordVizMode('blend')" title="Pure Blended Accord signature">Blend</button>
-                      </div>
-                      <span id="accord-viz-badge" class="viz-badge" style="font-size:10px;">Add ingredients</span>
-                    </div>
-                  </div>
-                  <div id="accord-viz-summary" style="font-size:12px; color:var(--inst-caption-desc); margin-top:4px;">Weigh ingredients below to synthesize the combined olfactory color &amp; texture profile. <span style="color:var(--slateink);">Click the preview for the full wheel.</span></div>
-                  <div id="accord-swatches" class="swatch-grid-8" style="margin-top:8px;"></div>
-                </div>
-              </div>
                 </div>
               </details>
             </div>
@@ -1686,7 +1653,7 @@
         <div id="trials-dock" class="detail-card">
           <div class="dock-head">
             <h2 class="section-heading"><button type="button" id="trials-fold-btn" class="fold-btn" aria-expanded="true" aria-controls="formula-list" title="Drag to reorder, or onto Accords to save a copy there. Double-click to rename. Right-click or hold for more." onclick="foldTrials(!trialsFolded, true)">My Trials</button></h2>
-            <input type="search" id="formula-list-search" class="input-field" aria-label="Search trials" placeholder="Search trials, sub trials, materials…" oninput="setFormulaListSearch(this.value)" />
+            <input type="search" id="formula-list-search" class="input-field" aria-label="Search trials" placeholder="Search trials, vials, materials…" oninput="setFormulaListSearch(this.value)" />
             <div id="formula-stage-filters" style="display:flex; flex-wrap:wrap; gap:5px;">
               <button type="button" class="btn-preset btn-dark" data-frm-filter="all" onclick="setFormulaListFilter('all')">All</button>
               <button type="button" class="btn-preset" data-frm-filter="keep" onclick="setFormulaListFilter('keep')">Keep</button>
@@ -1717,6 +1684,7 @@
         <button type="button" class="btn-ghost" aria-label="Close" onclick="closeMixModal()">✕</button>
       </div>
       <div class="editor-section" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
+        <p style="margin:0; font-size:13px;">Write <strong id="mix-vial" class="vial-code"></strong> on the vial. This code stays with this mix, even if you rename or change the sub trial.</p>
         <p id="mix-warning" style="margin:0; font-size:12px; color:var(--warn);"></p>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div><label class="field-label" for="mix-date">Mixed on</label><input type="date" id="mix-date" class="input-field" style="width:100%;" /></div>
@@ -2889,10 +2857,7 @@
     let darkStudioTheme = false, slidersVisible = false, pendingConfirmCallback = null;
     let activeEvapStage = 'active', showGhostBaseline = false, compareMaterialId = '', activeAccordOverlay = null;
     let wheelText = null, wheelEventsBound = false, activeDragAxis = null;
-    let vizTime = 0;
-    let accordCurrent = { ...DEFAULT_BEARINGS }, accordTarget = { ...DEFAULT_BEARINGS };
-    let accordAnchorCurrent = { ...DEFAULT_BEARINGS }, accordAnchorTarget = { ...DEFAULT_BEARINGS };
-    let accordVizMode = 'anchored', accordCanvas = null, accordCtx = null, accordParticles = [], accordHasLines = false;
+
     let formulaMatSearchResults = [], formulaMatSearchIdx = -1;
     let activeBottleDrawer = null, activeFormulaLineId = null, wsDragState = null;
 
@@ -2947,8 +2912,6 @@
         initWheelSVG();
         const active = getActiveMaterial();
         if (active) { updateWheelAndReadouts(active); renderPrecisionSliders(getEffectiveBearings(active)); }
-        const bg = darkStudioTheme ? '#0D1222' : '#F4F6FC';
-        if (accordCanvas && accordCtx) { accordCtx.fillStyle = bg; accordCtx.fillRect(0, 0, accordCanvas.width, accordCanvas.height); }
       }
     }
     function toggleTheme() { applyTheme(!darkStudioTheme); }
@@ -3447,7 +3410,7 @@
         groupName,
         standalone: Boolean(f.standalone) && !groupName,
         formerCode: f.formerCode || '',
-        versionPeak: parseInt(f.versionPeak, 10) || 0,
+        versionPeak: parseInt(f.versionPeak, 10) || 0, ...(f.vialPeak > 0 ? { vialPeak: Number(f.vialPeak) } : {}),
         accordId: f.accordId || '',
         timedLogs: Array.isArray(f.timedLogs) ? f.timedLogs.map(l => ({ ...l })) : [],
         reSmellOn: cleanIsoDate(f.reSmellOn),
@@ -3572,7 +3535,7 @@
     function setOrganMode(mode) {
       const changed = mode !== organMode; organMode = mode; hideAccordIngAutocomplete(); if (changed) { closeBottleDrawers(); openPick = openBottleId = ''; bottlesFolded = false; if (mode === 'accords') accordTab = 'smell'; else if (workspaceView !== 'formulas' && !accordEditDraft) closeAccordPeek(); } applyOrganMode();
       if (workspaceView === 'formulas') { renderAccordFamilyFilter(); renderFilteredViews(); if (changed) document.getElementById('tm-body').scrollTop = 0; return; }
-      if (mode === 'accords') renderAccordLibrary(); else { renderFilteredViews(); renderDetailEditor(); requestAnimationFrame(resizeAllCanvases); }
+      if (mode === 'accords') renderAccordLibrary(); else { renderFilteredViews(); renderDetailEditor(); }
       if (changed) document.getElementById(mode === 'accords' ? 'accord-library-list' : 'material-list').scrollTop = 0;
     }
     function applyOrganMode() {
@@ -4194,8 +4157,27 @@
       markLocalDirty();
       if (sheetsWebAppUrl) { updateSyncIndicators('syncing', 'Saving changes to Google Sheet...'); clearTimeout(syncDebounceTimer); syncDebounceTimer = setTimeout(() => { syncDebounceTimer = null; pushToGoogleSheet(true); }, 1000); }
     }
+    /* ----- v6.1 VIAL CODES -----
+       #V01, #V02… Every mix gets one, to write on the vial. It belongs to that mix for good: renaming or changing the sub trial doesn't change it,
+       and a code is not used again after its mix is gone. If that was the newest one, a trial remembers it (vialPeak), so other devices know too. */
+    const VIAL_NUM_KEY = 'atelier_organ_last_vial_num_v1';
+    function vialText(n) { return n > 0 ? '#V' + String(n).padStart(2, '0') : ''; }
+    function vialCode(mix) { return vialText(mix?.vial); }
+    function vialsOf(list) { return list.flatMap(f => f.mixes || []); }
+    function lastVial(list) { let last = 0; try { last = Number(localStorage.getItem(VIAL_NUM_KEY)) || 0; } catch (_) {} return Math.max(last, ...vialsOf(list).map(m => m.vial || 0), ...list.map(f => f.vialPeak || 0)); }
+    function rememberLastVial(list, last = lastVial(list)) {
+      try { if (last > (Number(localStorage.getItem(VIAL_NUM_KEY)) || 0)) localStorage.setItem(VIAL_NUM_KEY, String(last)); } catch (_) {}
+      if (last && list.length && !vialsOf(list).some(m => m.vial === last) && !list.some(f => f.vialPeak === last)) list[0].vialPeak = last;
+    }
+    // Gives a code to every mix that has none, oldest first. If two devices gave out the same one, the sheet's mix keeps it and the other remembers what it was.
+    function numberVials(list, onSheet = new Set()) {
+      const used = new Set(), left = [], made = m => Number((String(m.id).match(/\d{10,}/) || [0])[0]); let n = lastVial(list);
+      vialsOf(list).sort((a, b) => onSheet.has(b.id) - onSheet.has(a.id)).forEach(m => { if (m.vial > 0 && !used.has(m.vial)) used.add(m.vial); else { if (m.vial > 0) m.vialWas = m.vial; left.push(m); } });
+      left.sort((a, b) => a.date.localeCompare(b.date) || made(a) - made(b) || (a.id < b.id ? -1 : 1)).forEach(m => { m.vial = ++n; });
+      rememberLastVial(list, n); return left.length > 0;
+    }
     function saveFormulas(syncToSheet = true) {
-      trackRecipes();
+      trackRecipes(); if (sheetsWebAppUrl) rememberLastVial(formulas); else numberVials(formulas);
       try { localStorage.setItem(FORMULAS_KEY, JSON.stringify(formulas)); }
       catch (e) { showToast('Could not save formulas locally. Browser storage may be full.', 'error'); }
       markLocalDirty();
@@ -4445,6 +4427,7 @@
       else separateNewDuplicates(local, remote, b, renamed, base.edits);
       alignAccordIds(local.formulas, remote.formulas);
       const numOf = new Map(remote.accordLibrary.map(a => [a.id, a.num])); local.accordLibrary.forEach(a => { if (numOf.get(a.id)) a.num = numOf.get(a.id); });
+      const onSheet = new Map(vialsOf(remote.formulas).filter(m => m.vial).map(m => [m.id, m])); vialsOf(local.formulas).forEach(m => { const r = onSheet.get(m.id); if (r) { m.vial = r.vial; if (r.vialWas) m.vialWas = r.vialWas; } });
       const out = {};
       ['materials', 'formulas', 'accordLibrary', 'accordIngredientMappings'].forEach(k => {
         // A list that had content and now reads back empty is treated as a failed read, not as "everything was deleted"
@@ -4455,6 +4438,7 @@
       });
       if (base?.edits?.length) { base.edits.forEach(e => { if (e.path[0] === 'materials' && renamed[e.path[1]]) e.path[1] = renamed[e.path[1]]; }); SYNC_PARTS.forEach(k => { out[k] = Array.isArray(out[k]) ? out[k].slice() : { ...out[k] }; }); keepOwnEdits(out, local, remote, base.edits); }
       settleVersions(out.formulas, remote.formulas);
+      out.formulas = out.formulas.map(f => ({ ...f, mixes: (f.mixes || []).map(m => ({ ...m })) })); numberVials(out.formulas, new Set(onSheet.keys()));
       out.accordLibrary = out.accordLibrary.map(a => ({ ...a })); numberAccords(out.accordLibrary, new Set(remote.accordLibrary.filter(a => a.num).map(a => a.id)));
       out.lists = Object.fromEntries(LIST_KEYS.map(k => [k, mergeStringList(local.lists[k], remote.lists[k], b.lists ? b.lists[k] : null, base?.edits?.find(e => e.path[0] === 'lists' && e.path[1] === k)?.from || null)]));
       const have = new Set(out.materials.map(m => m.id));
@@ -4545,6 +4529,7 @@
         let merged = mergeStates(getSyncState(), remote, base, ctx, renamed);
         if (sheetIsEmpty) merged.materials = local.materials;
         if (!merged.materials.length) throw new Error('There are no materials to sync');
+        const codes = new Map(vialsOf(local.formulas).map(m => [m.id, m.vial])), recoded = vialsOf(merged.formulas).filter(m => codes.get(m.id) && codes.get(m.id) !== m.vial && m.vialWas === codes.get(m.id));
         const changedHere = !sameSig(sigOfState(merged), before);
         if (changedHere) { applyMergedState(merged, renamed); merged = getSyncState(); }
         const sig = sigOfState(merged), needsSave = remote.needsRepair || !sameSig(sig, remoteSig);
@@ -4564,6 +4549,7 @@
         lastSyncAt = Date.now(); armAutomaticSyncRecovery(); saveLocalWithBase();
         if (sameSig(sigOfState(getSyncState()), sig)) clearLocalDirty(); else { markLocalDirty(); if (!syncDebounceTimer) syncDebounceTimer = setTimeout(() => { syncDebounceTimer = null; pushToGoogleSheet(true); }, 1000); }
         updateSyncIndicators('connected', `Synced with Google Sheet at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+        recoded.forEach(m => showToast(`${vialText(m.vialWas)} was also given out on another device. Your vial is now ${vialCode(m)}, so change its label`, 'error', { label: 'OK', run: () => {} }));
         if (ctx.conflicts) showToast('Both devices changed the same thing. Notes from both were kept.');
         else if (changedHere && silent) showToast('Brought in changes from your Google Sheet');
         if (!silent) showToast(`Synced ${rawMaterials().length} materials, ${formulas.length} sub trials & ${accordLibrary.length} accords`);
@@ -4637,7 +4623,7 @@
     function foldWheel(fold, remember = false) {
       wheelFolded = fold; document.getElementById('sensory-engine-host').classList.toggle('wheel-folded', fold); document.getElementById('wheel-fold-btn').setAttribute('aria-expanded', String(!fold));
       if (remember) try { localStorage.setItem(WHEEL_FOLD_KEY, fold ? '1' : ''); } catch (e) {}
-      if (!fold) requestAnimationFrame(() => resizeAllCanvases());
+      
     }
     const STRIPS_FOLD_KEY = 'atelier_organ_strips_folded_v1';
     let stripsFolded = false;
@@ -4649,7 +4635,6 @@
       const host = document.getElementById('sensory-engine-host'), slot = document.getElementById(targetSlotId);
       if (!host || !slot) return;
       slot.appendChild(host); host.classList.remove('hidden');
-      requestAnimationFrame(() => resizeAllCanvases());
     }
     /* v2.0 layout: menus, material tabs, list scope, wheel undo */
     let materialTab = 'smell', wheelUndo = null;
@@ -4713,7 +4698,6 @@
       }, true);
       const setHeaderHeight = () => document.documentElement.style.setProperty('--header-h', `${document.querySelector('header').offsetHeight}px`);
       setHeaderHeight(); window.addEventListener('resize', setHeaderHeight);
-      document.getElementById('formula-totals')?.addEventListener('toggle', () => requestAnimationFrame(resizeAllCanvases));
     }
 
     function setMaterialTab(tab) {
@@ -4723,7 +4707,7 @@
         document.getElementById(`mat-panel-${t}`).classList.toggle('hidden', !on);
         btn.classList.toggle('active', on); btn.setAttribute('aria-selected', on);
       });
-      if (materialTab === 'smell') requestAnimationFrame(resizeAllCanvases);
+      
     }
     let formulaTab = 'weigh';
     function setFormulaTab(tab) {
@@ -4733,7 +4717,7 @@
         document.getElementById(`formula-panel-${t}`).classList.toggle('hidden', !on);
         btn.classList.toggle('active', on); btn.setAttribute('aria-selected', on);
       });
-      hideFormulaMatSearchMenu(); if (tab === 'weigh') requestAnimationFrame(resizeAllCanvases);
+      hideFormulaMatSearchMenu(); 
     }
     function scrollUnderHeader(el) {
       if (!el) return;
@@ -4902,7 +4886,6 @@
       listScrollY = window.scrollY; document.body.classList.add('show-item'); renderBottlePanel(); window.scrollTo(0, 0);
       // Lets the phone's own back gesture return to the list too.
       try { history.scrollRestoration = 'manual'; if (!history.state?.organItem) history.pushState({ organItem: true }, ''); } catch (_) {}
-      requestAnimationFrame(resizeAllCanvases);
     }
     function showList() {
       if (!document.body.classList.contains('show-item')) return;
@@ -4933,7 +4916,6 @@
       if (view === 'organ') { mountSensoryEngine('organ-sensory-slot'); renderFilteredViews(); renderDetailEditor(); if (organMode === 'accords') renderAccordLibrary(); }
       else { populateFormulaMaterialSelect(); if (organMode === 'accords') renderAccordFamilyFilter(); renderFilteredViews(); renderFormulaBench(); }
       document.getElementById(view === 'formulas' ? 'tm-body' : organMode === 'accords' ? 'accord-library-list' : 'material-list').scrollTop = from;
-      requestAnimationFrame(() => resizeAllCanvases());
     }
 
     /* =========================================================================
@@ -4956,14 +4938,6 @@
       const h1 = temp < 0.48 ? (194 - temp * 58) : (44 - (temp - 0.48) * 32), h2 = floral > 0.56 ? 330 : (green > 0.58 ? 142 : (h1 + 30) % 360), h3 = (h1 + 195) % 360;
       const lightBase = Math.round(74 - weight * 28), satBase = Math.round(70 + depth * 18);
       return [hslToHex(h1, satBase, Math.min(90, lightBase + 16)), hslToHex(h1, satBase, lightBase), hslToHex((h1 + h2) / 2, satBase - 6, lightBase - 4), hslToHex(h2, satBase, lightBase + 2), hslToHex(h2, satBase - 8, Math.max(24, lightBase - 14)), hslToHex(h1 + 14, satBase - 12, Math.max(22, lightBase - 20)), hslToHex(h3, Math.max(30, satBase - 26), Math.max(20, lightBase - 24)), hslToHex(h1, Math.max(24, satBase - 32), Math.max(14, lightBase - 32))];
-    }
-    function computeScentCaption(bearings, family = '') {
-      const b = { ...DEFAULT_BEARINGS, ...(bearings || {}) };
-      const wWord = b.weight < 42 ? 'LIGHT' : (b.weight > 58 ? 'HEAVY' : 'MEDIUM'), tWord = b.temp < 42 ? 'COOL' : (b.temp > 58 ? 'WARM' : 'TEMPERATE'), dWord = b.depth < 42 ? 'SHARP' : (b.depth > 58 ? 'DEEP' : 'BALANCED');
-      const volStage = b.tenacity < 35 ? 'Top • Fugitive' : (b.tenacity < 70 ? 'Heart • Radiant' : 'Base • Tenacious');
-      const tex = b.texture < 42 ? 'crystalline dry micro-particles' : (b.texture > 58 ? 'velvet viscous ribbons with glossy body' : 'satiny translucent filaments');
-      const aura = b.character < 42 ? 'airy ethereal luminescence and crisp diffusion' : (b.character > 58 ? 'resinous balsamic depth and lingering amber glow' : 'balanced radiant projection');
-      return { volStage, title: `${wWord} + ${tWord} + ${dWord}${family ? ` (${family})` : ''}`, desc: `Synthesizing ${tex} with ${aura}.` };
     }
     function initWheelSVG() {
       const svg = document.getElementById('bearings-wheel-svg'); if (!svg) return;
@@ -5129,77 +5103,6 @@
       const untouched = materials.filter(m => m.bearingsSource !== 'personal' || isNeutralBearings(m.bearings));
       if (untouched.length) { rememberWheel(untouched); untouched.forEach(m => { m.bearings = getStockBearingsForMaterial(m); m.bearingsSource = 'stock'; }); saveData(); renderFilteredViews(); renderDetailEditor(); showToast(`Loaded stock visuals for ${untouched.length} materials`); }
       else openConfirmModal('Replace all your wheel settings?', 'Every material has your own settings. Replace them all with the references?', () => { rememberWheel(materials); materials.forEach(m => { m.bearings = getStockBearingsForMaterial(m); m.bearingsSource = 'stock'; }); saveData(); renderFilteredViews(); renderDetailEditor(); showToast('Reset all materials to stock profiles'); });
-    }
-    function initVisualizers() {
-      accordCanvas = document.getElementById('accord-visualizer-canvas'); if (accordCanvas) accordCtx = accordCanvas.getContext('2d');
-      const mk = n => Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.0022, vy: -Math.random() * 0.0022 - 0.0004, size: Math.random() * 2.2 + 0.6, phase: Math.random() * Math.PI * 2 }));
-      accordParticles = mk(36);
-      resizeAllCanvases(); window.addEventListener('resize', resizeAllCanvases); requestAnimationFrame(animateAllCanvases);
-    }
-    function resizeCanvasElement(canvas, ctx) {
-      if (!canvas || !ctx || !canvas.parentElement) return;
-      const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight; if (w <= 0 || h <= 0) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2), tw = Math.floor(w * dpr), th = Math.floor(h * dpr);
-      if (canvas.width !== tw || canvas.height !== th) { canvas.width = tw; canvas.height = th; }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function resizeAllCanvases() { resizeCanvasElement(accordCanvas, accordCtx); }
-    function drawScentFrame(ctx, w, h, state, particles, strength, time) {
-      const isDark = darkStudioTheme, temp = state.temp / 100, weight = state.weight / 100, texture = state.texture / 100, depth = state.depth / 100, tenacity = state.tenacity / 100, aura = state.character / 100, floral = (100 - state.floweryFruity) / 100, green = (100 - state.greenCandied) / 100;
-      const fadeAlpha = 0.25 - tenacity * 0.14;
-      ctx.fillStyle = isDark ? `rgba(13, 18, 34, ${fadeAlpha.toFixed(3)})` : `rgba(244, 246, 252, ${fadeAlpha.toFixed(3)})`;
-      ctx.fillRect(0, 0, w, h);
-      const hue1 = temp < 0.48 ? (195 - temp * 58) : (44 - (temp - 0.48) * 32), hue2 = floral > 0.56 ? 328 : (green > 0.58 ? 142 : (hue1 + 32) % 360);
-      const grad = ctx.createRadialGradient(w * 0.5, h * (0.4 + weight * 0.24), 8, w * 0.5, h * 0.5, Math.max(w, h) * (0.52 + aura * 0.28));
-      grad.addColorStop(0, `hsla(${hue1}, ${isDark ? 82 : 74}%, ${(isDark ? 56 : 54) - weight * 15}%, ${0.14 + aura * 0.11})`);
-      grad.addColorStop(0.6, `hsla(${hue2}, 70%, 46%, ${0.06 + aura * 0.05})`);
-      grad.addColorStop(1, isDark ? 'rgba(13, 18, 34, 0)' : 'rgba(244, 246, 252, 0)');
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
-      const ribbonCount = 4 + Math.round(texture * 4), strFactor = 0.75 + (strength / 10) * 0.45;
-      ctx.save(); ctx.globalCompositeOperation = isDark ? 'lighter' : 'multiply';
-      for (let r = 0; r < ribbonCount; r++) {
-        const ratio = r / ribbonCount, hue = r % 2 === 0 ? hue1 : hue2, freq = 0.007 + (1 - depth) * 0.012 + ratio * 0.003, amp = (14 + (1 - weight) * 22 + depth * 16) * (0.65 + ratio * 0.4), baseY = h * (0.32 + weight * 0.34) + (ratio - 0.5) * (h * 0.18);
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 8) {
-          const y = baseY + Math.sin(x * freq + time * (1.1 + ratio * 0.3) + r) * amp + Math.cos(x * freq * 1.65 - time * 0.8 + r * 2) * (amp * (0.35 + (1 - texture) * 0.25));
-          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = `hsla(${hue}, ${isDark ? 88 : 76}%, ${(isDark ? 64 : 46) - weight * 13}%, ${(0.17 + texture * 0.14).toFixed(2)})`;
-        ctx.lineWidth = (1.1 + weight * 4.2 + texture * 2.2) * (1 - ratio * 0.4) * strFactor;
-        ctx.stroke();
-      }
-      ctx.globalCompositeOperation = isDark ? 'lighter' : 'source-over';
-      const speedMult = 0.5 + (1 - tenacity) * 1.7 + (1 - weight) * 0.8, sparkle = 0.35 + (1 - texture) * 0.65;
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx * speedMult + Math.sin(time + p.phase) * 0.0005; p.y += p.vy * speedMult * (weight > 0.68 ? -0.3 : 1);
-        if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); } if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
-        if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
-        const twinkle = 0.4 + 0.6 * Math.abs(Math.sin(time * 2.3 + p.phase));
-        ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.size * (0.7 + (1 - weight) * 0.45), 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${i % 3 === 0 ? hue2 : hue1}, ${isDark ? 95 : 82}%, ${isDark ? 78 : 38}%, ${(twinkle * sparkle * (isDark ? 1 : 0.78)).toFixed(2)})`;
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-    function animateAllCanvases() {
-      requestAnimationFrame(animateAllCanvases);
-      if (document.hidden) return;
-      BEARING_SCALES.forEach(ax => {
-        accordCurrent[ax.key] += ((accordTarget[ax.key] ?? 50) - accordCurrent[ax.key]) * 0.11;
-        accordAnchorCurrent[ax.key] += ((accordAnchorTarget[ax.key] ?? 50) - accordAnchorCurrent[ax.key]) * 0.11;
-      });
-      vizTime += 0.012 + (1 - accordCurrent.depth / 100) * 0.013 + (1 - accordCurrent.tenacity / 100) * 0.007;
-      if (workspaceView === 'formulas' && accordCanvas && accordCtx && accordCanvas.parentElement) {
-        const w = accordCanvas.parentElement.clientWidth, h = accordCanvas.parentElement.clientHeight;
-        if (w > 0 && h > 0) {
-          resizeCanvasElement(accordCanvas, accordCtx);
-          let displayState = accordCurrent;
-          if (accordVizMode === 'anchor') displayState = accordAnchorCurrent;
-          else if (accordVizMode === 'anchored') { displayState = {}; BEARING_SCALES.forEach(ax => { displayState[ax.key] = (accordAnchorCurrent[ax.key] * 0.55) + (accordCurrent[ax.key] * 0.45); }); }
-          drawScentFrame(accordCtx, w, h, displayState, accordParticles, accordHasLines ? 6 : 3, vizTime);
-        }
-      }
     }
     function openMaterialMatcher() {
       const active = getActiveMaterial(); if (!active) return;
@@ -5402,7 +5305,7 @@
     // v5.1: clicking an accord beside a trial shows its recipe where the trial was. The trial itself is not touched.
     let peekAccordId = '', peekFromOrgan = '';
     function peekAccord(id) { if (blindMode) return; if (peekAccordId === id) return accordEditDraft?.id === id ? undefined : closeAccordPeek(); if (accordEditDraft && accordEditDraft.id !== id && peekAccordId === accordEditDraft.id) return afterAccordEdit(() => peekAccord(id)); peekFromOrgan = ''; peekAccordId = id; renderAccordPeek(); const card = document.getElementById('accord-peek'); card.scrollTop = 0; if (NARROW.matches) scrollUnderHeader(card); }
-    function closeAccordPeek() { if (peekAccordId) { const left = peekAccordId; peekAccordId = peekFromOrgan = ''; if (accordEditDraft?.id === left) { hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft) showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } renderAccordPeek(); requestAnimationFrame(resizeAllCanvases); } }
+    function closeAccordPeek() { if (peekAccordId) { const left = peekAccordId; peekAccordId = peekFromOrgan = ''; if (accordEditDraft?.id === left) { hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft) showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } renderAccordPeek(); } }
     function renderAccordPeek() {
       const a = !blindMode && accordLibrary.find(x => x.id === peekAccordId), card = document.getElementById('accord-peek'), editing = editingRecipe(); if (!a && !(blindMode && accordEditDraft)) peekAccordId = '';
       card.classList.toggle('hidden', !a); document.getElementById('trial-card').classList.toggle('hidden', Boolean(a));
@@ -5511,7 +5414,7 @@
     function toggleStudyActive() { const mat = getActiveMaterial(); if (!mat) return; if (accordDraft?.mat === mat) keepAccordDraft(true); toggleStudy(mat.id); }
     function updateStudyToggleButton(mat) { if (!mat) return; const on = Boolean(mat.studying); document.querySelectorAll('#btn-study-toggle, #accord-blotter-btn').forEach(btn => { btn.textContent = on ? '★ On blotter' : '☆ Blotter'; btn.classList.toggle('btn-amber', on); btn.classList.toggle('btn-outline', !on); }); }
     function clearBlotter() { const n = materials.filter(m => m.studying).length; if (!n) return; materials.forEach(m => { m.studying = false; m.studyStartedAt = null; }); saveData(); renderFilteredViews(); const active = getActiveMaterial(); if (active) updateStudyToggleButton(active); showToast(`Cleared ${n} from blotter`); }
-    function selectMaterial(id) { if (selectedId !== id) { closeBottleDrawers(); openBottleId = ''; bottlesFolded = false; } selectedId = id; try { if (id) localStorage.setItem(LAST_SELECTED_KEY, id); } catch (_) {} renderFilteredViews(); renderDetailEditor(); requestAnimationFrame(() => resizeAllCanvases()); }
+    function selectMaterial(id) { if (selectedId !== id) { closeBottleDrawers(); openBottleId = ''; bottlesFolded = false; } selectedId = id; try { if (id) localStorage.setItem(LAST_SELECTED_KEY, id); } catch (_) {} renderFilteredViews(); renderDetailEditor(); }
     function resolveDefaultSelectedId() {
       try { const last = localStorage.getItem(LAST_SELECTED_KEY); if (last && materials.some(m => m.id === last && !m.accordRecipe)) return last; } catch (_) {}
       const studying = getStudyingMaterials(); if (studying.length) return studying[0].id;
@@ -5551,7 +5454,7 @@
       const mat = accordPageMaterial(), r = mat.accordRecipe, note = document.getElementById('accord-page-note'), missing = libraryAsVersion(a).missing.length;
       const text = mat.bearingsSource === 'personal' ? '' : r.partial && !libraryAsVersion(a).lines.length ? 'None of its materials are in your organ, so the wheel starts in the middle.' : `This wheel starts as an estimate from its materials${missing ? `, without the ${missing} not in your organ` : ''}. Drag it to what you smell.`;
       note.innerHTML = `<p class="section-sub" style="margin:0;">${text}</p>`; note.classList.toggle('hidden', !text);
-      renderDetailEditor(); requestAnimationFrame(resizeAllCanvases);
+      renderDetailEditor();
     }
 
     function renderDetailEditor() {
@@ -6040,14 +5943,11 @@
     ========================================================================= */
     function getActiveFormula() { return formulas.find(f => f.id === selectedFormulaId) || null; }
     function getFormulaAnchorMaterialId(f) { return (f?.anchorMaterialId && f.lines.some(l => l.materialId === f.anchorMaterialId)) ? f.anchorMaterialId : (f?.lines?.[0]?.materialId || ''); }
-    function setAccordVizMode(mode) { accordVizMode = mode || 'anchored'; ['anchored', 'anchor', 'blend'].forEach(m => { document.getElementById(`accord-mode-${m}`)?.classList.toggle('active', accordVizMode === m); }); renderFormulaLinesAndKpis(); }
     function setFormulaAnchorMaterial(matId) {
       const f = getActiveFormula(); if (!f || !matId) return;
       f.anchorMaterialId = matId; saveFormulas(true);
       const anchorMat = materials.find(m => m.id === matId);
       if (anchorMat) {
-        accordAnchorTarget = { ...getEffectiveBearings(anchorMat) };
-        if (accordCanvas && accordCtx) { accordCtx.fillStyle = darkStudioTheme ? '#0D1222' : '#F4F6FC'; accordCtx.fillRect(0, 0, accordCanvas.width, accordCanvas.height); }
         showToast(`Core Anchor set to ${anchorMat.code} ${isMaterialMasked(anchorMat) ? 'Blind Sample' : anchorMat.name}`);
       }
       if (activeAccordOverlay && activeAccordOverlay.formulaId === f.id) activeAccordOverlay.anchorMaterialId = matId;
@@ -6571,7 +6471,7 @@
       const src = formulas.find(f => f.id === sourceId); if (!src) return;
       const from = versionLabel(src).main, stamp = Date.now(), code = 'v' + nextVersionNumber(accordMembers(accordKey(src)));
       const lines = (src.lines || []).map((l, i) => ({ ...l, id: 'fl-' + stamp + '-' + i + '-' + Math.random().toString(36).slice(2, 5) }));
-      const f = normalizeFormula({ ...src, id: 'frm-' + stamp, code, name: code, nameTyped: false, copiedFrom: src.id, formerCode: '', versionPeak: 0, notes: '', subtractiveNotes: '', reSmellNote: '', timedLogs: [], reSmellOn: '', mixes: [], verdict: '', verdictNote: '', lines, dilutions: [] }, formulas.length + 1);
+      const f = normalizeFormula({ ...src, id: 'frm-' + stamp, code, name: code, nameTyped: false, copiedFrom: src.id, formerCode: '', versionPeak: 0, notes: '', subtractiveNotes: '', reSmellNote: '', timedLogs: [], reSmellOn: '', mixes: [], verdict: '', verdictNote: '', lines, dilutions: [] }, formulas.length + 1); delete f.vialPeak;
       insertVersion(f); saveFormulas(true); setFormulaTab('weigh'); renderFormulaBench();
       showItem(); showToast(`Added a sub trial, copied from ${from}`); focusFormulaName();
     }
@@ -7015,7 +6915,7 @@
       syncAccordDilutionSelector(f); syncFormulaWeighToolbar(f);
       document.getElementById('formula-re-smell').value = f.reSmellNote || '';
       document.getElementById('formula-notes').value = f.notes || '';
-      renderVersionBlind(f); renderReSmell(f); renderVerdict(f); renderMixes(f); renderFormulaTimedLogs(f); renderFormulaLinesAndKpis(); renderTrialDilutions(f); requestAnimationFrame(() => resizeAllCanvases());
+      renderVersionBlind(f); renderReSmell(f); renderVerdict(f); renderMixes(f); renderFormulaTimedLogs(f); renderFormulaLinesAndKpis(); renderTrialDilutions(f);
     }
     function setFormulaListFilter(stage) {
       formulaListFilter = stage || 'all';
@@ -7027,6 +6927,12 @@
       try { const aud = computeCumulativeAudit(f); if (aud.overCount > 0) return 'var(--danger)'; if (aud.nearCount > 0) return 'var(--warn)'; return aud.unchecked.length ? 'var(--slateink)' : 'var(--botanical)'; } catch (_) { return 'var(--slateink)'; }
     }
     function getFormulaIfraDotTitle(f) { return ({ 'var(--danger)': 'IFRA: over a limit', 'var(--warn)': 'IFRA: near a limit', 'var(--botanical)': 'IFRA: within limits' })[getFormulaIfraDotColor(f)] || 'IFRA: not fully checked'; }
+    function isVial(mix, q) { const n = q.match(/^#?v0*([1-9]\d*)$/); return Boolean(n) && (mix.vial === Number(n[1]) || mix.vialWas === Number(n[1])); }
+    // The newest vial, or the one you searched for
+    function vialPillHtml(f, q = '') {
+      const coded = f.mixes.filter(m => m.vial); if (!coded.length) return ''; const m = coded.find(x => isVial(x, q)) || coded[0], more = coded.length - 1;
+      return `<span class="vial-pill" title="${escapeHtml(coded.map(x => `${vialCode(x)} mixed ${shortDay(x.date)}`).join(', '))}">${vialCode(m)}${more ? ` +${more}` : ''}</span>`;
+    }
     function renderFormulaList() {
       renderDueStrip(); const el = document.getElementById('formula-list'); if (!el || inlineRename) return;
       const q = formulaListSearch.trim().toLowerCase();
@@ -7034,7 +6940,7 @@
         if (formulaListFilter !== 'all' && listVerdict(f) !== formulaListFilter) return false;
         if (!q) return true;
         const matNames = isVersionMasked(f) ? '' : (f.lines || []).map(l => { const m = materials.find(x => x.id === l.materialId); return m ? `${m.code} ${isMaterialMasked(m) ? '' : m.name}` : ''; }).join(' ');
-        return `${formulaFullTitle(f)} ${versionLabel(f).full} ${f.stage} ${matNames}`.toLowerCase().includes(q);
+        return `${formulaFullTitle(f)} ${versionLabel(f).full} ${f.stage} ${matNames}`.toLowerCase().includes(q) || (!isVersionMasked(f) && f.mixes.some(m => isVial(m, q)));
       });
       const expandBtn = document.getElementById('btn-formula-expand-all');
       if (!filtered.length) {
@@ -7072,7 +6978,7 @@
               <div style="min-width:0; flex:1; display:flex; flex-direction:column;"><span class="formula-child-label ${label.empty ? 'is-unnamed' : ''}" data-rename="trial:${escapeHtml(f.id)}" title="${escapeHtml([label.full, masked ? '' : 'double-click to rename', 'right-click to delete'].filter(Boolean).join(' · '))}"><span class="formula-child-main">${escapeHtml(label.main)}</span>${label.side ? `<span class="formula-child-side">${escapeHtml(label.side)}</span>` : ''}</span>${versionTagsHtml(f)}</div>
             </div>
             <div class="formula-child-right">
-              ${nDils ? `<span class="formula-dil-pill">${nDils} dil</span>` : ''}
+              ${masked ? '' : vialPillHtml(f, q)}${nDils ? `<span class="formula-dil-pill">${nDils} dil</span>` : ''}
               ${masked ? '' : `<span title="${getFormulaIfraDotTitle(f)}" style="width:7px; height:7px; border-radius:50%; background:${fDot}; display:inline-block;"></span>
               <span>${totG.toFixed(1)}g · ${f.finishedPct || 20}%</span>`}
             </div>
@@ -7166,24 +7072,11 @@
       const topP = totalNeatG ? (topG / totalNeatG) * 100 : 0, heartP = totalNeatG ? (heartG / totalNeatG) * 100 : 0, baseP = totalNeatG ? (baseG / totalNeatG) * 100 : 0;
       document.getElementById('formula-balance').textContent = totalNeatG > 0 ? `Top ${Math.round(topP)} · Heart ${Math.round(heartP)} · Base ${Math.round(baseP)}` : '';
       document.getElementById('frm-pyr-card').innerHTML = `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;"><div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-family:var(--font-mono); font-size:11px;"><span style="font-weight:700;">Balance:</span><span><span class="v11-pyr-badge top">Top</span> <strong>${topP.toFixed(1)}%</strong></span><span><span class="v11-pyr-badge heart">Heart</span> <strong>${heartP.toFixed(1)}%</strong></span><span><span class="v11-pyr-badge base">Base</span> <strong>${baseP.toFixed(1)}%</strong></span></div></div><div class="v11-frm-pyr-track"><div class="v11-frm-pyr-seg-top" style="width:${topP.toFixed(1)}%;"></div><div class="v11-frm-pyr-seg-heart" style="width:${heartP.toFixed(1)}%;"></div><div class="v11-frm-pyr-seg-base" style="width:${baseP.toFixed(1)}%;"></div></div>`;
-      const res = computeFormulaBlendedBearings(f), anchorMat = materials.find(m => m.id === anchorId), anchorPill = document.getElementById('accord-anchor-pill');
-      if (res) {
-        accordHasLines = true; accordTarget = res.blended; const anchorB = anchorMat ? getEffectiveBearings(anchorMat) : res.blended; accordAnchorTarget = { ...anchorB };
-        const anchorName = anchorMat ? (isMaterialMasked(anchorMat) ? `${anchorMat.code} Blind` : `${anchorMat.code} ${anchorMat.name}`) : '—';
-        if (anchorPill) anchorPill.textContent = `Core: ${anchorName}`;
-        let activeDisplayBearings = res.blended;
-        if (accordVizMode === 'anchor') activeDisplayBearings = anchorB;
-        else if (accordVizMode === 'anchored') { activeDisplayBearings = {}; BEARING_SCALES.forEach(ax => { activeDisplayBearings[ax.key] = Math.round((anchorB[ax.key] * 0.55) + (res.blended[ax.key] * 0.45)); }); }
-        const cap = computeScentCaption(activeDisplayBearings, accordVizMode === 'anchor' ? (anchorMat?.family || 'Core Anchor') : 'Blended Accord'), shiftText = anchorMat ? formatCoordinateShifts(anchorB, res.blended) : '';
-        document.getElementById('accord-viz-badge').textContent = cap.volStage;
-        document.getElementById('accord-viz-summary').textContent = accordVizMode === 'anchor' ? `${anchorName} • ${cap.title} — ${cap.desc}` : (shiftText ? `Shift from ${anchorName} → ${shiftText}` : `${cap.title} — ${cap.desc}`);
-        const swatches = accordVizMode === 'anchored' ? [...computeSynestheticPaletteHex(anchorB).slice(0, 4), ...computeSynestheticPaletteHex(res.blended).slice(0, 4)] : computeSynestheticPaletteHex(activeDisplayBearings);
-        document.getElementById('accord-swatches').innerHTML = swatches.map((hex, i) => `<button type="button" class="swatch-btn" style="height:20px; background:${hex};" title="${accordVizMode === 'anchored' ? `${i < 4 ? 'Core' : 'Blend'} ${hex}` : hex} — Click to copy" onclick="copyTextToClipboard('${hex}')"></button>`).join('');
-      } else {
-        accordHasLines = false; accordTarget = { ...DEFAULT_BEARINGS }; accordAnchorTarget = { ...DEFAULT_BEARINGS };
-        if (anchorPill) anchorPill.textContent = 'Core: —'; document.getElementById('accord-viz-badge').textContent = 'Empty Accord'; document.getElementById('accord-viz-summary').textContent = 'Weigh ingredients below to synthesize the combined signature.'; document.getElementById('accord-swatches').innerHTML = '';
+      const res = lines.length > 1 && computeFormulaBlendedBearings(f), anchorMat = res && materials.find(m => m.id === anchorId);
+      if (anchorMat) {
+        const name = isMaterialMasked(anchorMat) ? `${anchorMat.code} Blind` : `${codeOf(anchorMat)} ${anchorMat.name}`, shift = formatCoordinateShifts(getEffectiveBearings(anchorMat), res.blended);
+        document.getElementById('frm-pyr-card').insertAdjacentHTML('beforeend', `<p id="accord-shift" class="section-sub">${shift.includes('%') ? `Shift from ${escapeHtml(name)} → ${escapeHtml(shift)}` : `The blend sits right on top of ${escapeHtml(name)}`} <button type="button" class="link-btn amber" title="Lay this blend over the scent wheel in Organ" onclick="inspectBlendedAccordOnWheel()">See it on the wheel</button></p>`);
       }
-      const viz = document.querySelector('#formula-editor .accord-viz-strip'); if (viz) viz.style.display = lines.length >= 2 ? '' : 'none';
       renderFormulaCumulativeIfra(f, audit); renderTrialDilutions(f); renderMixes(f);
     }
 
@@ -7340,6 +7233,7 @@
       }) };
       document.getElementById('mix-title').textContent = formulaFullTitle(f); document.getElementById('mix-date').value = todayIsoDate(); document.getElementById('mix-remind').value = '';
       document.getElementById('mix-warning').textContent = f.mixes.length ? `Already recorded as mixed on ${f.mixes.map(m => shortDay(m.date)).join(', ')}. This records another batch.` : '';
+      document.getElementById('mix-vial').textContent = vialText(lastVial(formulas) + vialsOf(formulas).filter(m => !m.vial).length + 1);
       renderMixLines(); document.getElementById('mix-modal').classList.remove('hidden');
     }
     function closeMixModal() { mixDraft = null; document.getElementById('mix-modal').classList.add('hidden'); }
@@ -7366,15 +7260,16 @@
       const f = mixDraft && formulas.find(x => x.id === mixDraft.formulaId); if (!f) return closeMixModal();
       const plan = planMix(), taken = plan.filter(p => p.bottle && p.used > 0), remind = document.getElementById('mix-remind').value;
       taken.forEach(p => { p.bottle.grams = Number(Math.max(0, (parseFloat(p.bottle.grams) || 0) - p.used).toFixed(4)); });
-      f.mixes.unshift({ id: 'mix-' + Date.now(), date: cleanIsoDate(document.getElementById('mix-date').value) || todayIsoDate(), taken: taken.map(p => ({ materialId: p.materialId, bottleId: p.bottle.id, grams: p.used })),
+      numberVials(formulas); f.mixes.unshift({ id: 'mix-' + Date.now(), date: cleanIsoDate(document.getElementById('mix-date').value) || todayIsoDate(), taken: taken.map(p => ({ materialId: p.materialId, bottleId: p.bottle.id, grams: p.used })),
         recipe: { finishedPct: f.finishedPct, lines: plan.map(p => ({ materialId: p.materialId, name: p.mat ? `${p.mat.code} ${p.mat.name}` : '', pct: p.pct, grams: p.grams, weighed: p.weighed, roleNote: p.roleNote })) } });
+      numberVials(formulas); const code = vialCode(f.mixes[0]);
       if (remind) f.reSmellOn = isoDateIn(Number(remind));
       closeMixModal(); if (taken.length) saveData(); saveFormulas(true); renderAfterBottleChange();
-      showToast(taken.length ? `Mixed. Updated ${new Set(taken.map(p => p.bottle.id)).size} bottle(s)` : 'Mixed. No bottles changed');
+      showToast(`Mixed. Write ${code} on the vial. ${taken.length ? `Updated ${new Set(taken.map(p => p.bottle.id)).size} bottle(s)` : 'No bottles changed'}`, 'info', { label: 'OK', run: () => {} });
     }
     function undoMix(id) {
       const f = getActiveFormula(), mix = f?.mixes.find(m => m.id === id); if (!mix) return;
-      openConfirmModal('Undo this mix?', `Remove the ${shortDay(mix.date)} mix and put its grams back in the bottles?`, () => {
+      openConfirmModal('Undo this mix?', `Remove ${mix.vial ? `${vialCode(mix)}, mixed ${shortDay(mix.date)},` : `the ${shortDay(mix.date)} mix`} and put its grams back in the bottles?${mix.vial ? ' Its code won’t be used again.' : ''}`, () => {
         let missing = 0;
         mix.taken.forEach(t => { const d = materials.find(m => m.id === t.materialId)?.dilutions.find(x => x.id === t.bottleId); if (d) d.grams = Number(((parseFloat(d.grams) || 0) + t.grams).toFixed(4)); else missing++; });
         f.mixes = f.mixes.filter(m => m.id !== id); if (mix.taken.length) saveData(); saveFormulas(true); renderAfterBottleChange();
@@ -7385,7 +7280,7 @@
     function renderMixes(f) {
       const el = document.getElementById('formula-mixes'); const own = accordMaterialOf(f), bottles = accordBottles(own), empty = own && !bottles.length && (own.dilutions.length || hasLoggedNotes(own));
       el.classList.toggle('hidden', !f.mixes.length && !bottles.length && !empty);
-      el.innerHTML = (bottles.length || empty ? `<span class="mix-chip">${bottles.length ? bottles.map(d => `Bottle ${escapeHtml(d.conc)} · ${formatBenchGrams(bottleGrams(d))} g left`).join(', ') : own.dilutions.length ? 'Bottle empty' : 'Smell notes'} <button type="button" class="link-btn amber" onclick="jumpToOrganMaterialFromAccord('${escapeHtml(own.id)}')">Open</button></span>` : '') + f.mixes.map(m => { const n = new Set(m.taken.map(t => t.bottleId)).size; return `<span class="mix-chip">Mixed ${escapeHtml(shortDay(m.date))} · ${n ? `${n} bottle${n === 1 ? '' : 's'} updated` : 'no bottles changed'} ${m.recipe ? `<button type="button" class="link-btn amber" onclick="openMixRecipe('${escapeHtml(m.id)}')">Recipe</button>` : ''} <button type="button" class="link-btn amber" onclick="undoMix('${escapeHtml(m.id)}')">Undo</button></span>`; }).join('');
+      el.innerHTML = (bottles.length || empty ? `<span class="mix-chip">${bottles.length ? bottles.map(d => `Bottle ${escapeHtml(d.conc)} · ${formatBenchGrams(bottleGrams(d))} g left`).join(', ') : own.dilutions.length ? 'Bottle empty' : 'Smell notes'} <button type="button" class="link-btn amber" onclick="jumpToOrganMaterialFromAccord('${escapeHtml(own.id)}')">Open</button></span>` : '') + f.mixes.map(m => { const n = new Set(m.taken.map(t => t.bottleId)).size; return `<span class="mix-chip">${m.vial ? `<strong class="vial-code">${vialCode(m)}</strong> ` : ''}${m.vialWas ? `(was ${vialText(m.vialWas)}) ` : ''}Mixed ${escapeHtml(shortDay(m.date))} · ${n ? `${n} bottle${n === 1 ? '' : 's'} updated` : 'no bottles changed'} ${m.recipe ? `<button type="button" class="link-btn amber" onclick="openMixRecipe('${escapeHtml(m.id)}')">Recipe</button>` : ''} <button type="button" class="link-btn amber" onclick="undoMix('${escapeHtml(m.id)}')">Undo</button></span>`; }).join('');
       const note = document.getElementById('mix-changed'), changed = changedSinceMixed(f); note.classList.toggle('hidden', !changed);
       if (changed) document.getElementById('mix-changed-text').textContent = `You changed the recipe after mixing it on ${shortDay(lastSavedMix(f).date)}. Your notes are about the mixed one.`;
     }
@@ -7451,7 +7346,7 @@
     function openMixRecipe(id) {
       const f = getActiveFormula(), mix = f?.mixes.find(m => m.id === id); if (!mix?.recipe) return; shownMixId = id;
       const lines = mix.recipe.lines, total = lines.reduce((s, l) => s + l.weighed * l.pct / 100, 0), g = v => `${formatBenchGrams(v)} g`;
-      document.getElementById('mix-recipe-title').textContent = `${formulaFullTitle(f)}, mixed ${shortDay(mix.date)}`;
+      document.getElementById('mix-recipe-title').textContent = `${mix.vial ? `${vialCode(mix)} · ` : ''}${formulaFullTitle(f)}, mixed ${shortDay(mix.date)}`;
       document.getElementById('mix-recipe-body').innerHTML = `<table class="compare-table"><thead><tr><th>Material</th><th>Planned</th><th>Weighed</th><th>Share</th></tr></thead><tbody>${lines.map(l => {
         const m = materials.find(x => x.id === l.materialId), name = m ? (isMaterialMasked(m) ? `Blind Sample ${m.code}` : `${m.code} ${m.name}`) : `${l.name || 'Unknown material'} (removed)`, off = Math.abs(l.weighed - l.grams) > 0.00005;
         return `<tr class="${off ? 'is-changed' : ''}"><td>${escapeHtml(name)}<div style="color:var(--slateink);">${l.pct === 100 ? 'neat' : `${l.pct}%`}</div></td><td class="font-mono">${g(l.grams)}</td><td class="font-mono">${g(l.weighed)}</td><td class="font-mono">${total > 0 ? (l.weighed * l.pct / total).toFixed(2) : '0.00'}%</td></tr>`;
@@ -7723,7 +7618,7 @@
     }
     function applyBackup(imp, mats) {
       materials = mats.map(normalizeMaterial); wheelUndo = null;
-      if (Array.isArray(imp?.formulas)) { formulas = organizeVersions(imp.formulas.map(normalizeFormula)); selectedFormulaId = formulas[0]?.id || null; trackRecipes(false); saveFormulas(false); }
+      if (Array.isArray(imp?.formulas)) { const codes = new Map(vialsOf(formulas).map(m => [m.id, m.vial])); rememberLastVial(formulas); formulas = organizeVersions(imp.formulas.map(normalizeFormula)); vialsOf(formulas).forEach(m => { if (!m.vial && codes.get(m.id)) m.vial = codes.get(m.id); }); numberVials(formulas); selectedFormulaId = formulas[0]?.id || null; trackRecipes(false); saveFormulas(false); }
       if (imp?.customLists?.families?.length) customLists = { ...customLists, ...imp.customLists };
       if (Array.isArray(imp?.accordLibrary)) { const nums = new Map(accordLibrary.map(a => [a.id, a.num])); accordLibrary = imp.accordLibrary.map(a => normalizeAccordRecord(a.num || !nums.get(a.id) ? a : { ...a, num: nums.get(a.id) })); saveAccordLibrary(); }
       if (imp?.accordIngredientMappings && typeof imp.accordIngredientMappings === 'object') { accordIngredientMappings = imp.accordIngredientMappings; saveAccordIngredientMappings(); }
@@ -7759,7 +7654,9 @@
       trackRecipes(false); setStartAmounts(materials, formulas); normalizeTimestampMaterialIds(); mergeDataValuesIntoLists(); applyCustomListsToSelects(); populateCompareSelect();
       sheetsWebAppUrl = localStorage.getItem(SHEETS_URL_KEY) || '';
       localDataDirty = localStorage.getItem(LOCAL_DIRTY_KEY) === '1';
-      updateTimerDisplay(); initWheelSVG(); initVisualizers();
+      // With a sheet, older mixes get their codes when it is read, so every device agrees on them
+      if (!sheetsWebAppUrl && numberVials(formulas)) try { localStorage.setItem(FORMULAS_KEY, JSON.stringify(formulas)); } catch (_) {}
+      updateTimerDisplay(); initWheelSVG();
       let wheelSmall = window.innerWidth <= 600; window.addEventListener('resize', () => { if (wheelSmall === (wheelSmall = window.innerWidth <= 600)) return; initWheelSVG(); const m = getActiveMaterial(); if (m) updateWheelAndReadouts(m); });
       document.getElementById('edit-name')?.addEventListener('blur', () => setTimeout(hideNameAutocomplete, 160));
       window.addEventListener('scroll', (e) => {
