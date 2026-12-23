@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.1)</title>
+  <title>Marlon’s Organ — private bench book (v6.2)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -842,10 +842,13 @@
     #trial-materials { display: flex; flex-direction: column; min-width: 0; } #tm-body { flex: 1 1 auto; min-height: 0; max-height: none; border: none; }
     #tm-open-btn { display: none; } #tm-body .mat-item { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .study-star-btn, .tm-add { flex: 0 0 22px; width: 22px; } .tm-add { margin: -4px 0; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--glass-line); background: var(--pill); color: var(--amberlab); font-size: 15px; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(40, 54, 104, 0.16); } .tm-add:hover { background: var(--blue); color: #FFFFFF; }
-    .ing-list.editing .ing-edit { position: relative; padding-left: 28px; } .ing-edit .ing-grip { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; font-size: 14px; opacity: 0.55; } .ing-edit:hover .ing-grip { opacity: 1; } .ing-edit .ing-name h4 { margin: 0; }
-    .ing-edit:is(.ws-drop-above, .ws-drop-below)::before { content: ''; position: absolute; z-index: 2; left: 6px; right: 6px; height: 3px; border-radius: 3px; background: var(--blue); } .ing-edit.ws-drop-above::before { top: -2px; } .ing-edit.ws-drop-below::before { bottom: -2px; } .ing-edit.ing-dragging { opacity: 0.4; } #tm-body .cant-add .tm-add { visibility: hidden; }
+    .ing-list.editing .ing-edit { position: relative; padding-left: 28px; } .ing-edit .ing-grip { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; font-size: 16px; opacity: 0.8; } .ing-edit:hover .ing-grip { opacity: 1; color: var(--amberlab); } .ing-grip:focus-visible { outline: 2px solid var(--blue); border-radius: 8px; } .ing-edit .ing-name h4 { margin: 0; }
+    :is(.ing-edit, .list-row):is(.ws-drop-above, .ws-drop-below)::before { content: ''; position: absolute; z-index: 2; left: 4px; right: 4px; height: 4px; border-radius: 4px; background: #3B8CFF; box-shadow: 0 0 10px rgba(59, 140, 255, 0.75); } .ws-drop-above::before { top: -2px; } .ws-drop-below::before { bottom: -2px; } .list-row { position: relative; } .list-row.ws-drop-above::before { top: -6px; } .list-row.ws-drop-below::before { bottom: -6px; } .ing-dragging { opacity: 0.4; } #tm-body .cant-add .tm-add { visibility: hidden; }
     @media (pointer: coarse) { .ing-list.editing .ing-edit { padding-left: 40px; } .ing-edit .ing-grip { width: 38px; font-size: 18px; } }
-    @container (max-width: 400px) { .ing-num input { width: 62px; } .ing-tools .btn-ghost:not(:last-child) { display: none; } }
+    @container (max-width: 400px) { .ing-num input { width: 62px; } }
+    .list-row .ing-grip { display: none; }
+    @media (pointer: coarse) { .for-mouse { display: none !important; } }
+    @media (pointer: fine) { .ing-arrow, .for-touch { display: none !important; } .list-row[data-option] { cursor: grab; -webkit-user-select: none; user-select: none; } .list-row .ing-grip { display: inline-flex; width: 14px; font-size: 15px; opacity: 0.8; } .list-row:hover .ing-grip { color: var(--amberlab); opacity: 1; } .lists-rows-wrap { padding: 4px 2px; } .ing-list.editing .ing-edit { cursor: grab; -webkit-user-select: none; user-select: none; } .ing-list.editing .ing-edit:hover { background: var(--row-hover); } .ing-edit :is(input, select) { -webkit-user-select: text; user-select: text; } .ing-edit input { cursor: text; } .ing-edit :is(select, button) { cursor: pointer; } }
     :is(#trial-card, #accord-peek).drop-here { outline: 2.5px solid #2B7DF7; outline-offset: -2px; }
     @container (min-width: 430px) and (max-width: 689px) { .ws-table { min-width: 0; } .ws-col-stock { width: 88px; } .ws-col-dose { width: 76px; } .ws-col-dil { width: 74px; } .ws-col-fin { width: 74px; } .ws-col-conc { width: 80px; } .ws-col-act { width: 72px; } .ws-table th { white-space: normal !important; line-height: 1.25; } .ws-table th.num, .ws-table td.num { padding-left: 4px; padding-right: 8px; } .ws-table td.ws-row-actions { padding-left: 0 !important; padding-right: 6px !important; } .ws-row-actions .btn-ghost { padding: 2px 3px; } .ws-weigh-inp { width: 100%; max-width: 66px; } .ws-dil-sel { max-width: 68px; } #formula-total-row td.num { white-space: nowrap; padding-left: 0; padding-right: 8px !important; font-size: 12px; } }
     @container (min-width: 600px) and (max-width: 689px) { .ws-table .ws-col-fin { display: table-column; } .ws-table tr > :nth-child(5) { display: table-cell; } .ws-table #formula-total-row > :nth-child(5) { display: table-cell; } }
@@ -1872,7 +1875,7 @@
       <div class="editor-section editor-top" style="padding:14px 20px; display:flex; justify-content:space-between; align-items:center;">
         <div>
           <h3 class="section-heading">Manage Dropdown Lists</h3>
-          <p class="section-sub">Reorder (▲▼), add, rename, or remove options — syncs straight to Google Sheets</p>
+          <p class="section-sub"><span class="for-mouse">Drag a row to reorder it. Right-click it to rename or delete.</span><span class="for-touch">Reorder, add, rename or remove options.</span> Changes also go to your Google Sheet.</p>
         </div>
         <button type="button" class="btn-ghost" onclick="closeListsModal()">✕</button>
       </div>
@@ -3208,14 +3211,12 @@
     function moveCustomListItem(category, index, delta) {
       const arr = customLists[category]; if (!Array.isArray(arr)) return;
       const targetIdx = index + delta; if (targetIdx < 0 || targetIdx >= arr.length) return;
-      const moved = arr[index]; arr[index] = arr[targetIdx]; arr[targetIdx] = moved;
-      if (editingListTarget && editingListTarget.category === category) {
-        if (editingListTarget.index === index) editingListTarget.index = targetIdx;
-        else if (editingListTarget.index === targetIdx) editingListTarget.index = index;
-      }
+      const [moved] = arr.splice(index, 1); arr.splice(targetIdx, 0, moved);
+      editingListTarget = null;
       saveCustomLists(true); renderListsManager(); renderFilteredViews(); renderDetailEditor();
       showToast(`Moved "${moved}" ${delta < 0 ? 'up' : 'down'}`);
     }
+    function onListGripKey(e, idx) { const dir = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!dir) return; e.preventDefault(); moveCustomListItem(activeListTab, idx, dir); (document.querySelector(`.list-row[data-option="${idx + dir}"] .ing-grip`) || document.querySelector(`.list-row[data-option="${idx}"] .ing-grip`))?.focus(); }
     function addCustomListItem(category) {
       const inp = document.getElementById(`new-list-input-${category}`); let val = inp ? inp.value.trim() : ''; if (!val) return;
       if (category === 'dilutions' && !val.endsWith('%')) val = val + '%';
@@ -3243,10 +3244,13 @@
     }
     function removeCustomListItem(category, index) {
       if (customLists[category].length <= 1) return showToast('Keep at least one item in the list', 'error');
-      const removed = customLists[category][index]; customLists[category].splice(index, 1); const fallback = customLists[category][0];
-      if (category === 'families') materials.forEach(m => { if (m.family === removed) m.family = fallback; });
-      else if (category === 'tiers') materials.forEach(m => { if (m.tier === removed) m.tier = fallback; });
-      editingListTarget = null; saveCustomLists(true); renderListsManager(); renderFilteredViews(); renderDetailEditor(); showToast(`Removed "${removed}"`);
+      const removed = customLists[category][index]; customLists[category].splice(index, 1); const fallback = customLists[category][0], field = { families: 'family', tiers: 'tier' }[category];
+      const moved = field ? materials.filter(m => m[field] === removed) : []; moved.forEach(m => { m[field] = fallback; });
+      const show = () => { editingListTarget = null; saveCustomLists(true); renderListsManager(); renderFilteredViews(); renderDetailEditor(); }; show();
+      showToast(`Deleted "${removed}"${moved.length ? `. ${moved.length} material${moved.length === 1 ? '' : 's'} moved to "${fallback}"` : ''}`, 'info', { label: 'Undo', run: () => {
+        if (!customLists[category].includes(removed)) customLists[category].splice(Math.min(index, customLists[category].length), 0, removed);
+        moved.forEach(old => { const m = materials.find(x => x.id === old.id); if (m && m[field] === fallback) m[field] = removed; }); show();
+      } });
     }
     function resetCustomLists() {
       openConfirmModal('Reset Dropdown Lists', 'Reset Families, Tiers, Dilutions, and Carriers back to defaults?', () => {
@@ -3276,7 +3280,7 @@
         const isEd = editingListTarget && editingListTarget.category === activeMeta.key && editingListTarget.index === idx;
         const count = countBottlesUsingListValue(activeMeta.key, item);
         if (isEd) return `<div class="list-row" style="border-color:var(--amberlab);"><div class="list-row-left"><span class="list-row-idx">${String(idx + 1).padStart(2, '0')}</span><input type="text" id="rename-list-inp" value="${escapeHtml(item)}" class="input-field" style="flex:1; height:28px; padding:0 8px; background:var(--surface);" onkeydown="if(event.key==='Enter'){event.preventDefault();commitRenameListItem('${activeMeta.key}',${idx});}else if(event.key==='Escape'){cancelRenameListItem();}" /></div><div class="list-row-actions"><button type="button" class="list-icon-btn" style="color:var(--botanical); border-color:var(--botanical);" onclick="commitRenameListItem('${activeMeta.key}',${idx})" title="Save rename">✓</button><button type="button" class="list-icon-btn" onclick="cancelRenameListItem()" title="Cancel">✕</button></div></div>`;
-        return `<div class="list-row"><div class="list-row-left"><span class="list-row-idx">${String(idx + 1).padStart(2, '0')}</span><span class="list-row-name">${escapeHtml(item)}</span><span class="list-row-count">${count}</span></div><div class="list-row-actions"><button type="button" class="list-icon-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveCustomListItem('${activeMeta.key}', ${idx}, -1)" title="Move up">▲</button><button type="button" class="list-icon-btn" ${idx === items.length - 1 ? 'disabled' : ''} onclick="moveCustomListItem('${activeMeta.key}', ${idx}, 1)" title="Move down">▼</button><button type="button" class="list-icon-btn" onclick="startRenameListItem('${activeMeta.key}', ${idx})" title="Rename across all bottles">✎</button><button type="button" class="list-icon-btn danger" ${items.length <= 1 ? 'disabled' : ''} onclick="removeCustomListItem('${activeMeta.key}', ${idx})" title="Remove">✕</button></div></div>`;
+        return `<div class="list-row" data-option="${idx}"><div class="list-row-left"><span class="ws-drag-grip ing-grip" role="button" tabindex="0" aria-label="Move ${escapeHtml(item)} with the up and down arrow keys" title="Drag to move" onkeydown="onListGripKey(event, ${idx})">⋮⋮</span><span class="list-row-idx">${String(idx + 1).padStart(2, '0')}</span><span class="list-row-name">${escapeHtml(item)}</span><span class="list-row-count">${count}</span></div><div class="list-row-actions for-touch"><button type="button" class="list-icon-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveCustomListItem('${activeMeta.key}', ${idx}, -1)" title="Move up">▲</button><button type="button" class="list-icon-btn" ${idx === items.length - 1 ? 'disabled' : ''} onclick="moveCustomListItem('${activeMeta.key}', ${idx}, 1)" title="Move down">▼</button><button type="button" class="list-icon-btn" onclick="startRenameListItem('${activeMeta.key}', ${idx})" title="Rename across all bottles">✎</button><button type="button" class="list-icon-btn danger" ${items.length <= 1 ? 'disabled' : ''} onclick="removeCustomListItem('${activeMeta.key}', ${idx})" title="Remove">✕</button></div></div>`;
       }).join('')}</div>`;
       container.innerHTML = tabsHtml + addBarHtml + rowsHtml;
     }
@@ -3487,18 +3491,28 @@
       return { id: record.id || ('acc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)), name: String(record.name || 'Untitled Accord').trim(), tags, sourceFile: record.sourceFile || '', sourceFiles: Array.isArray(record.sourceFiles) ? record.sourceFiles.slice() : (record.sourceFile ? [record.sourceFile] : []), duplicateSourcesIdentical: record.duplicateSourcesIdentical === true, metadataText: record.metadataText || '', totalWeight, normalizedTotal: Number(record.normalizedTotal) || 1000, aromaticLoadPct: Number.isFinite(Number(record.aromaticLoadPct)) ? Number(record.aromaticLoadPct) : computedLoad, ingredients, isReference: record.isReference !== false, recordType: record.recordType || (record.isReference === false ? 'custom' : 'reference'), sourceAccordId: record.sourceAccordId || '', createdAt: record.createdAt || '', updatedAt: record.updatedAt || '', ...(Number.isInteger(record.num) && record.num > 0 ? { num: record.num } : {}) };
     }
     /* ----- v5.2 ACCORD NUMBERS -----
-       #A01, #A02… A number belongs to its accord for good: it is saved with it, and the number of a deleted accord is not used again. */
-    const ACCORD_NUM_KEY = 'atelier_organ_last_accord_num_v1';
+       #A01, #A02… A number is saved with its accord and doesn't change when another one is deleted.
+       v6.2: a new accord takes the number after the last accord there is now. */
+    const ACCORD_GAP_KEY = 'atelier_organ_accord_gap_closed_v1';
     function accordNumber(a) { return a?.num ? '#A' + String(a.num).padStart(2, '0') : ''; }
     // What to call a material in the app. A prepared accord goes by the number of its accord.
     function codeOf(mat) { const from = mat?.accordRecipe?.formulaId || ''; return (from.startsWith(LIBRARY_PREFIX) && accordNumber(accordLibrary.find(a => a.id === from.slice(LIBRARY_PREFIX.length)))) || mat?.code || ''; }
     // Two accords never share a number. The one that the sheet already has keeps it.
     function numberAccords(list, onSheet = new Set()) {
-      const used = new Set(), left = []; let last = 0; try { last = Number(localStorage.getItem(ACCORD_NUM_KEY)) || 0; } catch (_) {}
+      const used = new Set(), left = [];
       [...list].sort((a, b) => onSheet.has(b.id) - onSheet.has(a.id)).forEach(a => { if (a.num && !used.has(a.num)) used.add(a.num); else left.push(a); });
-      let n = Math.max(last, 0, ...used); left.sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1)).forEach(a => { a.num = ++n; });
-      if (n > last) try { localStorage.setItem(ACCORD_NUM_KEY, String(n)); } catch (_) {}
+      let n = Math.max(0, ...used); left.sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1)).forEach(a => { a.num = ++n; });
     }
+    // An accord that comes back after its number was given to another one gets a new number
+    function freeNumber(a) { if (accordLibrary.some(x => x.id !== a.id && x.num === a.num)) delete a.num; return a; }
+    // Once: your own accords from before v6.2 at the end of the list close the gaps that deleted ones left under the old rule
+    const ACCORD_GAP_UNTIL = '2026-12-23T18:00:00.000Z';
+    function closeAccordGap(list) {
+      try { if (localStorage.getItem(ACCORD_GAP_KEY)) return false; } catch (_) { return false; }
+      const lastRef = Math.max(0, ...list.filter(a => a.isReference).map(a => a.num || 0)), used = new Set(list.map(a => a.num)); let moved = false;
+      list.filter(a => a.num > lastRef && a.createdAt && a.createdAt < ACCORD_GAP_UNTIL).sort((a, b) => a.num - b.num).forEach(a => { let n = lastRef + 1; while (used.has(n)) n++; if (n < a.num) { used.delete(a.num); used.add(n); a.num = n; moved = true; } }); return moved;
+    }
+    function accordGapClosed() { try { localStorage.setItem(ACCORD_GAP_KEY, '1'); } catch (_) {} }
     function loadAccordLibraryFromStorage() {
       try { const saved = JSON.parse(localStorage.getItem(ACCORD_LIBRARY_KEY)); accordLibrary = Array.isArray(saved) ? saved.map(normalizeAccordRecord) : []; numberAccords(accordLibrary); } catch (_) { accordLibrary = []; }
       try { accordIngredientMappings = JSON.parse(localStorage.getItem(ACCORD_INGREDIENT_MAP_KEY)) || {}; } catch (_) { accordIngredientMappings = {}; }
@@ -3746,6 +3760,7 @@
       const arr = accordEditDraft.ingredients, tmp = arr[idx]; arr[idx] = arr[target]; arr[target] = tmp;
       arr.forEach((x, i) => x.order = i + 1); accordSortMode = 'order'; renderAccordLibraryDetail();
     }
+    function onGripKey(e, idx) { const dir = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!dir) return; e.preventDefault(); moveAccordDraftRow(idx, dir); (document.querySelector(`#accord-peek [data-ing="${idx + dir}"] .ing-grip`) || document.querySelector(`#accord-peek [data-ing="${idx}"] .ing-grip`))?.focus(); }
     function refreshAccordLiveMath() {
       if (!accordEditDraft) return;
       const total = accordEditDraft.ingredients.reduce((s, i) => s + Math.max(0, Number(i.parts) || 0), 0), load = computeAccordAromaticLoad(accordEditDraft.ingredients);
@@ -3764,28 +3779,28 @@
     function accordIngEditHtml(ing, idx) {
       const fams = [...new Set([...(customLists.families || NEW_OLFACTORY_FAMILIES), 'Solvent', ...(ing.family ? [ing.family] : [])])], tier = getAccordIngredientTier(ing, findAccordIngredientMaterial(ing));
       const inner = nestedAccord(ing), innerX = inner && accordFacts(inner), num = (field, value, attrs, label, unit) => `<label class="ing-num"><input type="number" aria-label="${label}" value="${value}" ${attrs} oninput="updateAccordDraftIngredient(${idx},'${field}',this.value)" />${unit}</label>`;
-      const grip = '<span class="ws-drag-grip ing-grip" title="Drag to reorder" aria-hidden="true">⋮⋮</span>', numbers = `${num('dilutionPct', parseAccordDilPct(ing.dilutionPct, 100), 'min="0.01" max="100" step="0.1"', 'Strength in percent', '%')}${num('parts', Number(ing.parts || 0), 'min="0" step="0.01"', 'Parts', 'parts')}
-        <span class="ing-tools"><button type="button" class="btn-ghost" aria-label="Move up" onclick="moveAccordDraftRow(${idx},-1)">↑</button><button type="button" class="btn-ghost" aria-label="Move down" onclick="moveAccordDraftRow(${idx},1)">↓</button><button type="button" class="btn-ghost" aria-label="Remove" onclick="removeAccordDraftIngredient(${idx})">✕</button></span>`;
-      if (ing.accordId) return `<div class="mat-item ing-edit ing-accord">${grip}<div class="ing-name"><h4 title="${escapeHtml(ingredientName(ing))}">${escapeHtml(ingredientName(ing))}</h4><div class="ing-sub">${inner ? `Accord ${accordNumber(inner)} · ${innerX.owned} of ${innerX.total} in stock` : 'This accord was deleted'}</div></div>${innerX?.note ? `<span class="v11-pyr-badge ${innerX.note.toLowerCase()}">${innerX.note}</span>` : ''}${familyPillHtml(inner ? getAccordDominantFamily(inner) : ing.family)}${numbers}</div>`;
-      return `<div class="mat-item ing-edit">${grip}<div class="ing-name"><input class="ing-name-input" aria-label="Material" value="${escapeHtml(ing.name)}" placeholder="Search your organ or type a name…" autocomplete="off" oninput="updateAccordDraftIngredient(${idx},'name',this.value); onAccordIngNameTyped(${idx}, this);" onfocus="onAccordIngNameTyped(${idx}, this)" onblur="setTimeout(() => { if (accordIngAcRowIdx === ${idx}) hideAccordIngAutocomplete(); }, 160)" /><div class="ing-sub" id="accord-ing-sub-${idx}">${accordIngEditSub(ing)}</div></div>
+      const grip = `<span class="ws-drag-grip ing-grip" role="button" tabindex="0" aria-label="Move this line with the up and down arrow keys" title="Drag to move this line" onkeydown="onGripKey(event, ${idx})">⋮⋮</span>`, numbers = `${num('dilutionPct', parseAccordDilPct(ing.dilutionPct, 100), 'min="0.01" max="100" step="0.1"', 'Strength in percent', '%')}${num('parts', Number(ing.parts || 0), 'min="0" step="0.01"', 'Parts', 'parts')}
+        <span class="ing-tools"><button type="button" class="btn-ghost ing-arrow" aria-label="Move up" onclick="moveAccordDraftRow(${idx},-1)">↑</button><button type="button" class="btn-ghost ing-arrow" aria-label="Move down" onclick="moveAccordDraftRow(${idx},1)">↓</button><button type="button" class="btn-ghost" aria-label="Remove" onclick="removeAccordDraftIngredient(${idx})">✕</button></span>`;
+      if (ing.accordId) return `<div class="mat-item ing-edit ing-accord" data-ing="${idx}">${grip}<div class="ing-name"><h4 title="${escapeHtml(ingredientName(ing))}">${escapeHtml(ingredientName(ing))}</h4><div class="ing-sub">${inner ? `Accord ${accordNumber(inner)} · ${innerX.owned} of ${innerX.total} in stock` : 'This accord was deleted'}</div></div>${innerX?.note ? `<span class="v11-pyr-badge ${innerX.note.toLowerCase()}">${innerX.note}</span>` : ''}${familyPillHtml(inner ? getAccordDominantFamily(inner) : ing.family)}${numbers}</div>`;
+      return `<div class="mat-item ing-edit" data-ing="${idx}">${grip}<div class="ing-name"><input class="ing-name-input" aria-label="Material" value="${escapeHtml(ing.name)}" placeholder="Search your organ or type a name…" autocomplete="off" oninput="updateAccordDraftIngredient(${idx},'name',this.value); onAccordIngNameTyped(${idx}, this);" onfocus="onAccordIngNameTyped(${idx}, this)" onblur="setTimeout(() => { if (accordIngAcRowIdx === ${idx}) hideAccordIngAutocomplete(); }, 160)" /><div class="ing-sub" id="accord-ing-sub-${idx}">${accordIngEditSub(ing)}</div></div>
         <button type="button" class="accord-tier-pill ${tier.toLowerCase()} clickable" title="Click to change" onclick="cycleAccordDraftTier(${idx})">${tier}</button>
         <select aria-label="Family" onchange="updateAccordDraftIngredient(${idx},'family',this.value)"><option value="">Family</option>${fams.map(f => `<option value="${escapeHtml(f)}" ${ing.family === f ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('')}</select>
         ${numbers}</div>`;
     }
-    function accordIngRowHtml(ing, parts, perThousand) {
+    function accordIngRowHtml(ing, parts, perThousand, idx) {
       const mat = findAccordIngredientMaterial(ing), solvent = isSolventFamily(ing.family, ing.name), tier = getAccordIngredientTier(ing, mat), dil = parseAccordDilPct(ing.dilutionPct, 100), tidy = v => v % 1 === 0 ? v.toFixed(0) : v.toFixed(2);
       const inner = nestedAccord(ing), amount = `<span class="ing-parts">${tidy(parts)}${perThousand === null ? '' : `<small>${tidy(perThousand)} in 1000</small>`}</span>`;
-      if (inner) { const x = accordFacts(inner), name = escapeHtml(inner.name); return `<div class="mat-item ing-row ing-accord ${x.owned || accordBottles(libraryMaterial(inner.id)).length ? '' : 'not-owned'}" role="button" tabindex="0" title="Open the recipe of ${name}" onclick="openInnerAccord('${escapeHtml(inner.id)}')" onkeydown="if(event.key==='Enter')this.click()"><span class="mat-code">${accordNumber(inner)}</span>${accordBarHtml(inner)}<div class="ing-name"><h4 title="${name}">${name}${dil < 100 ? ` <span class="ing-dil">at ${Number(dil.toFixed(2))}%</span>` : ''}</h4><div class="ing-sub">Accord</div></div><span class="acc-tags">${accordCountHtml(x)}${x.note ? `<span class="v11-pyr-badge ${x.note.toLowerCase()}">${x.note}</span>` : ''}</span><span class="mat-nums"><span>${familyPillHtml(getAccordDominantFamily(inner))}</span>${amount}</span></div>`; }
+      if (inner) { const x = accordFacts(inner), name = escapeHtml(inner.name); return `<div class="mat-item ing-row ing-accord ${x.owned || accordBottles(libraryMaterial(inner.id)).length ? '' : 'not-owned'}" data-ing="${idx}" role="button" tabindex="0" title="Open the recipe of ${name}" onclick="openInnerAccord('${escapeHtml(inner.id)}')" onkeydown="if(event.key==='Enter')this.click()"><span class="mat-code">${accordNumber(inner)}</span>${accordBarHtml(inner)}<div class="ing-name"><h4 title="${name}">${name}${dil < 100 ? ` <span class="ing-dil">at ${Number(dil.toFixed(2))}%</span>` : ''}</h4><div class="ing-sub">Accord</div></div><span class="acc-tags">${accordCountHtml(x)}${x.note ? `<span class="v11-pyr-badge ${x.note.toLowerCase()}">${x.note}</span>` : ''}</span><span class="mat-nums"><span>${familyPillHtml(getAccordDominantFamily(inner))}</span>${amount}</span></div>`; }
       const sub = mat || solvent ? '' : `<div class="ing-sub">${ing.accordId ? 'This accord was deleted' : 'Not in your organ'}</div>`;
-      return `<div class="mat-item ing-row ${mat ? (isOwnedMaterial(mat) ? '' : 'not-owned') : 'not-owned no-match'}" ${mat ? `role="button" tabindex="0" title="${escapeHtml(`Open ${mat.code} ${isMaterialMasked(mat) ? '' : mat.name} · ${mat.stockStatus}`)}" onclick="jumpToOrganMaterialFromAccord('${escapeHtml(mat.id)}')" onkeydown="if(event.key==='Enter')this.click()"` : ''}><span class="mat-code">${mat ? escapeHtml(mat.code) : ''}</span>${mat ? fillBarHtml(mat) : '<span class="fill-bar none" aria-hidden="true"></span>'}<div class="ing-name"><h4 title="${escapeHtml(ing.name)}">${escapeHtml(ing.name)}${dil < 100 ? ` <span class="ing-dil">at ${Number(dil.toFixed(2))}%</span>` : ''}</h4>${sub}</div>${solvent ? '' : `<span class="v11-pyr-badge ${tier.toLowerCase()}">${tier}</span>`}<span class="mat-nums"><span>${familyPillHtml(ing.family)}</span>${amount}</span></div>`;
+      return `<div data-ing="${idx}" class="mat-item ing-row ${mat ? (isOwnedMaterial(mat) ? '' : 'not-owned') : 'not-owned no-match'}" ${mat ? `role="button" tabindex="0" title="${escapeHtml(`Open ${mat.code} ${isMaterialMasked(mat) ? '' : mat.name} · ${mat.stockStatus}`)}" onclick="jumpToOrganMaterialFromAccord('${escapeHtml(mat.id)}')" onkeydown="if(event.key==='Enter')this.click()"` : ''}><span class="mat-code">${mat ? escapeHtml(mat.code) : ''}</span>${mat ? fillBarHtml(mat) : '<span class="fill-bar none" aria-hidden="true"></span>'}<div class="ing-name"><h4 title="${escapeHtml(ing.name)}">${escapeHtml(ing.name)}${dil < 100 ? ` <span class="ing-dil">at ${Number(dil.toFixed(2))}%</span>` : ''}</h4>${sub}</div>${solvent ? '' : `<span class="v11-pyr-badge ${tier.toLowerCase()}">${tier}</span>`}<span class="mat-nums"><span>${familyPillHtml(ing.family)}</span>${amount}</span></div>`;
     }
     function renderAccordComposition(accord, editing, scaleFactor, readOnly = false) {
       const all = accord.ingredients || [], partsOf = ing => Math.max(0, Number(ing.parts) || 0), rawTotal = all.reduce((s, i) => s + partsOf(i), 0), isThousand = Math.abs(rawTotal * scaleFactor - 1000) < 0.05;
       const indexed = all.map((ing, idx) => ({ ing, idx })), inOrder = (a, b) => (Number(a.ing.order) || a.idx + 1) - (Number(b.ing.order) || b.idx + 1);
       if (!editing) indexed.sort((a, b) => accordSortMode === 'order' ? inOrder(a, b) : (partsOf(b.ing) - partsOf(a.ing)) * (accordSortMode === 'parts-desc' ? 1 : -1) || a.idx - b.idx);
-      const rows = indexed.map(({ ing, idx }) => editing ? accordIngEditHtml(ing, idx) : accordIngRowHtml(ing, partsOf(ing) * scaleFactor, isThousand || !rawTotal ? null : partsOf(ing) / rawTotal * 1000)).join('');
+      const rows = indexed.map(({ ing, idx }) => editing ? accordIngEditHtml(ing, idx) : accordIngRowHtml(ing, partsOf(ing) * scaleFactor, isThousand || !rawTotal ? null : partsOf(ing) / rawTotal * 1000, idx)).join('');
       const sortText = { 'parts-desc': 'Parts ↓', 'parts-asc': 'Parts ↑' }[accordSortMode] || 'Recipe order';
-      const head = `<div class="ing-head"><span>${all.length} ${all.some(i => i.accordId) ? 'ingredient' : 'material'}${all.length === 1 ? '' : 's'}</span>${editing ? '' : `<button type="button" class="link-btn" title="Change the order" onclick="toggleAccordPartsSort()">${sortText}</button>`}</div>`;
+      const head = `<div class="ing-head"><span>${all.length} ${all.some(i => i.accordId) ? 'ingredient' : 'material'}${all.length === 1 ? '' : 's'}</span>${editing ? `<span>${NARROW.matches ? 'Drag the dots to move a line' : 'Drag a line to move it'}</span>` : `<button type="button" class="link-btn" title="Change the order" onclick="toggleAccordPartsSort()">${sortText}</button>`}</div>`;
       return `<div class="editor-section" style="padding-top:12px !important;">${head}<div class="ing-list ${editing ? 'editing' : ''}">${rows || `<p class="section-sub" style="padding:18px; text-align:center;">No materials yet.${readOnly ? '' : ' Press "+ Add ingredient" to start.'}</p>`}</div>${readOnly ? '' : `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;"><button type="button" class="accord-add-ing-btn" onclick="addIngredientRowFromButton('${accord.id}')">+ Add ingredient</button><span class="section-sub" style="margin:0;">${NARROW.matches ? 'Or press + beside anything in the list below' : 'Drag materials, bottles or accords in from the list, or press + beside them'}</span></div>`}</div>`;
     }
     function accordMetaText(a) { const fam = getAccordDominantFamily(a), x = accordFacts(a), mat = libraryMaterial(a.id) || newAccordMaterial(libraryAsVersion(a)); return [fam === 'Unclassified' ? '' : fam, x.note, `Strength ${mat.strength || 5}/10`, x.lasts, x.total ? `${x.owned} of ${x.total} in stock` : ''].filter(Boolean).join(' · '); }
@@ -4004,8 +4019,24 @@
       else { const row = accordEditDraft.ingredients[index]; row[field] = value; if (field === 'family') return refreshAccordLiveMath(); delete row.materialId; if (field === 'name') { row.cas = ''; document.getElementById(`accord-ing-sub-${index}`).innerHTML = accordIngEditSub(row); } } // the CAS number belonged to the old name
     }
     function removeAccordDraftIngredient(index) { if (!accordEditDraft) return; accordEditDraft.ingredients.splice(index, 1); accordEditDraft.ingredients.forEach((x, i) => x.order = i + 1); renderAccordLibraryDetail(); }
+    // From the menu of a recipe line. Outside editing, removing it is saved right away.
+    function editIngredient(idx) {
+      const id = peekAccordId; if (!editingRecipe()) startAccordEdit(id);
+      setTimeout(() => { const row = editingRecipe() && accordEditDraft.id === id && document.querySelector(`#accord-peek .ing-edit[data-ing="${idx}"]`), box = row && row.querySelector('[aria-label="Parts"]'); if (!box) return; row.scrollIntoView({ block: NARROW.matches ? 'center' : 'nearest' }); box.focus({ preventScroll: true }); box.select(); }, 30);
+    }
+    function removeFromRecipe(idx) {
+      if (editingRecipe()) {
+        const draft = accordEditDraft, gone = draft.ingredients[idx]; if (!gone) return; removeAccordDraftIngredient(idx);
+        return showToast(`Removed ${ingredientName(gone) || 'the empty line'}`, 'info', { label: 'Undo', run: () => { if (accordEditDraft !== draft) return; draft.ingredients.splice(Math.min(idx, draft.ingredients.length), 0, gone); draft.ingredients.forEach((x, i) => { x.order = i + 1; }); refreshAccordLiveMath(); renderAccordLibraryDetail(); } });
+      }
+      const a = accordLibrary.find(x => x.id === peekAccordId), gone = a?.ingredients[idx]; if (!gone || blindStopsEdit()) return;
+      if (a.ingredients.length < 2) return showToast('This is its only material. Delete the accord instead', 'error');
+      const held = accordEditDraft?.id === a.id ? null : [accordEditDraft, accordEditFrom];
+      accordEditDraft = structuredClone(a); accordEditFrom = JSON.stringify(accordEditDraft); accordEditDraft.ingredients.splice(idx, 1);
+      saveAccordEditDraft(`Removed ${ingredientName(gone)} from ${a.name}`); if (held) [accordEditDraft, accordEditFrom] = held;
+    }
     function cancelAccordEdit() { hideAccordIngAutocomplete(); accordEditDraft = null; renderAccordLibraryDetail(); }
-    function saveAccordEditDraft() {
+    function saveAccordEditDraft(said = '') {
       if (!accordEditDraft) return;
       hideAccordIngAutocomplete();
       const name = String(accordEditDraft.name || '').trim(), cleanedIngs = (accordEditDraft.ingredients || []).filter(i => String(i.name || '').trim() !== '');
@@ -4016,9 +4047,9 @@
       const id = accordEditDraft.id, idx = accordLibrary.findIndex(x => x.id === id), was = idx < 0 ? null : accordLibrary[idx], next = normalizeAccordRecord({ ...accordEditDraft, num: was?.num || accordEditDraft.num }), own = libraryMaterial(id), dirty = accordEditDirty();
       // A bottle whose recipe had unmatched materials stops following the accord, now that the accord is a different one
       if (dirty && own?.accordRecipe.partial && own.dilutions.length) { delete own.accordRecipe.partial; saveData(); }
-      if (idx < 0) accordLibrary.unshift(next); else accordLibrary[idx] = next; // deleted on another device meanwhile: the work is kept
+      if (idx < 0) accordLibrary.unshift(freeNumber(next)); else accordLibrary[idx] = next; // deleted on another device meanwhile: the work is kept
       accordEditDraft = null; accordPreviewScaleMap[id] = undefined; saveAccordLibrary(); followAccordAndHolders(next); renderAccordLibrary(); if (workspaceView === 'formulas') renderFormulaBench();
-      showToast(`Saved ${name}`, 'info', dirty && was ? { label: 'Undo', run: () => { const at = accordLibrary.findIndex(x => x.id === id); if (at < 0) return; accordLibrary[at] = was; saveAccordLibrary(); followAccordAndHolders(was); renderAccordLibrary(); if (workspaceView === 'formulas') renderFormulaBench(); showToast(`${was.name} is back as it was`); } } : null);
+      showToast(said || `Saved ${name}`, 'info', dirty && was ? { label: 'Undo', run: () => { const at = accordLibrary.findIndex(x => x.id === id); if (at < 0) return; accordLibrary[at] = was; saveAccordLibrary(); followAccordAndHolders(was); renderAccordLibrary(); if (workspaceView === 'formulas') renderFormulaBench(); showToast(`${was.name} is back as it was`); } } : null);
     }
     function deleteLibraryAccord(id) {
       const a = accordLibrary.find(x => x.id === id); if (!a) return;
@@ -4032,7 +4063,7 @@
         if (accordEditDraft?.id === id) accordEditDraft = null; if (accordDraft?.id === id) accordDraft = null;
         const page = libraryMaterial(id), pageAt = page && !accordInTrials(page) ? materials.indexOf(page) : -1; if (pageAt >= 0) { materials.splice(pageAt, 1); if (compareMaterialId === page.id) compareMaterialId = ''; saveData(); populateCompareSelect(); }
         saveAccordLibrary(); renderFilteredViews(); renderAccordLibrary(); if (wasOpen && workspaceView === 'organ') goBackToList();
-        showToast(`Deleted ${gone.name}`, 'info', { label: 'Undo', run: () => { if (!accordLibrary.some(x => x.id === id)) accordLibrary.splice(Math.min(at, accordLibrary.length), 0, gone); if (pageAt >= 0 && !libraryMaterial(id)) { materials.splice(Math.min(pageAt, materials.length), 0, page); saveData(); } selectedAccordId = id; saveAccordLibrary(); renderFilteredViews(); renderAccordLibrary(); showToast(`${gone.name} put back`); } });
+        showToast(`Deleted ${gone.name}`, 'info', { label: 'Undo', run: () => { if (!accordLibrary.some(x => x.id === id)) accordLibrary.splice(Math.min(at, accordLibrary.length), 0, freeNumber(gone)); if (pageAt >= 0 && !libraryMaterial(id)) { materials.splice(Math.min(pageAt, materials.length), 0, page); saveData(); } selectedAccordId = id; saveAccordLibrary(); renderFilteredViews(); renderAccordLibrary(); showToast(`${gone.name} put back`); } });
       });
     }
     /* ----- v5.1 A TRIAL SAVED AS AN ACCORD: a copy, so the trial stays in My Trials ----- */
@@ -4439,7 +4470,7 @@
       if (base?.edits?.length) { base.edits.forEach(e => { if (e.path[0] === 'materials' && renamed[e.path[1]]) e.path[1] = renamed[e.path[1]]; }); SYNC_PARTS.forEach(k => { out[k] = Array.isArray(out[k]) ? out[k].slice() : { ...out[k] }; }); keepOwnEdits(out, local, remote, base.edits); }
       settleVersions(out.formulas, remote.formulas);
       out.formulas = out.formulas.map(f => ({ ...f, mixes: (f.mixes || []).map(m => ({ ...m })) })); numberVials(out.formulas, new Set(onSheet.keys()));
-      out.accordLibrary = out.accordLibrary.map(a => ({ ...a })); numberAccords(out.accordLibrary, new Set(remote.accordLibrary.filter(a => a.num).map(a => a.id)));
+      out.accordLibrary = out.accordLibrary.map(a => ({ ...a })); numberAccords(out.accordLibrary, new Set(remote.accordLibrary.filter(a => a.num).map(a => a.id))); closeAccordGap(out.accordLibrary);
       out.lists = Object.fromEntries(LIST_KEYS.map(k => [k, mergeStringList(local.lists[k], remote.lists[k], b.lists ? b.lists[k] : null, base?.edits?.find(e => e.path[0] === 'lists' && e.path[1] === k)?.from || null)]));
       const have = new Set(out.materials.map(m => m.id));
       const keep = id => {
@@ -4546,7 +4577,7 @@
         // An edit stays on the list until the first sync that is at least a minute later has made sure that nothing saved over it
         const now = Date.now(), recent = edits.filter(e => now - e.at < SYNC_ECHO_MS);
         syncBase = { id: now.toString(36) + Math.random().toString(36).slice(2, 7), url, sig, edits: recent };
-        lastSyncAt = Date.now(); armAutomaticSyncRecovery(); saveLocalWithBase();
+        lastSyncAt = Date.now(); armAutomaticSyncRecovery(); saveLocalWithBase(); if (accordLibrary.length) accordGapClosed();
         if (sameSig(sigOfState(getSyncState()), sig)) clearLocalDirty(); else { markLocalDirty(); if (!syncDebounceTimer) syncDebounceTimer = setTimeout(() => { syncDebounceTimer = null; pushToGoogleSheet(true); }, 1000); }
         updateSyncIndicators('connected', `Synced with Google Sheet at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
         recoded.forEach(m => showToast(`${vialText(m.vialWas)} was also given out on another device. Your vial is now ${vialCode(m)}, so change its label`, 'error', { label: 'OK', run: () => {} }));
@@ -4642,10 +4673,12 @@
 
     function closePops(except) { document.querySelectorAll('details.pop[open]').forEach(d => { if (d !== except) d.open = false; }); }
     /* ----- RIGHT-CLICK OR LONG PRESS TO DELETE ----- */
-    const DELETE_ROWS = '.bl-line, .mat-item:is([data-mat-id], [data-accord-id], [data-pick]), .formula-child-row, .formula-group-hdr, #formula-lines-tbody tr[data-line-id]';
+    const DELETE_ROWS = '.bl-line, .mat-item:is([data-mat-id], [data-accord-id], [data-pick], [data-ing]), .list-row[data-option], .formula-child-row, .formula-group-hdr, #formula-lines-tbody tr[data-line-id]';
     let pressTimer = null, pressStart = null, pressOpenedAt = 0;
     function rowActions(row) {
-      const { matId, accordId, pick, trialId, lineId, bottle, groupKey: key } = row.dataset, inAccords = organMode === 'accords';
+      const { matId, accordId, pick, trialId, lineId, bottle, groupKey: key } = row.dataset, inAccords = organMode === 'accords', ing = Number(row.dataset.ing);
+      if (row.dataset.option) return [['Delete', () => removeCustomListItem(activeListTab, Number(row.dataset.option))], ['Rename', () => startRenameListItem(activeListTab, Number(row.dataset.option))]];
+      if (row.dataset.ing) return [['Remove from recipe', () => removeFromRecipe(ing)], ['Edit', () => editIngredient(ing)]];
       if (bottle) return [['Delete this bottle', () => removeDilutionFromMat(bottleMaterial().id, bottle)], ['Make a dilution from it', () => openMakeDilutionDrawer(bottle)], ['Edit', () => { openBottleId = ''; toggleBottleLine(bottle); }], ...(editingRecipe() || (workspaceView === 'formulas' && getActiveFormula()) ? [[editingRecipe() ? 'Add to this recipe' : 'Add to trial', () => addBottleToTrial(bottle)]] : [])];
       if (accordId || (pick && inAccords)) return [['Delete this accord', () => deleteLibraryAccord(accordId || pick)], ['Duplicate', () => duplicateAccord(accordId || pick)], ['Edit', () => startAccordEdit(accordId || pick)], ['Load all materials', () => beginLoadAccordIntoTrial(accordId || pick)]];
       if (matId || pick) return [['Delete this material', () => deleteRowById(matId || pick)]];
@@ -4664,7 +4697,9 @@
       menu.style.left = Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8)) + 'px'; menu.style.top = Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8)) + 'px'; menu.firstElementChild.focus({ preventScroll: true });
     }
     function initRowMenu() {
-      const rowAt = e => e.target.closest('input, textarea, select, [contenteditable]') ? null : e.target.closest(DELETE_ROWS), stop = () => { clearTimeout(pressTimer); pressTimer = null; };
+      // In a recipe line, a field you are typing in keeps the browser's own menu
+      let typingIn = null; document.addEventListener('pointerdown', () => { typingIn = document.activeElement; }, true);
+      const rowAt = e => { const field = e.target.closest('input, textarea, select, [contenteditable]'); return field && (field === typingIn || e.pointerType === 'touch' || !field.closest('.ing-edit')) ? null : e.target.closest(DELETE_ROWS); }, stop = () => { clearTimeout(pressTimer); pressTimer = null; };
       document.addEventListener('contextmenu', e => {
         const row = rowAt(e); if (!row) return; e.preventDefault(); stop(); if (pickDrag?.ghost) return;
         if (Date.now() - pressOpenedAt > 1000) { if (e.pointerType === 'touch') pressOpenedAt = Date.now(); openRowMenu(row, e.clientX, e.clientY); }
@@ -4672,14 +4707,14 @@
       // Phones without a long-press event of their own (iPhone)
       document.addEventListener('pointerdown', e => {
         if (!e.target.closest('#row-menu')) closeRowMenu(); stop(); pressOpenedAt = 0;
-        const row = e.pointerType === 'touch' && !e.target.closest('button, .st-drag-grip, .ws-drag-handle') && rowAt(e); if (!row || (row.dataset.pick && !NARROW.matches)) return; // on a tablet, holding a row beside the trial drags it
+        const row = e.pointerType === 'touch' && !e.target.closest('button, .st-drag-grip, .ws-drag-handle, .ing-grip') && rowAt(e); if (!row || (row.dataset.pick && !NARROW.matches)) return; // on a tablet, holding a row beside the trial drags it
         pressStart = { x: e.clientX, y: e.clientY }; pressTimer = setTimeout(() => { pressTimer = null; if (!row.isConnected) return; pressOpenedAt = Date.now(); openRowMenu(row, pressStart.x, pressStart.y); }, 550);
       });
       document.addEventListener('pointermove', e => { if (pressTimer && Math.hypot(e.clientX - pressStart.x, e.clientY - pressStart.y) > 10) stop(); });
       ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, stop));
       // Letting go after a long press must not also open the row
       document.addEventListener('click', e => { if (pressOpenedAt && !e.target.closest('#row-menu')) { pressOpenedAt = 0; e.preventDefault(); e.stopPropagation(); } }, true);
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRowMenu(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('row-menu')) { e.stopPropagation(); closeRowMenu(); } });
       window.addEventListener('scroll', () => { stop(); closeRowMenu(); }, true); window.addEventListener('resize', closeRowMenu);
     }
     function initPops() {
@@ -5269,35 +5304,42 @@
       const box = el()?.querySelector('[aria-label="Parts"]'); el()?.scrollIntoView({ block: 'nearest' }); box?.focus({ preventScroll: true }); box?.select();
     }
     function usesMaterial(ing, mat) { return !ing.accordId && Boolean(String(ing.name || '').trim()) && findAccordIngredientMaterial(ing) === mat; }
-    // Shows where a drop would land in the recipe, and says at which place
-    function markIngredientDrop(y) {
-      const rows = [...document.querySelectorAll('#accord-peek .ing-edit')], at = rows.findIndex(r => { const q = r.getBoundingClientRect(); return y < q.top + q.height / 2; }); clearIngredientDrop();
+    // Shows where a drop would land in the recipe, or in another list of lines, and says at which place
+    const RECIPE_LINES = '#accord-peek .ing-edit';
+    function markIngredientDrop(y, lines = RECIPE_LINES) {
+      const rows = [...document.querySelectorAll(lines)], at = rows.findIndex(r => { const q = r.getBoundingClientRect(); return y < q.top + q.height / 2; }); clearIngredientDrop();
       if (rows.length) at < 0 ? rows.at(-1).classList.add('ws-drop-below') : rows[at].classList.add('ws-drop-above'); return at < 0 ? rows.length : at;
     }
-    function clearIngredientDrop() { document.querySelectorAll('#accord-peek .ing-edit').forEach(r => r.classList.remove('ws-drop-above', 'ws-drop-below')); }
+    function clearIngredientDrop() { document.querySelectorAll('.ing-edit, .list-row').forEach(r => r.classList.remove('ws-drop-above', 'ws-drop-below')); }
     let ingDrag = null;
     function endIngDrag() { if (!ingDrag) return; const d = ingDrag; ingDrag = null; cancelAnimationFrame(d.raf); d.ghost?.remove(); d.row.classList.remove('ing-dragging'); document.body.classList.remove('ws-is-dragging'); clearIngredientDrop(); }
-    function initIngredientDrag() {
-      const card = document.getElementById('accord-peek');
-      const place = () => { const d = ingDrag; d.ghost.style.left = Math.max(8, Math.min(window.innerWidth - d.ghost.offsetWidth - 8, d.x + 14)) + 'px'; d.ghost.style.top = Math.max(8, d.y - 18) + 'px'; d.at = markIngredientDrop(d.y); };
-      const roll = () => {
-        const d = ingDrag; if (!d) return; const box = NARROW.matches ? { top: document.querySelector('header').offsetHeight, bottom: window.innerHeight } : card.getBoundingClientRect(), step = d.y < box.top + 40 ? -8 : d.y > box.bottom - 40 ? 8 : 0;
-        if (step) { if (NARROW.matches) window.scrollBy(0, step); else card.scrollTop += step; d.at = markIngredientDrop(d.y); }
-        d.raf = requestAnimationFrame(roll);
+    // The dots always drag. With a mouse, so does the rest of the line, except its fields and buttons. drop(from, to) gets the old and the new place.
+    function dragLines(host, lines, { scroller, nameOf, drop }) {
+      host.addEventListener('pointerdown', e => {
+        const row = e.target.closest(lines); if (!row || e.button || e.ctrlKey || (!e.target.closest('.ing-grip') && (e.pointerType === 'touch' || e.target.closest('input, select, button')))) return;
+        endIngDrag(); ingDrag = { row, lines, scroller, nameOf, drop, from: [...document.querySelectorAll(lines)].indexOf(row), pointer: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+      });
+    }
+    function initLineDrag() {
+      const place = () => { const d = ingDrag; d.ghost.style.left = Math.max(8, Math.min(window.innerWidth - d.ghost.offsetWidth - 8, d.x + 14)) + 'px'; d.ghost.style.top = Math.max(8, d.y - 18) + 'px'; d.at = markIngredientDrop(d.y, d.lines); };
+      const roll = now => {
+        const d = ingDrag; if (!d) return; const px = Math.min(40, (now - (d.last || now)) * 0.5); d.last = now; // the same speed on a slow computer
+        const el = d.scroller(), box = el ? el.getBoundingClientRect() : { top: document.querySelector('header').offsetHeight, bottom: window.innerHeight }, step = d.y < box.top + 40 ? -px : d.y > box.bottom - 40 ? px : 0;
+        if (step) { if (el) el.scrollTop += step; else window.scrollBy(0, step); }
+        d.at = markIngredientDrop(d.y, d.lines); d.raf = requestAnimationFrame(roll);
       };
-      card.addEventListener('pointerdown', e => {
-        const row = e.target.closest('.ing-grip')?.closest('.ing-edit'); if (!row || e.button) return; e.preventDefault(); endIngDrag(); hideAccordIngAutocomplete();
-        const ghost = document.createElement('div'); ghost.className = 'ws-drag-ghost'; ghost.textContent = row.querySelector('.ing-name-input')?.value || row.querySelector('h4')?.textContent || 'New line'; document.body.append(ghost); document.body.classList.add('ws-is-dragging'); row.classList.add('ing-dragging');
-        ingDrag = { row, ghost, from: [...card.querySelectorAll('.ing-edit')].indexOf(row), pointer: e.pointerId, x: e.clientX, y: e.clientY }; place(); ingDrag.raf = requestAnimationFrame(roll);
-      });
-      window.addEventListener('pointermove', e => { const d = ingDrag; if (!d || e.pointerId !== d.pointer) return; d.x = e.clientX; d.y = e.clientY; e.preventDefault(); place(); });
-      window.addEventListener('pointerup', e => {
-        const d = ingDrag; if (!d || e.pointerId !== d.pointer) return; endIngDrag(); if (!accordEditDraft) return;
-        const list = accordEditDraft.ingredients, to = d.at > d.from ? d.at - 1 : d.at; if (to === d.from) return;
-        list.splice(to, 0, ...list.splice(d.from, 1)); list.forEach((x, i) => { x.order = i + 1; }); renderAccordLibraryDetail();
-      });
+      const start = () => {
+        const d = ingDrag, ghost = d.ghost = document.createElement('div'); hideAccordIngAutocomplete(); ghost.className = 'ws-drag-ghost'; ghost.textContent = d.nameOf(d.row);
+        document.body.append(ghost); document.body.classList.add('ws-is-dragging'); d.row.classList.add('ing-dragging'); place(); d.raf = requestAnimationFrame(roll);
+      };
+      window.addEventListener('pointermove', e => { const d = ingDrag; if (!d || e.pointerId !== d.pointer) return; d.x = e.clientX; d.y = e.clientY; if (!d.ghost) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 5) return; start(); } e.preventDefault(); place(); });
+      window.addEventListener('pointerup', e => { const d = ingDrag; if (!d || e.pointerId !== d.pointer) return; endIngDrag(); const to = d.at > d.from ? d.at - 1 : d.at; if (d.ghost && to !== d.from) d.drop(d.from, to); });
       window.addEventListener('pointercancel', endIngDrag); window.addEventListener('blur', endIngDrag);
       window.addEventListener('keydown', e => { if (e.key === 'Escape' && ingDrag) { e.stopPropagation(); endIngDrag(); } }, true);
+      const card = document.getElementById('accord-peek');
+      dragLines(card, RECIPE_LINES, { scroller: () => NARROW.matches ? null : card, nameOf: row => row.querySelector('.ing-name-input')?.value || row.querySelector('h4')?.textContent || 'New line',
+        drop: (from, to) => { if (!accordEditDraft) return; const list = accordEditDraft.ingredients; list.splice(to, 0, ...list.splice(from, 1)); list.forEach((x, i) => { x.order = i + 1; }); renderAccordLibraryDetail(); } });
+      dragLines(document.getElementById('lists-manager-grid'), '#lists-manager-grid .list-row', { scroller: () => document.querySelector('#lists-manager-grid .lists-rows-wrap'), nameOf: row => row.querySelector('.list-row-name')?.textContent || 'Option', drop: (from, to) => moveCustomListItem(activeListTab, from, to - from) });
     }
     // From a recipe to the recipe of an accord inside it
     function openInnerAccord(id) { peekAccord(id); showSelectedAccord(); }
@@ -7655,6 +7697,7 @@
       sheetsWebAppUrl = localStorage.getItem(SHEETS_URL_KEY) || '';
       localDataDirty = localStorage.getItem(LOCAL_DIRTY_KEY) === '1';
       // With a sheet, older mixes get their codes when it is read, so every device agrees on them
+      if (!sheetsWebAppUrl && accordLibrary.length) { if (closeAccordGap(accordLibrary)) try { localStorage.setItem(ACCORD_LIBRARY_KEY, JSON.stringify(accordLibrary)); } catch (_) {} accordGapClosed(); }
       if (!sheetsWebAppUrl && numberVials(formulas)) try { localStorage.setItem(FORMULAS_KEY, JSON.stringify(formulas)); } catch (_) {}
       updateTimerDisplay(); initWheelSVG();
       let wheelSmall = window.innerWidth <= 600; window.addEventListener('resize', () => { if (wheelSmall === (wheelSmall = window.innerWidth <= 600)) return; initWheelSVG(); const m = getActiveMaterial(); if (m) updateWheelAndReadouts(m); });
@@ -7670,7 +7713,7 @@
           const el = document.getElementById(mid); if (el && !el.classList.contains('hidden')) { fn(); break; }
         }
       });
-      window.addEventListener('popstate', showList); initPops(); initRowMenu(); initStockPill(); initPickDrag(); initIngredientDrag(); initBenchHeight(); setWorkspaceView('organ'); setFormulaWorkspaceTab('trials'); populateFormulaMaterialSelect(); initWeighSheetRowDrag(); initSubTrialDrag(); initInlineRename(); renderFormulaBench();
+      window.addEventListener('popstate', showList); initPops(); initRowMenu(); initStockPill(); initPickDrag(); initLineDrag(); initBenchHeight(); setWorkspaceView('organ'); setFormulaWorkspaceTab('trials'); populateFormulaMaterialSelect(); initWeighSheetRowDrag(); initSubTrialDrag(); initInlineRename(); renderFormulaBench();
       window.addEventListener('beforeunload', (e) => { if (sheetsWebAppUrl && (isPushingToSheet || syncDebounceTimer || syncRetryTimer)) { e.preventDefault(); e.returnValue = ''; } });
       window.addEventListener('online', retryPendingSyncWhenOnline);
       window.addEventListener('offline', () => { if (sheetsWebAppUrl && localDataDirty) updateSyncIndicators('local', 'Offline — local changes are saved and will sync when connectivity returns.'); });
