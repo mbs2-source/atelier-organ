@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.4)</title>
+  <title>Marlon’s Organ — private bench book (v6.4.1)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -3312,9 +3312,11 @@
     /* =========================================================================
        7. DATA NORMALIZATION, ACCORD LIBRARY & GOOGLE SHEETS SYNC
     ========================================================================= */
+    const deletedMaterialIds = new Set();
     function buildSequentialMaterialId(codeStr, excludeMat) {
       const m = String(codeStr || '').match(/(\d+)/), numPart = m ? m[1].padStart(3, '0') : String(materials.length + 1).padStart(3, '0'), baseId = 'mat-' + numPart;
-      const isTaken = (cand) => materials.some(x => x && x !== excludeMat && x.id === cand);
+      // A deleted material's id isn't given out again while it can be put back or a recorded mix still names it
+      const isTaken = (cand) => deletedMaterialIds.has(cand) || materials.some(x => x && x !== excludeMat && x.id === cand) || formulas.some(f => (f.mixes || []).some(x => [...(x.taken || []), ...(x.recipe?.lines || [])].some(l => l.materialId === cand)));
       if (!isTaken(baseId)) return baseId;
       let suf = 2; while (isTaken(`${baseId}-${suf}`)) suf++;
       return `${baseId}-${suf}`;
@@ -5489,7 +5491,8 @@
         const linkedTrials = formulas.filter(f => f && (f.anchorMaterialId === id || (Array.isArray(f.lines) && f.lines.some(line => line.materialId === id))));
         if (linkedTrials.length) return showToast(`Cannot delete this material because it is referenced by ${linkedTrials.map(formulaFullTitle).join(', ')}. Remove or replace it there first.`, 'error');
         const holding = materials.filter(m => m.accordRecipe?.parts.some(p => p.materialId === id)), inside = holding.filter(accordIsUsed); if (inside.length) return showToast(`Cannot delete this material because it is inside ${inside.map(m => m.name).join(', ')}.`, 'error');
-        materials = materials.filter(x => x.id !== id && !holding.includes(x));
+        const gone = materials.map((m, at) => ({ m, at })).filter(({ m }) => m.id === id || holding.includes(m)), names = Object.keys(accordIngredientMappings).filter(k => accordIngredientMappings[k] === id);
+        deletedMaterialIds.add(id); materials = materials.filter(x => x.id !== id && !holding.includes(x));
         if (selectedId === id) { selectedId = resolveDefaultSelectedId(); goBackToList(); }
         if (compareMaterialId === id) compareMaterialId = '';
         if (activeAccordOverlay?.anchorMaterialId === id) activeAccordOverlay = null;
@@ -5497,8 +5500,20 @@
         Object.keys(accordIngredientMappings).forEach(k => { if (accordIngredientMappings[k] === id) { delete accordIngredientMappings[k]; mapCleaned = true; } });
         if (mapCleaned) saveAccordIngredientMappings();
         saveData(); populateCompareSelect(); populateFormulaMaterialSelect(); renderFilteredViews(); renderDetailEditor();
-        if (workspaceView === 'formulas') renderFormulaBench(); showToast(`Removed ${label.trim()}`);
+        if (workspaceView === 'formulas') renderFormulaBench(); showToast(`Removed ${label.trim()}`, 'info', gone.length ? { label: 'Undo', run: () => restoreMaterials(gone, names, id) } : null);
       });
+    }
+    // Puts a deleted material back in its place, with the accords that held it and the ingredient names matched to it
+    function restoreMaterials(gone, names, id) {
+      gone.forEach(({ m, at }) => {
+        if (materials.some(x => x.id === m.id)) { if (m.id !== id) return; const was = id; id = m.id = buildSequentialMaterialId(getNextBottleCode(), null); gone.forEach(g => g.m.accordRecipe?.parts.forEach(p => { if (p.materialId === was) p.materialId = id; })); } // another device used its id meanwhile
+        if (codeTaken(m, m.code)) m.code = getNextBottleCode(); // its number was given to another one since
+        materials.splice(Math.min(at, materials.length), 0, m);
+      });
+      const matched = names.filter(k => !accordIngredientMappings[k]); matched.forEach(k => { accordIngredientMappings[k] = id; }); if (matched.length) saveAccordIngredientMappings();
+      if (workspaceView === 'organ' && organMode === 'materials') selectedId = id;
+      saveData(); populateCompareSelect(); populateFormulaMaterialSelect(); renderFilteredViews(); renderDetailEditor(); if (workspaceView === 'formulas') renderFormulaBench(); else if (organMode === 'accords') renderAccordLibrary();
+      const back = materials.find(m => m.id === id); showToast(`${back.code} ${isMaterialMasked(back) ? '' : back.name || 'Untitled'}`.trim() + ' put back');
     }
     function getStudyingMaterials() { return materials.filter(m => m.studying).sort((a, b) => String(b.studyStartedAt || '').localeCompare(String(a.studyStartedAt || '')) || compareBottleCodes(a, b)); }
     function renderBlotterRail() {
