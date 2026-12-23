@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v5.0)</title>
+  <title>Marlon’s Organ — private bench book (v5.0.1)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -4253,6 +4253,16 @@
       Object.keys(st.accordIngredientMappings).forEach(k => { if (st.accordIngredientMappings[k] === oldId) st.accordIngredientMappings[k] = nextId; });
     }
     function freeMaterialId(code, taken) { const num = (String(code || '').match(/\d+/) || ['0'])[0].padStart(3, '0'); let id = `mat-${num}`, n = 2; while (taken.has(id)) id = `mat-${num}-${n++}`; return id; }
+    // The sheet refuses two bottles with one code, and every prepared accord shows the same one here. Each gets its own code on the
+    // sheet, taken from its id so it never changes. It has no digits, so it can't be read as a bottle number. Reading it back restores the short code.
+    function materialsForSheet(mats) {
+      const taken = new Set(mats.filter(m => !m.accordRecipe).map(m => String(m.code || '').trim().toUpperCase()));
+      return mats.map(m => {
+        if (!m.accordRecipe) return m;
+        let code = `${accordCode(m.accordRecipe)}-${m.id.replace(/^mat-acc-(library-)?(acc-)?/, '').replace(/\d/g, d => 'abcdefghij'[d])}`; while (taken.has(code.toUpperCase())) code += 'x';
+        taken.add(code.toUpperCase()); return { ...m, code };
+      });
+    }
     function readSheetState(data) {
       const incoming = data.customLists || data.lists || {}, lists = pickLists(incoming), local = pickLists(customLists);
       lists.families = [...new Set(lists.families.map(f => mapLegacyFamilyToNew(f, '', false)).filter(Boolean))];
@@ -4269,7 +4279,7 @@
         accordIngredientMappings: isPlainObject(data.accordIngredientMappings) ? { ...data.accordIngredientMappings } : {}, lists
       };
       // v2.4 and older drop the recipe of an accord bottle when they save. Keep it and write it back.
-      st.materials.forEach(m => { const here = !m.accordRecipe && m.tags.includes(ACCORD_TAG) && materials.find(x => x.id === m.id && x.accordRecipe); if (here) { m.accordRecipe = structuredClone(here.accordRecipe); needsRepair = true; } });
+      st.materials.forEach(m => { const here = !m.accordRecipe && m.tags.includes(ACCORD_TAG) && materials.find(x => x.id === m.id && x.accordRecipe); if (here) { m.accordRecipe = structuredClone(here.accordRecipe); m.code = accordCode(m.accordRecipe); needsRepair = true; } });
       if (setStartAmounts(st.materials, st.formulas, materials)) needsRepair = true;
       const taken = new Set(st.materials.map(m => m.id));
       st.materials.forEach(m => { if (!/^mat-\d{10,}$/.test(m.id)) return; const oldId = m.id, nextId = freeMaterialId(m.code, taken); m.id = nextId; taken.add(nextId); relinkMaterialId(st, oldId, nextId); });
@@ -4433,7 +4443,7 @@
           // or the connection drops first, the save can still land, and another device's save can still hide it.
           if (syncBase && syncBase.url === url && !sheetIsEmpty) { syncBase = { ...syncBase, sig: remoteSig, edits }; saveLocalWithBase(); }
           const keptIds = new Set(merged.materials.map(m => m.id));
-          const payload = { materials: merged.materials, formulas: merged.formulas.map(formulaForSheet), customLists: { ...customLists, ...merged.lists }, lists: { ...customLists, ...merged.lists }, accordLibrary: merged.accordLibrary, accordIngredientMappings: merged.accordIngredientMappings, allowEmptyFormulas: true, allowEmptyAccordLibrary: true, allowRemoveAccordImportedMaterials: remote.materials.some(m => m.accordImported && !keptIds.has(m.id)) };
+          const payload = { materials: materialsForSheet(merged.materials), formulas: merged.formulas.map(formulaForSheet), customLists: { ...customLists, ...merged.lists }, lists: { ...customLists, ...merged.lists }, accordLibrary: merged.accordLibrary, accordIngredientMappings: merged.accordIngredientMappings, allowEmptyFormulas: true, allowEmptyAccordLibrary: true, allowRemoveAccordImportedMaterials: remote.materials.some(m => m.accordImported && !keptIds.has(m.id)) };
           await readSheetJson(await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }));
           if (sheetsWebAppUrl !== url) return;
         }
