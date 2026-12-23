@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.3)</title>
+  <title>Marlon’s Organ — private bench book (v6.3.1)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -821,7 +821,8 @@
     .search-group .search-box { position: relative; container-type: inline-size; } .search-state { display: none; position: absolute; top: 0; bottom: 0; right: 5px; align-items: center; gap: 5px; font-size: 11px; color: var(--slateink); white-space: nowrap; pointer-events: none; } .search-box.filtered .search-state { display: flex; }
     .search-clear { width: 26px; height: 26px; padding: 0; border: none; border-radius: 50%; background: var(--amberlight); color: var(--amberlab); font-size: 11px; cursor: pointer; pointer-events: auto; } .search-box.filtered input { padding-right: 112px; } @container (max-width: 230px) { .search-state .font-mono { display: none; } .search-box.filtered input { padding-right: 36px; } }
     #organ-side .material-list > .mat-item, #tm-body > .mat-item { min-height: 43px; } @media (max-width: 760px) { #organ-side .material-list > .mat-item, #tm-body > .mat-item { min-height: 46px; } }
-    #accord-library-detail .editor-top .code-badge { box-sizing: border-box; width: 72px; height: 24px; padding: 4px 8px; line-height: 16px; } #accord-library-detail .accord-title { padding: 4.5px 0; line-height: 26px; } #accord-library-detail .accord-meta-line { margin-top: 6px; } #accord-page-note { padding: 0 !important; margin-top: 10px; border: none; text-align: center; }
+    #accord-library-detail .editor-top .code-badge { box-sizing: border-box; width: 72px; height: 24px; padding: 4px 8px; line-height: 16px; } #accord-library-detail .accord-title { padding: 4.5px 0; line-height: 26px; letter-spacing: -0.02em; } #accord-library-detail .accord-meta-line { margin-top: 6px; } #accord-page-note { padding: 0 22px 18px; } #viz-source-badge { min-width: 72px; text-align: center; }
+    @media (max-width: 960px) { .library-detail-wrap > .back-btn { margin: 1px 1px -1px; width: calc(100% - 2px); } }
     @media (max-width: 760px) { #accord-library-detail :is(.accord-title, .accord-meta-line) { margin-right: -114px; } #accord-library-detail .accord-title { padding: 2px 0; font-size: 18px; } }
     .accord-title { margin: 0; font-size: 22px; font-weight: 600; } .accord-meta-line { margin-top: 8px; font-size: 12px; color: var(--slateink); }
     .accord-detail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--hairline); } .accord-detail-row:last-child { border-bottom: none; } .accord-detail-row > .field-label { flex: 0 0 140px; margin: 0; } .accord-detail-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -1067,7 +1068,7 @@
                   <span id="blind-warning-pill" class="family-badge hidden">BLIND</span>
                 </div>
                 <div id="name-input-wrapper" style="position:relative;">
-                  <input type="text" id="edit-name" autocomplete="off" class="font-serif" placeholder="Material name…" oninput="onNameInputTyped(this.value)" onkeydown="onNameInputKeydown(event)" style="width:100%; font-size:22px; font-weight:600; background:transparent; border:none; border-bottom:1px solid var(--hairline); padding:4px 0;" />
+                  <input type="text" id="edit-name" autocomplete="off" class="font-serif" placeholder="Material name…" oninput="onNameInputTyped(this.value)" onkeydown="onNameInputKeydown(event)" style="width:100%; font-size:22px; font-weight:600; background:transparent; border:none; padding:5px 0 4px;" />
                   <div id="name-ac-menu" class="v11-ac-menu hidden"></div>
                 </div>
                 <div id="blind-name-placeholder" class="hidden font-serif" style="font-size:26px; font-style:italic; color:var(--slateink);">
@@ -1096,7 +1097,7 @@
             <button type="button" role="tab" id="mat-tab-details" aria-selected="false" aria-controls="mat-panel-details" onclick="setMaterialTab('details')">Details</button>
           </div>
           <div id="mat-panel-smell" role="tabpanel" aria-labelledby="mat-tab-smell">
-            <div class="editor-section"><div id="organ-sensory-slot"></div><div id="accord-page-note" class="accords-only hidden"></div></div>
+            <div class="editor-section"><div id="organ-sensory-slot"></div></div>
             <div class="editor-section">
               <div class="smell-head">
                 <h3 class="section-heading"><button type="button" id="strips-fold-btn" class="fold-btn" aria-expanded="true" aria-controls="strips-body" onclick="foldStrips(!stripsFolded, true)">Strip checks</button></h3>
@@ -1120,6 +1121,7 @@
               </div>
               </div>
             </div>
+            <div id="accord-page-note" class="accords-only hidden"></div>
           </div>
 
           <div id="mat-panel-details" class="hidden" role="tabpanel" aria-labelledby="mat-tab-details">
@@ -5069,7 +5071,7 @@
       ['active', 'top', 'heart', 'base'].forEach(st => {
         const btn = document.getElementById(`stage-btn-${st}`); if (!btn) return;
         btn.classList.toggle('active-stage', activeEvapStage === st);
-        if (st !== 'active') { const lbl = st === 'top' ? 'Top' : st === 'heart' ? 'Heart' : 'Drydown'; btn.textContent = mat?.stageBearings?.[st] ? `${lbl} •` : lbl; }
+        if (st !== 'active') { const lbl = st === 'top' ? 'Top' : st === 'heart' ? 'Heart' : 'Drydown'; btn.textContent = lbl; btn.title = mat?.stageBearings?.[st] ? `This one has its own wheel saved for ${lbl}` : ''; }
       });
       const saveBtn = document.getElementById('stage-save-btn'), clearBtn = document.getElementById('stage-clear-btn');
       if (saveBtn) { saveBtn.classList.toggle('hidden', activeEvapStage === 'active'); saveBtn.textContent = mat?.stageBearings?.[activeEvapStage] ? '✓ Update Stage' : '✓ Save Stage'; }
