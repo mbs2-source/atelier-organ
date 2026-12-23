@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v5.9)</title>
+  <title>Marlon’s Organ — private bench book (v6.0)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -852,7 +852,11 @@
     #trial-materials { display: flex; flex-direction: column; min-width: 0; } #tm-body { flex: 1 1 auto; min-height: 0; max-height: none; border: none; }
     #tm-open-btn { display: none; } #tm-body .mat-item { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .study-star-btn, .tm-add { flex: 0 0 22px; width: 22px; } .tm-add { margin: -4px 0; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--glass-line); background: var(--pill); color: var(--amberlab); font-size: 15px; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(40, 54, 104, 0.16); } .tm-add:hover { background: var(--blue); color: #FFFFFF; }
-    #trial-card.drop-here { outline: 2.5px solid #2B7DF7; outline-offset: -2px; }
+    .ing-list.editing .ing-edit { position: relative; padding-left: 28px; } .ing-edit .ing-grip { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; font-size: 14px; opacity: 0.55; } .ing-edit:hover .ing-grip { opacity: 1; } .ing-edit .ing-name h4 { margin: 0; }
+    .ing-edit:is(.ws-drop-above, .ws-drop-below)::before { content: ''; position: absolute; z-index: 2; left: 6px; right: 6px; height: 3px; border-radius: 3px; background: var(--blue); } .ing-edit.ws-drop-above::before { top: -2px; } .ing-edit.ws-drop-below::before { bottom: -2px; } .ing-edit.ing-dragging { opacity: 0.4; } #tm-body .cant-add .tm-add { visibility: hidden; }
+    @media (pointer: coarse) { .ing-list.editing .ing-edit { padding-left: 40px; } .ing-edit .ing-grip { width: 38px; font-size: 18px; } }
+    @container (max-width: 400px) { .ing-num input { width: 62px; } .ing-tools .btn-ghost:not(:last-child) { display: none; } }
+    :is(#trial-card, #accord-peek).drop-here { outline: 2.5px solid #2B7DF7; outline-offset: -2px; }
     @container (min-width: 430px) and (max-width: 689px) { .ws-table { min-width: 0; } .ws-col-stock { width: 88px; } .ws-col-dose { width: 76px; } .ws-col-dil { width: 74px; } .ws-col-fin { width: 74px; } .ws-col-conc { width: 80px; } .ws-col-act { width: 72px; } .ws-table th { white-space: normal !important; line-height: 1.25; } .ws-table th.num, .ws-table td.num { padding-left: 4px; padding-right: 8px; } .ws-table td.ws-row-actions { padding-left: 0 !important; padding-right: 6px !important; } .ws-row-actions .btn-ghost { padding: 2px 3px; } .ws-weigh-inp { width: 100%; max-width: 66px; } .ws-dil-sel { max-width: 68px; } #formula-total-row td.num { white-space: nowrap; padding-left: 0; padding-right: 8px !important; font-size: 12px; } }
     @container (min-width: 600px) and (max-width: 689px) { .ws-table .ws-col-fin { display: table-column; } .ws-table tr > :nth-child(5) { display: table-cell; } .ws-table #formula-total-row > :nth-child(5) { display: table-cell; } }
     #tm-body .mat-item.in-trial h4::after { content: ' ✓'; color: var(--botanical); }
@@ -3512,7 +3516,7 @@
         const parts = Number.isFinite(Number(ing.parts)) ? Number(ing.parts) : 0, dil = parseAccordDilPct(ing.dilutionPct, 100);
         const norm = Number.isFinite(Number(ing.normalizedParts)) && Number(ing.normalizedParts) > 0 ? Number(ing.normalizedParts) : (totalFromRows > 0 ? Number(((parts / totalFromRows) * 1000).toFixed(2)) : 0);
         const famRaw = String(ing.family || '').trim(), famNorm = isSolventFamily(famRaw, ing.name) ? 'Solvent' : (famRaw ? mapLegacyFamilyToNew(famRaw, ing.name, false) : '');
-        return { order: Number(ing.order) || idx + 1, name: String(ing.name || '').trim(), cas: String(ing.cas || '').trim(), family: famNorm, tier: normalizePyramidNote(ing.tier || ing.pyramidNote) || '', dilutionPct: dil, parts, normalizedParts: norm, ...(ing.materialId ? { materialId: String(ing.materialId) } : {}) };
+        return { order: Number(ing.order) || idx + 1, name: String(ing.name || '').trim(), cas: String(ing.cas || '').trim(), family: famNorm, tier: normalizePyramidNote(ing.tier || ing.pyramidNote) || '', dilutionPct: dil, parts, normalizedParts: norm, ...(ing.accordId ? { accordId: String(ing.accordId) } : ing.materialId ? { materialId: String(ing.materialId) } : {}) };
       });
       const totalWeight = totalFromRows > 0 ? Number(totalFromRows.toFixed(2)) : (Number(record.totalWeight) || 0);
       const computedLoad = ingredients.length ? computeAccordAromaticLoad(ingredients) : null;
@@ -3566,7 +3570,7 @@
     function openAccordLibraryFromOrgan() { organMode = 'accords'; setWorkspaceView('organ'); }
     // v5.0: the Organ tab lists either materials or accords
     function setOrganMode(mode) {
-      const changed = mode !== organMode; organMode = mode; hideAccordIngAutocomplete(); if (changed) { closeBottleDrawers(); openPick = openBottleId = ''; bottlesFolded = false; if (mode === 'accords') accordTab = 'smell'; else closeAccordPeek(); } applyOrganMode();
+      const changed = mode !== organMode; organMode = mode; hideAccordIngAutocomplete(); if (changed) { closeBottleDrawers(); openPick = openBottleId = ''; bottlesFolded = false; if (mode === 'accords') accordTab = 'smell'; else if (workspaceView !== 'formulas' && !accordEditDraft) closeAccordPeek(); } applyOrganMode();
       if (workspaceView === 'formulas') { renderAccordFamilyFilter(); renderFilteredViews(); if (changed) document.getElementById('tm-body').scrollTop = 0; return; }
       if (mode === 'accords') renderAccordLibrary(); else { renderFilteredViews(); renderDetailEditor(); requestAnimationFrame(resizeAllCanvases); }
       if (changed) document.getElementById(mode === 'accords' ? 'accord-library-list' : 'material-list').scrollTop = 0;
@@ -3591,9 +3595,10 @@
     }
     function toggleAccordFilters() { const open = !document.getElementById('accord-filters').classList.toggle('hidden'); document.getElementById('accord-filters-btn').setAttribute('aria-expanded', open); }
     function accordKind(accord) { return /\bbase\b/i.test(accord?.name || '') ? 'base' : 'accord'; }
-    function accordIngredientKey(ingredient) { const cas = String(ingredient.cas || '').trim(); if (cas) return 'CAS:' + cas.toUpperCase(); return 'NAME:' + String(ingredient.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+    function accordIngredientKey(ingredient) { if (ingredient.accordId) return 'ACCORD:' + ingredient.accordId; const cas = String(ingredient.cas || '').trim(); if (cas) return 'CAS:' + cas.toUpperCase(); return 'NAME:' + String(ingredient.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
     function normalizedMaterialName(value) { return String(value || '').toLowerCase().replace(/\b(essential oil|oil|absolute|resinoid)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' '); }
     function findAccordIngredientMaterial(ingredient) {
+      if (ingredient.accordId) return materials.find(m => m.id === accordIngredientMappings[accordIngredientKey(ingredient)]) || null; // only once that accord is gone and something was picked in its place
       // The bottle it was saved from comes first, as long as that id still belongs to the same material
       const own = ingredient.materialId && materials.find(m => m.id === ingredient.materialId); if (own && ((ingredient.cas && String(own.cas || '').trim() === String(ingredient.cas).trim()) || normalizedMaterialName(own.name) === normalizedMaterialName(ingredient.name))) return own;
       const mappedId = accordIngredientMappings[accordIngredientKey(ingredient)];
@@ -3603,7 +3608,27 @@
       const target = normalizedMaterialName(ingredient.name);
       return target ? (rawMaterials().find(m => normalizedMaterialName(m.name) === target) || null) : null;
     }
-    function getAccordIngredientResolution(accord) { return (accord?.ingredients || []).map((ingredient, index) => ({ ingredient, index, material: findAccordIngredientMaterial(ingredient), key: accordIngredientKey(ingredient) })); }
+    /* ----- v6.0 AN ACCORD AS AN INGREDIENT -----
+       The ingredient keeps the id of the other accord (accordId), so it always follows that accord's current recipe and name. */
+    function nestedAccord(ing) { return (ing?.accordId && accordLibrary.find(a => a.id === ing.accordId)) || null; }
+    function ingredientName(ing) { return nestedAccord(ing)?.name || ing.name; }
+    // True if accord `id` is this accord, or is somewhere inside it
+    function accordContains(a, id, seen = new Set()) {
+      if (!a || seen.has(a.id)) return false; if (a.id === id) return true; seen.add(a.id);
+      return (a.ingredients || []).some(i => accordContains(nestedAccord(i), id, seen));
+    }
+    // Every raw material of a recipe. An accord inside it is broken down to what it contains, without its carrier, like a prepared bottle is.
+    function getAccordIngredientResolution(accord, above = []) {
+      const path = [...above, accord?.id], rows = [];
+      (accord?.ingredients || []).forEach(ingredient => {
+        const inner = nestedAccord(ingredient);
+        if (!inner) return rows.push({ ingredient, source: ingredient, material: findAccordIngredientMaterial(ingredient), key: accordIngredientKey(ingredient) });
+        if (path.includes(inner.id)) return;
+        const neat = i => Math.max(0, Number(i.parts) || 0) * parseAccordDilPct(i.dilutionPct, 100) / 100, parts = getAccordIngredientResolution(inner, path).filter(r => !isSolventFamily(r.ingredient.family, r.ingredient.name)), total = parts.reduce((t, r) => t + neat(r.ingredient), 0);
+        if (total) parts.forEach(r => rows.push({ ...r, ingredient: { ...r.ingredient, parts: neat(ingredient) * neat(r.ingredient) / total, dilutionPct: 100 } }));
+      });
+      return rows.map((r, index) => ({ ...r, index }));
+    }
     function getAccordStockCoverage(accord) {
       const resolved = getAccordIngredientResolution(accord).filter(r => !isSolventFamily(r.ingredient.family, r.ingredient.name));
       return { owned: resolved.filter(r => r.material && (r.material.stockStatus === 'In Stock' || r.material.stockStatus === 'Low Stock')).length, total: resolved.length };
@@ -3624,7 +3649,7 @@
         }
         if (accordNoteFilter !== 'ALL' && accordFacts(a).note !== accordNoteFilter) return false;
         if (!q) return true;
-        return [accordNumber(a), a.name, getAccordDominantFamily(a), ...(a.tags || []), ...(a.sourceFiles || []), ...(a.ingredients || []).flatMap(i => [i.name, i.cas, i.family])].join(' ').toLowerCase().includes(q);
+        return [accordNumber(a), a.name, getAccordDominantFamily(a), ...(a.tags || []), ...(a.sourceFiles || []), ...(a.ingredients || []).flatMap(i => [ingredientName(i), i.cas, i.family])].join(' ').toLowerCase().includes(q);
       }).sort((a, b) => (accordOrder === 'name' ? a.name.localeCompare(b.name) : 0) || (a.num || 1e9) - (b.num || 1e9));
     }
     function renderAccordFamilyFilter() {
@@ -3634,13 +3659,16 @@
       sel.innerHTML = '<option value="ALL">All families</option>' + Object.keys(counts).sort().map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)} (${counts[f]})</option>`).join(''); sel.value = accordLibraryFamilyFilter;
     }
     // What a row says about an accord, worked out from its recipe
-    function accordFacts(a) {
+    function accordFacts(a, above = []) {
       const rows = getAccordIngredientResolution(a).filter(r => !isSolventFamily(r.ingredient.family, r.ingredient.name)).map(r => ({ ...r, w: Math.max(0, Number(r.ingredient.parts) || 0) * parseAccordDilPct(r.ingredient.dilutionPct, 100) })), total = rows.reduce((t, r) => t + r.w, 0), notes = {};
       rows.forEach(r => { const n = getAccordIngredientTier(r.ingredient, r.material); notes[n] = (notes[n] || 0) + r.w; });
       // A strip smells of something for about as long as its longest-lasting material. Traces don't count, and it needs hours for at least half of the recipe.
       const timed = rows.map(r => ({ ...r, text: shortLongevity(r.material?.longevity) })).filter(r => r.text), known = timed.reduce((t, r) => t + r.w, 0), longest = timed.filter(r => r.w >= total * 0.1).sort((x, y) => hoursIn(y.text) - hoursIn(x.text))[0];
-      const missing = rows.filter(r => !(r.material && ['In Stock', 'Low Stock'].includes(r.material.stockStatus)));
-      return { owned: rows.length - missing.length, total: rows.length, missing: missing.map(r => r.ingredient.name || 'Unnamed'), note: total ? Object.keys(notes).sort((x, y) => notes[y] - notes[x])[0] : '', lasts: longest && known >= total / 2 ? '~' + longest.text.replace(/^[<>]/, '') : '', lastsBy: longest?.material.name || '' };
+      // An accord inside counts as one ingredient. You have it if there is a bottle of it, or everything to make one.
+      const found = new Map(rows.map(r => [r.source, r.material])), path = [...above, a.id], items = (a.ingredients || []).filter(i => i.accordId || !isSolventFamily(i.family, i.name));
+      const have = i => { const inner = nestedAccord(i); if (inner) { if (accordBottles(libraryMaterial(inner.id)).length) return true; const x = !path.includes(inner.id) && accordFacts(inner, path); return Boolean(x && x.total && !x.missing.length); } const m = found.get(i); return Boolean(m && ['In Stock', 'Low Stock'].includes(m.stockStatus)); };
+      const missing = items.filter(i => !have(i));
+      return { owned: items.length - missing.length, total: items.length, missing: missing.map(i => ingredientName(i) || 'Unnamed'), note: total ? Object.keys(notes).sort((x, y) => notes[y] - notes[x])[0] : '', lasts: longest && known >= total / 2 ? '~' + longest.text.replace(/^[<>]/, '') : '', lastsBy: longest?.material.name || '' };
     }
     function hoursIn(text) { const m = text.match(/([\d.]+)(?:–([\d.]+))? (min|hr|day|wk|mo)/); return m ? Number(m[2] || m[1]) * { min: 1 / 60, hr: 1, day: 24, wk: 168, mo: 730 }[m[3]] : 0; }
     // One accord in a list, with the same parts in the same places as a material
@@ -3724,7 +3752,7 @@
       accord.ingredients.forEach((ing, idx) => {
         const mat = findAccordIngredientMaterial(ing), tier = getAccordIngredientTier(ing, mat), dilVal = parseAccordDilPct(ing.dilutionPct, 100);
         const scaledParts = Math.max(0, Number(ing.parts) || 0) * scaleFactor, norm = rawTotal > 0 ? ((Math.max(0, Number(ing.parts) || 0) / rawTotal) * 1000) : 0;
-        lines.push([idx + 1, ing.name, ing.cas || '', ing.family || '', tier, dilVal, scaledParts.toFixed(2), norm.toFixed(2)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        lines.push([idx + 1, ingredientName(ing), ing.cas || '', ing.family || '', tier, dilVal, scaledParts.toFixed(2), norm.toFixed(2)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
       });
       lines.push(`"","Total","","","","","${total.toFixed(2)}","1000.00"`);
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -3737,7 +3765,7 @@
       const rowsHtml = accord.ingredients.map((ing, idx) => {
         const mat = findAccordIngredientMaterial(ing), tier = getAccordIngredientTier(ing, mat), dilVal = parseAccordDilPct(ing.dilutionPct, 100);
         const scaledParts = Math.max(0, Number(ing.parts) || 0) * scaleFactor, norm = rawTotal > 0 ? ((Math.max(0, Number(ing.parts) || 0) / rawTotal) * 1000) : 0;
-        return `<tr><td>${idx + 1}</td><td><strong>${escapeHtml(ing.name)}</strong>${dilVal < 100 ? `<div style="font-size:10px;color:#666;">${dilVal}% active</div>` : ''}</td><td style="font-family:monospace;">${escapeHtml(ing.cas || '—')}</td><td>${escapeHtml(ing.family || '—')}</td><td>${escapeHtml(tier.toUpperCase())}</td><td style="text-align:right;font-family:monospace;">${dilVal}</td><td style="text-align:right;font-family:monospace;">${scaledParts.toFixed(2)}</td><td style="text-align:right;font-family:monospace;">${norm.toFixed(2)}</td></tr>`;
+        return `<tr><td>${idx + 1}</td><td><strong>${escapeHtml(ingredientName(ing))}</strong>${dilVal < 100 ? `<div style="font-size:10px;color:#666;">${dilVal}% active</div>` : ''}</td><td style="font-family:monospace;">${escapeHtml(ing.cas || '—')}</td><td>${escapeHtml(ing.family || '—')}</td><td>${escapeHtml(tier.toUpperCase())}</td><td style="text-align:right;font-family:monospace;">${dilVal}</td><td style="text-align:right;font-family:monospace;">${scaledParts.toFixed(2)}</td><td style="text-align:right;font-family:monospace;">${norm.toFixed(2)}</td></tr>`;
       }).join('');
       const w = window.open('', '_blank', 'width=920,height=740'); if (!w) return showToast('Allow popups to open the printable PDF sheet', 'error');
       w.document.write(`<!DOCTYPE html><html><head><title>${escapeHtml(accord.name)} — Bench Sheet</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:28px;color:#141210;}h1{margin:0 0 6px;font-size:22px;}.meta{font-family:monospace;font-size:12px;color:#555;margin-bottom:16px;}table{width:100%;border-collapse:collapse;font-size:12px;}th,td{padding:7px 8px;border-bottom:1px solid #ddd;text-align:left;}th{background:#f4f1ea;font-family:monospace;font-size:10px;text-transform:uppercase;}tfoot td{font-weight:700;border-top:2px solid #222;background:#f9f7f2;}</style></head><body><h1>${escapeHtml(accord.name)}</h1><div class="meta">${total.toFixed(2)} parts &nbsp;·&nbsp; normalized to 1000 &nbsp;·&nbsp; Aromatic load ${load.toFixed(1)}% &nbsp;·&nbsp; Dominant: ${escapeHtml(getAccordDominantFamily(accord))}</div><table><thead><tr><th>#</th><th>Material</th><th>CAS</th><th>Family</th><th>Tier</th><th style="text-align:right;">Dil %</th><th style="text-align:right;">Parts</th><th style="text-align:right;">/1000</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr><td colspan="6">Total</td><td style="text-align:right;font-family:monospace;">${total.toFixed(2)}</td><td style="text-align:right;font-family:monospace;">1000.00</td></tr></tfoot></table>${'<' + 'script>window.onload=function(){window.print();};<' + '/script></body></html>'}`);
@@ -3772,17 +3800,21 @@
     }
     function accordIngEditHtml(ing, idx) {
       const fams = [...new Set([...(customLists.families || NEW_OLFACTORY_FAMILIES), 'Solvent', ...(ing.family ? [ing.family] : [])])], tier = getAccordIngredientTier(ing, findAccordIngredientMaterial(ing));
-      const num = (field, value, attrs, label, unit) => `<label class="ing-num"><input type="number" aria-label="${label}" value="${value}" ${attrs} oninput="updateAccordDraftIngredient(${idx},'${field}',this.value)" />${unit}</label>`;
-      return `<div class="mat-item ing-edit"><div class="ing-name"><input class="ing-name-input" aria-label="Material" value="${escapeHtml(ing.name)}" placeholder="Search your organ or type a name…" autocomplete="off" oninput="updateAccordDraftIngredient(${idx},'name',this.value); onAccordIngNameTyped(${idx}, this);" onfocus="onAccordIngNameTyped(${idx}, this)" onblur="setTimeout(() => { if (accordIngAcRowIdx === ${idx}) hideAccordIngAutocomplete(); }, 160)" /><div class="ing-sub" id="accord-ing-sub-${idx}">${accordIngEditSub(ing)}</div></div>
+      const inner = nestedAccord(ing), innerX = inner && accordFacts(inner), num = (field, value, attrs, label, unit) => `<label class="ing-num"><input type="number" aria-label="${label}" value="${value}" ${attrs} oninput="updateAccordDraftIngredient(${idx},'${field}',this.value)" />${unit}</label>`;
+      const grip = '<span class="ws-drag-grip ing-grip" title="Drag to reorder" aria-hidden="true">⋮⋮</span>', numbers = `${num('dilutionPct', parseAccordDilPct(ing.dilutionPct, 100), 'min="0.01" max="100" step="0.1"', 'Strength in percent', '%')}${num('parts', Number(ing.parts || 0), 'min="0" step="0.01"', 'Parts', 'parts')}
+        <span class="ing-tools"><button type="button" class="btn-ghost" aria-label="Move up" onclick="moveAccordDraftRow(${idx},-1)">↑</button><button type="button" class="btn-ghost" aria-label="Move down" onclick="moveAccordDraftRow(${idx},1)">↓</button><button type="button" class="btn-ghost" aria-label="Remove" onclick="removeAccordDraftIngredient(${idx})">✕</button></span>`;
+      if (ing.accordId) return `<div class="mat-item ing-edit ing-accord">${grip}<div class="ing-name"><h4 title="${escapeHtml(ingredientName(ing))}">${escapeHtml(ingredientName(ing))}</h4><div class="ing-sub">${inner ? `Accord ${accordNumber(inner)} · ${innerX.owned} of ${innerX.total} in stock` : 'This accord was deleted'}</div></div>${innerX?.note ? `<span class="v11-pyr-badge ${innerX.note.toLowerCase()}">${innerX.note}</span>` : ''}${familyPillHtml(inner ? getAccordDominantFamily(inner) : ing.family)}${numbers}</div>`;
+      return `<div class="mat-item ing-edit">${grip}<div class="ing-name"><input class="ing-name-input" aria-label="Material" value="${escapeHtml(ing.name)}" placeholder="Search your organ or type a name…" autocomplete="off" oninput="updateAccordDraftIngredient(${idx},'name',this.value); onAccordIngNameTyped(${idx}, this);" onfocus="onAccordIngNameTyped(${idx}, this)" onblur="setTimeout(() => { if (accordIngAcRowIdx === ${idx}) hideAccordIngAutocomplete(); }, 160)" /><div class="ing-sub" id="accord-ing-sub-${idx}">${accordIngEditSub(ing)}</div></div>
         <button type="button" class="accord-tier-pill ${tier.toLowerCase()} clickable" title="Click to change" onclick="cycleAccordDraftTier(${idx})">${tier}</button>
         <select aria-label="Family" onchange="updateAccordDraftIngredient(${idx},'family',this.value)"><option value="">Family</option>${fams.map(f => `<option value="${escapeHtml(f)}" ${ing.family === f ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('')}</select>
-        ${num('dilutionPct', parseAccordDilPct(ing.dilutionPct, 100), 'min="0.01" max="100" step="0.1"', 'Strength in percent', '%')}${num('parts', Number(ing.parts || 0), 'min="0" step="0.01"', 'Parts', 'parts')}
-        <span class="ing-tools"><button type="button" class="btn-ghost" aria-label="Move up" onclick="moveAccordDraftRow(${idx},-1)">↑</button><button type="button" class="btn-ghost" aria-label="Move down" onclick="moveAccordDraftRow(${idx},1)">↓</button><button type="button" class="btn-ghost" aria-label="Remove" onclick="removeAccordDraftIngredient(${idx})">✕</button></span></div>`;
+        ${numbers}</div>`;
     }
     function accordIngRowHtml(ing, parts, perThousand) {
       const mat = findAccordIngredientMaterial(ing), solvent = isSolventFamily(ing.family, ing.name), tier = getAccordIngredientTier(ing, mat), dil = parseAccordDilPct(ing.dilutionPct, 100), tidy = v => v % 1 === 0 ? v.toFixed(0) : v.toFixed(2);
-      const sub = mat || solvent ? '' : `<div class="ing-sub">Not in your organ</div>`;
-      return `<div class="mat-item ing-row ${mat ? (isOwnedMaterial(mat) ? '' : 'not-owned') : 'not-owned no-match'}" ${mat ? `role="button" tabindex="0" title="${escapeHtml(`Open ${mat.code} ${isMaterialMasked(mat) ? '' : mat.name} · ${mat.stockStatus}`)}" onclick="jumpToOrganMaterialFromAccord('${escapeHtml(mat.id)}')" onkeydown="if(event.key==='Enter')this.click()"` : ''}><span class="mat-code">${mat ? escapeHtml(mat.code) : ''}</span>${mat ? fillBarHtml(mat) : '<span class="fill-bar none" aria-hidden="true"></span>'}<div class="ing-name"><h4 title="${escapeHtml(ing.name)}">${escapeHtml(ing.name)}${dil < 100 ? ` <span class="ing-dil">at ${Number(dil.toFixed(2))}%</span>` : ''}</h4>${sub}</div>${solvent ? '' : `<span class="v11-pyr-badge ${tier.toLowerCase()}">${tier}</span>`}<span class="mat-nums"><span>${familyPillHtml(ing.family)}</span><span class="ing-parts">${tidy(parts)}${perThousand === null ? '' : `<small>${tidy(perThousand)} in 1000</small>`}</span></span></div>`;
+      const inner = nestedAccord(ing), amount = `<span class="ing-parts">${tidy(parts)}${perThousand === null ? '' : `<small>${tidy(perThousand)} in 1000</small>`}</span>`;
+      if (inner) { const x = accordFacts(inner), name = escapeHtml(inner.name); return `<div class="mat-item ing-row ing-accord ${x.owned || accordBottles(libraryMaterial(inner.id)).length ? '' : 'not-owned'}" role="button" tabindex="0" title="Open the recipe of ${name}" onclick="openInnerAccord('${escapeHtml(inner.id)}')" onkeydown="if(event.key==='Enter')this.click()"><span class="mat-code">${accordNumber(inner)}</span>${accordBarHtml(inner)}<div class="ing-name"><h4 title="${name}">${name}${dil < 100 ? ` <span class="ing-dil">at ${Number(dil.toFixed(2))}%</span>` : ''}</h4><div class="ing-sub">Accord</div></div><span class="acc-tags">${accordCountHtml(x)}${x.note ? `<span class="v11-pyr-badge ${x.note.toLowerCase()}">${x.note}</span>` : ''}</span><span class="mat-nums"><span>${familyPillHtml(getAccordDominantFamily(inner))}</span>${amount}</span></div>`; }
+      const sub = mat || solvent ? '' : `<div class="ing-sub">${ing.accordId ? 'This accord was deleted' : 'Not in your organ'}</div>`;
+      return `<div class="mat-item ing-row ${mat ? (isOwnedMaterial(mat) ? '' : 'not-owned') : 'not-owned no-match'}" ${mat ? `role="button" tabindex="0" title="${escapeHtml(`Open ${mat.code} ${isMaterialMasked(mat) ? '' : mat.name} · ${mat.stockStatus}`)}" onclick="jumpToOrganMaterialFromAccord('${escapeHtml(mat.id)}')" onkeydown="if(event.key==='Enter')this.click()"` : ''}><span class="mat-code">${mat ? escapeHtml(mat.code) : ''}</span>${mat ? fillBarHtml(mat) : '<span class="fill-bar none" aria-hidden="true"></span>'}<div class="ing-name"><h4 title="${escapeHtml(ing.name)}">${escapeHtml(ing.name)}${dil < 100 ? ` <span class="ing-dil">at ${Number(dil.toFixed(2))}%</span>` : ''}</h4>${sub}</div>${solvent ? '' : `<span class="v11-pyr-badge ${tier.toLowerCase()}">${tier}</span>`}<span class="mat-nums"><span>${familyPillHtml(ing.family)}</span>${amount}</span></div>`;
     }
     function renderAccordComposition(accord, editing, scaleFactor, readOnly = false) {
       const all = accord.ingredients || [], partsOf = ing => Math.max(0, Number(ing.parts) || 0), rawTotal = all.reduce((s, i) => s + partsOf(i), 0), isThousand = Math.abs(rawTotal * scaleFactor - 1000) < 0.05;
@@ -3790,8 +3822,8 @@
       if (!editing) indexed.sort((a, b) => accordSortMode === 'order' ? inOrder(a, b) : (partsOf(b.ing) - partsOf(a.ing)) * (accordSortMode === 'parts-desc' ? 1 : -1) || a.idx - b.idx);
       const rows = indexed.map(({ ing, idx }) => editing ? accordIngEditHtml(ing, idx) : accordIngRowHtml(ing, partsOf(ing) * scaleFactor, isThousand || !rawTotal ? null : partsOf(ing) / rawTotal * 1000)).join('');
       const sortText = { 'parts-desc': 'Parts ↓', 'parts-asc': 'Parts ↑' }[accordSortMode] || 'Recipe order';
-      const head = `<div class="ing-head"><span>${all.length} material${all.length === 1 ? '' : 's'}</span>${editing ? '' : `<button type="button" class="link-btn" title="Change the order" onclick="toggleAccordPartsSort()">${sortText}</button>`}</div>`;
-      return `<div class="editor-section" style="padding-top:12px !important;">${head}<div class="ing-list ${editing ? 'editing' : ''}">${rows || `<p class="section-sub" style="padding:18px; text-align:center;">No materials yet.${readOnly ? '' : ' Press "+ Add ingredient" to start.'}</p>`}</div>${readOnly ? '' : `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;"><button type="button" class="accord-add-ing-btn" onclick="addIngredientRowFromButton('${accord.id}')">+ Add ingredient</button><span class="section-sub" style="margin:0;">Loading it uses <strong>100% Neat</strong> active weights</span></div>`}</div>`;
+      const head = `<div class="ing-head"><span>${all.length} ${all.some(i => i.accordId) ? 'ingredient' : 'material'}${all.length === 1 ? '' : 's'}</span>${editing ? '' : `<button type="button" class="link-btn" title="Change the order" onclick="toggleAccordPartsSort()">${sortText}</button>`}</div>`;
+      return `<div class="editor-section" style="padding-top:12px !important;">${head}<div class="ing-list ${editing ? 'editing' : ''}">${rows || `<p class="section-sub" style="padding:18px; text-align:center;">No materials yet.${readOnly ? '' : ' Press "+ Add ingredient" to start.'}</p>`}</div>${readOnly ? '' : `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;"><button type="button" class="accord-add-ing-btn" onclick="addIngredientRowFromButton('${accord.id}')">+ Add ingredient</button><span class="section-sub" style="margin:0;">${NARROW.matches ? 'Or press + beside anything in the list below' : 'Drag materials, bottles or accords in from the list, or press + beside them'}</span></div>`}</div>`;
     }
     function accordMetaText(a) { const fam = getAccordDominantFamily(a), x = accordFacts(a), mat = libraryMaterial(a.id) || newAccordMaterial(libraryAsVersion(a)); return [fam === 'Unclassified' ? '' : fam, x.note, `Strength ${mat.strength || 5}/10`, x.lasts, x.total ? `${x.owned} of ${x.total} in stock` : ''].filter(Boolean).join(' · '); }
     function renderAccordLibraryDetail(asHtml = false) {
@@ -3862,15 +3894,18 @@
       const q = String(inputEl.value || '').trim().toLowerCase(); if (q.length < 1) { hideAccordIngAutocomplete(); return; }
       const organHits = rawMaterials().filter(m => String(m.name || '').toLowerCase().includes(q) || String(m.code || '').toLowerCase().includes(q) || String(m.cas || '').toLowerCase().includes(q)).slice(0, 8);
       const catHits = MATERIAL_CATALOG.filter(c => !organHits.some(m => m.cas && c.cas && m.cas === c.cas) && (c.name.toLowerCase().includes(q) || (c.cas && c.cas.includes(q)) || (c.aliases || []).some(al => al.includes(q)))).slice(0, 4);
-      if (!organHits.length && !catHits.length) { hideAccordIngAutocomplete(); return; }
+      const accordHits = accordLibrary.filter(a => a.ingredients.length && !accordContains(a, accordEditDraft?.id) && (a.name.toLowerCase().includes(q) || accordNumber(a).toLowerCase() === q)).slice(0, 4);
+      if (!organHits.length && !catHits.length && !accordHits.length) { hideAccordIngAutocomplete(); return; }
       let html = '';
       if (organHits.length) html += `<div class="v11-ac-section"><span>In Your Organ</span><span>${organHits.length}</span></div>` + organHits.map(m => `<button type="button" class="v11-ac-item" onmousedown="event.preventDefault(); pickAccordIngFromOrgan(${rowIdx}, '${m.id}')"><div class="v11-ac-left">${stockDotHtml(m)}<span class="v11-ac-name">${escapeHtml(m.name)}</span><span class="v11-ac-pill">${escapeHtml(m.code)}</span><span class="v11-ac-pill ncs">${escapeHtml(m.family)} · ${normalizePyramidNote(m.pyramidNote) || inferPyramidNote(m)}</span></div><span class="v11-ac-cas">${escapeHtml(m.cas || '')}</span></button>`).join('');
+      if (accordHits.length) html += `<div class="v11-ac-section"><span>Accords</span><span>${accordHits.length}</span></div>` + accordHits.map(a => `<button type="button" class="v11-ac-item" onmousedown="event.preventDefault(); pickAccordIngAccord(${rowIdx}, '${escapeHtml(a.id)}')"><div class="v11-ac-left"><span class="v11-ac-name">${escapeHtml(a.name)}</span><span class="v11-ac-pill">${accordNumber(a)}</span><span class="v11-ac-pill ncs">${escapeHtml(getAccordDominantFamily(a))}</span></div></button>`).join('');
       if (catHits.length) html += `<div class="v11-ac-section"><span>Catalog Reference</span><span>${catHits.length}</span></div>` + catHits.map(c => `<button type="button" class="v11-ac-item" onmousedown="event.preventDefault(); pickAccordIngFromCatalog(${rowIdx}, '${escapeHtml(c.name).replace(/'/g, "\\'")}', '${escapeHtml(c.cas || '')}', '${escapeHtml(c.family || '')}')"><div class="v11-ac-left"><span class="v11-ac-name">${escapeHtml(c.name)}</span><span class="v11-ac-pill">${escapeHtml(c.family || '')}</span></div><span class="v11-ac-cas">${escapeHtml(c.cas || '')}</span></button>`).join('');
       const rect = inputEl.getBoundingClientRect();
       menu.innerHTML = html; menu.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - 470)) + 'px'; menu.style.top = Math.min(rect.bottom + 4, window.innerHeight - 260) + 'px'; menu.style.width = Math.max(rect.width, 320) + 'px'; menu.classList.remove('hidden');
     }
     function hideAccordIngAutocomplete() { accordIngAcRowIdx = null; accordIngAcInputEl = null; document.getElementById('accord-ing-ac-menu')?.classList.add('hidden'); }
     function pickAccordIngFromOrgan(rowIdx, matId) { const m = materials.find(x => x.id === matId); if (!m || !accordEditDraft || !accordEditDraft.ingredients[rowIdx]) return; const row = accordEditDraft.ingredients[rowIdx]; row.materialId = m.id; row.name = m.name; row.cas = m.cas || ''; row.family = m.family || ''; row.tier = normalizePyramidNote(m.pyramidNote) || inferPyramidNote(m); hideAccordIngAutocomplete(); renderAccordLibraryDetail(); }
+    function pickAccordIngAccord(rowIdx, id) { const a = accordLibrary.find(x => x.id === id), row = accordEditDraft?.ingredients[rowIdx]; if (!a || !row) return; accordEditDraft.ingredients[rowIdx] = { ...ingredientFromAccord(a), dilutionPct: row.dilutionPct, parts: row.parts, order: row.order }; hideAccordIngAutocomplete(); renderAccordLibraryDetail(); }
     function pickAccordIngFromCatalog(rowIdx, name, cas, family) { if (!accordEditDraft || !accordEditDraft.ingredients[rowIdx]) return; const row = accordEditDraft.ingredients[rowIdx]; delete row.materialId; row.name = name; row.cas = cas || ''; row.family = family || ''; row.tier = inferPyramidNote({ name, family }); hideAccordIngAutocomplete(); renderAccordLibraryDetail(); }
     function parseCsvLineRobust(line) {
       const out = []; let cur = '', inQuotes = false;
@@ -3983,7 +4018,7 @@
     /* ----- v5.2 EDITING: any accord, in Formulas, where its recipe is. Edit in Organ goes there -----
        Changes stay in accordEditDraft until Save. Bottles and trials keep the recipe they were made with (followLibraryAccord). */
     function openAccordEdit(a) { accordEditDraft = structuredClone(a); accordEditFrom = JSON.stringify(accordEditDraft); showAccordEditor(a.id); }
-    function showAccordEditor(id) { selectedAccordId = peekAccordId = id; organMode = 'accords'; if (workspaceView === 'formulas') applyOrganMode(); else { peekFromOrgan = id; setWorkspaceView('formulas'); } }
+    function showAccordEditor(id) { selectedAccordId = peekAccordId = id; organMode = 'accords'; openPickRow(id); if (workspaceView === 'formulas') applyOrganMode(); else { peekFromOrgan = id; setWorkspaceView('formulas'); } }
     function blindStopsEdit() { if (blindMode) showToast('Turn Blind off to work on a recipe'); return blindMode; }
     function accordEditDirty() { return Boolean(accordEditDraft) && JSON.stringify(accordEditDraft) !== accordEditFrom; }
     function keepDirtyAccordEdit() { if (!accordEditDirty()) accordEditDraft = null; }
@@ -4019,11 +4054,13 @@
       // A bottle whose recipe had unmatched materials stops following the accord, now that the accord is a different one
       if (dirty && own?.accordRecipe.partial && own.dilutions.length) { delete own.accordRecipe.partial; saveData(); }
       if (idx < 0) accordLibrary.unshift(next); else accordLibrary[idx] = next; // deleted on another device meanwhile: the work is kept
-      accordEditDraft = null; accordPreviewScaleMap[id] = undefined; saveAccordLibrary(); followLibraryAccord(next); renderAccordLibrary(); if (workspaceView === 'formulas') renderFormulaBench();
-      showToast(`Saved ${name}`, 'info', dirty && was ? { label: 'Undo', run: () => { const at = accordLibrary.findIndex(x => x.id === id); if (at < 0) return; accordLibrary[at] = was; saveAccordLibrary(); followLibraryAccord(was); renderAccordLibrary(); if (workspaceView === 'formulas') renderFormulaBench(); showToast(`${was.name} is back as it was`); } } : null);
+      accordEditDraft = null; accordPreviewScaleMap[id] = undefined; saveAccordLibrary(); followAccordAndHolders(next); renderAccordLibrary(); if (workspaceView === 'formulas') renderFormulaBench();
+      showToast(`Saved ${name}`, 'info', dirty && was ? { label: 'Undo', run: () => { const at = accordLibrary.findIndex(x => x.id === id); if (at < 0) return; accordLibrary[at] = was; saveAccordLibrary(); followAccordAndHolders(was); renderAccordLibrary(); if (workspaceView === 'formulas') renderFormulaBench(); showToast(`${was.name} is back as it was`); } } : null);
     }
     function deleteLibraryAccord(id) {
       const a = accordLibrary.find(x => x.id === id); if (!a) return;
+      const holding = [...accordLibrary, ...(accordEditDraft ? [accordEditDraft] : [])].filter(x => x.id !== id && x.ingredients.some(i => i.accordId === id));
+      if (holding.length) return showToast(`${a.name} is an ingredient of ${[...new Set(holding.map(x => x.name))].join(', ')}. Take it out there first.`, 'error');
       const own = libraryMaterial(id), inTrials = Boolean(own) && accordInTrials(own), nBottles = own?.dilutions.length || 0, nChecks = own?.timedLogs.length || 0, extra = [nBottles && `${nBottles} bottle${nBottles === 1 ? '' : 's'}`, nChecks && `${nChecks} strip check${nChecks === 1 ? '' : 's'}`].filter(Boolean).join(' and ');
       openConfirmModal('Delete Accord', `Delete ${a.name} from your accords?${inTrials ? ' Trials that use it keep their own copy.' : extra ? ` Its ${extra} will be deleted too.` : ''}`, () => {
         const at = accordLibrary.findIndex(x => x.id === id); if (at < 0) return;
@@ -4077,7 +4114,7 @@
     }
     function closeAccordMappingModal() { document.getElementById('accord-mapping-modal')?.classList.add('hidden'); pendingAccordLoadId = null; accordPickPending = ''; }
     function createAccordIngredientRecord(accordId, index) {
-      const accord = accordLibrary.find(a => a.id === accordId), ingredient = accord?.ingredients?.[index]; if (!ingredient) return;
+      const accord = accordLibrary.find(a => a.id === accordId), ingredient = getAccordIngredientResolution(accord)[index]?.ingredient; if (!ingredient) return;
       const existing = findAccordIngredientMaterial(ingredient);
       if (existing) { accordIngredientMappings[accordIngredientKey(ingredient)] = existing.id; saveAccordIngredientMappings(); return openAccordMappingModal(accordId); }
       const code = getNextBottleCode(), family = (customLists.families || NEW_OLFACTORY_FAMILIES).includes(ingredient.family) ? ingredient.family : (mapLegacyFamilyToNew(ingredient.family, ingredient.name, false) || 'Citrus'), id = buildSequentialMaterialId(code, null);
@@ -4093,7 +4130,7 @@
       let relinked = false;
       odorRows.forEach(row => {
         const picked = document.getElementById(`accord-map-${row.index}`)?.value; if (!picked || (row.ingredient.materialId && row.material?.id === picked)) return;
-        if (row.ingredient.materialId) { delete row.ingredient.materialId; relinked = true; }
+        if (row.source.materialId) { delete row.source.materialId; relinked = true; }
         accordIngredientMappings[row.key] = picked;
       });
       if (relinked) saveAccordLibrary();
@@ -4110,6 +4147,8 @@
       const targetGrams = 10, activeList = odorRows.map(row => ({ row, activeParts: Math.max(0, (Number(row.ingredient.parts) || 0) * (parseAccordDilPct(row.ingredient.dilutionPct, 100) / 100)) })).filter(x => x.activeParts > 0);
       const totalActiveParts = activeList.reduce((s, x) => s + x.activeParts, 0); if (totalActiveParts <= 0) return showToast('Total active aromatic parts must be greater than 0.', 'error');
       const stampNow = Date.now(), lines = activeList.map(({ row, activeParts }, i) => ({ id: 'fl-acc-' + stampNow + '-' + i + '-' + Math.random().toString(36).slice(2, 6), materialId: row.material.id, bottleConcPct: 100, grams: Number((targetGrams * (activeParts / totalActiveParts)).toFixed(6)), roleNote: '' }));
+      // A material that is also inside a nested accord gets one line, not two
+      if (accord.ingredients.some(nestedAccord)) for (let i = lines.length - 1; i > 0; i--) { const first = lines.findIndex(l => l.materialId === lines[i].materialId); if (first < i) { lines[first].grams = Number((lines[first].grams + lines[i].grams).toFixed(6)); lines.splice(i, 1); } }
       const siblings = accordMembers(accordKey({ groupName: accord.name })), trial = normalizeFormula({ id: 'frm-accord-' + Date.now(), code: 'v' + nextVersionNumber(siblings), name: siblings.length ? 'From library' : 'Original', groupName: siblings[0]?.groupName || accord.name, accordId: siblings[0]?.accordId || 'acc-' + stampNow, accordNamedAt: siblings[0]?.accordNamedAt || stampNow, stage: 'Accord Study', finishedPct: 20, targetGrams, accordDilutionPct: 100, anchorMaterialId: lines[0]?.materialId || '', sourceAccordId: accord.id, sourceAccordName: accord.name, notes: '', lines }, formulas.length + 1);
       closeAccordPeek(); insertVersion(trial);
       saveFormulas(true); setWorkspaceView('formulas'); setFormulaTab('weigh'); renderFormulaBench(); showItem(); if (NARROW.matches) window.scrollTo(0, 0);
@@ -4473,7 +4512,7 @@
     function renderAfterSync() {
       clearTimeout(remoteRenderTimer);
       const el = document.activeElement, typing = document.hasFocus() && el && el !== document.body && el.matches('input:not([type="checkbox"]), textarea, select');
-      if (typing || inlineRename || stDrag || wsDragState || pickDrag || activeDragAxis) { remoteRenderTimer = setTimeout(renderAfterSync, 400); return; }
+      if (typing || inlineRename || stDrag || wsDragState || pickDrag || ingDrag || activeDragAxis) { remoteRenderTimer = setTimeout(renderAfterSync, 400); return; }
       applyCustomListsToSelects(); populateCompareSelect(); populateFormulaMaterialSelect(); renderFilteredViews(); renderDetailEditor(); renderFormulaBench();
       if (organMode === 'accords' && (workspaceView === 'organ' || !accordEditDraft)) renderAccordLibrary();
     }
@@ -4622,8 +4661,8 @@
     let pressTimer = null, pressStart = null, pressOpenedAt = 0;
     function rowActions(row) {
       const { matId, accordId, pick, trialId, lineId, bottle, groupKey: key } = row.dataset, inAccords = organMode === 'accords';
-      if (bottle) return [['Delete this bottle', () => removeDilutionFromMat(bottleMaterial().id, bottle)], ['Make a dilution from it', () => openMakeDilutionDrawer(bottle)], ['Edit', () => { openBottleId = ''; toggleBottleLine(bottle); }], ...(workspaceView === 'formulas' && getActiveFormula() ? [['Add to trial', () => addBottleToTrial(bottle)]] : [])];
-      if (accordId || (pick && inAccords)) return [['Delete this accord', () => deleteLibraryAccord(accordId || pick)], ['Duplicate', () => duplicateAccord(accordId || pick)], ['Edit', () => startAccordEdit(accordId || pick)], ['Load into My Trials (Neat)', () => beginLoadAccordIntoTrial(accordId || pick)]];
+      if (bottle) return [['Delete this bottle', () => removeDilutionFromMat(bottleMaterial().id, bottle)], ['Make a dilution from it', () => openMakeDilutionDrawer(bottle)], ['Edit', () => { openBottleId = ''; toggleBottleLine(bottle); }], ...(editingRecipe() || (workspaceView === 'formulas' && getActiveFormula()) ? [[editingRecipe() ? 'Add to this recipe' : 'Add to trial', () => addBottleToTrial(bottle)]] : [])];
+      if (accordId || (pick && inAccords)) return [['Delete this accord', () => deleteLibraryAccord(accordId || pick)], ['Duplicate', () => duplicateAccord(accordId || pick)], ['Edit', () => startAccordEdit(accordId || pick)], ['Load all materials', () => beginLoadAccordIntoTrial(accordId || pick)]];
       if (matId || pick) return [['Delete this material', () => deleteRowById(matId || pick)]];
       if (lineId) return [['Remove from this sub trial', () => removeFormulaLine(lineId)]];
       if (trialId) return [['Delete this sub trial', () => deleteFormulaById(trialId)], ['Save as an accord', () => saveTrialAsAccord(trialId)]];
@@ -4870,7 +4909,9 @@
       document.body.classList.remove('show-item'); if (NARROW.matches) window.scrollTo(0, listScrollY);
     }
     function goBackToList() { if (history.state?.organItem) history.back(); showList(); }
-    function openTab(view) { if (view !== workspaceView) carryOpenRow(view); showList(); listScrollY = 0; setWorkspaceView(view); if (NARROW.matches) window.scrollTo(0, 0); }
+    function openTab(view) {
+      if (view !== workspaceView) { carryOpenRow(view); if (view === 'formulas' && !blindMode) { if (accordEditDirty()) peekAccordId = accordEditDraft.id; else if (organMode === 'materials') peekAccordId = ''; } } // unsaved changes are where you left them
+      showList(); listScrollY = 0; setWorkspaceView(view); if (NARROW.matches) window.scrollTo(0, 0); }
     // Waits a moment on a name, so a double tap can still rename it.
     function pickFormula(id, e) {
       closeAccordPeek();
@@ -5248,19 +5289,26 @@
     function renderTrialMaterials() {
       const el = document.getElementById('tm-body'), accords = organMode === 'accords';
       const say = html => `<div class="mat-item" style="cursor:default;">${html}</div>`, note = text => say(`<p class="mat-snippet" style="margin:0; white-space:normal;">${text}</p>`), top = el.scrollTop;
-      const addBtn = name => `<button type="button" class="tm-add" aria-label="Add ${escapeHtml(name || 'this')} to the trial" title="Add to the open trial" onclick="addToTrial(this.closest('[data-pick]').dataset.pick)">+</button>`;
+      const addBtn = name => `<button type="button" class="tm-add" aria-label="Add ${escapeHtml(name || 'this')} to the trial" title="Add to the open trial" onclick="addPicked(this.closest('[data-pick]').dataset.pick)">+</button>`;
       if (accords) {
         fillList(el, blindMode ? note('Accords are hidden while Blind is on.') : getFilteredAccords().map(a => accordRowHtml(a, `data-pick="${escapeHtml(a.id)}"`, '', addBtn(a.name))).join('') || note(accordLibrary.length ? 'No accords match.' : 'No accords yet.'));
       } else {
         fillList(el, getFilteredMaterials().map(m => materialRowHtml(m, `data-pick="${escapeHtml(m.id)}"`, '', addBtn(isMaterialMasked(m) ? m.code : m.name))).join('') || say(noMatchHtml()));
       }
-      el.scrollTop = top; markTrialMaterials(); renderAccordPeek(); renderBottlePanel();
+      el.scrollTop = top;
+      // A recipe that is being edited stays exactly as it is while the list beside it changes
+      if (editingRecipe() && document.querySelector('#accord-peek:not(.hidden) .ing-list.editing')) markTrialMaterials(); else renderAccordPeek();
+      renderBottlePanel();
     }
     // Ticks what the open trial already uses, unless that would give away a blind trial.
     function markTrialMaterials() {
       const rowOf = id => { const from = String(id || '').startsWith(ACCORD_PREFIX) ? id.slice(ACCORD_PREFIX.length) : materials.find(m => m.id === id)?.accordRecipe?.formulaId; return String(from || '').startsWith(LIBRARY_PREFIX) ? from.slice(LIBRARY_PREFIX.length) : id; };
-      const f = getActiveFormula(), used = new Set(f && !isVersionMasked(f) ? (f.lines || []).map(l => rowOf(l.materialId)) : []);
-      document.querySelectorAll('#tm-body [data-pick]').forEach(row => { const id = row.dataset.pick; row.classList.toggle('in-trial', used.has(id)); }); if (openPick) renderBottlePanel();
+      const recipe = editingRecipe() && accordEditDraft, f = getActiveFormula(), used = new Set(recipe ? recipe.ingredients.map(i => i.accordId || (String(i.name || '').trim() && findAccordIngredientMaterial(i)?.id)) : f && !isVersionMasked(f) ? (f.lines || []).map(l => rowOf(l.materialId)) : []);
+      document.querySelectorAll('#tm-body [data-pick]').forEach(row => {
+        const id = row.dataset.pick, add = row.querySelector('.tm-add'); row.classList.toggle('in-trial', used.has(id)); if (!add) return;
+        add.title = recipe ? 'Add to this recipe' : 'Add to the open trial'; add.ariaLabel = `Add ${row.querySelector('h4').textContent} to the ${recipe ? 'recipe' : 'trial'}`;
+        row.classList.toggle('cant-add', Boolean(recipe) && organMode === 'accords' && accordContains(accordLibrary.find(a => a.id === id), recipe.id));
+      }); if (openPick) renderBottlePanel();
     }
     // Puts a material or an accord into the open trial with no weight yet, and goes to its dose.
     function addToTrial(id, nearLineId = '', pos = 'after', bottleId = '') {
@@ -5293,27 +5341,85 @@
       const dose = document.querySelector(`#formula-lines-tbody tr[data-line-id="${CSS.escape(line.id)}"] .ws-weigh-inp`); dose?.scrollIntoView({ block: 'nearest' }); dose?.focus({ preventScroll: true }); dose?.select();
     }
     function setFormulaPick(id) { document.getElementById('f-line-mat').value = id; if (!id) document.getElementById('f-line-mat-search').value = ''; updateFormulaSearchClearBtn(); }
+    /* ----- v6.0 EDITING A RECIPE BESIDE THE LIST -----
+       While a recipe is being edited, the list belongs to it: + and dragging add to the recipe, not to the trial, and pressing a row only opens its bottles. */
+    function editingRecipe() { return !blindMode && workspaceView === 'formulas' && Boolean(accordEditDraft) && peekAccordId === accordEditDraft.id; }
+    function addPicked(id) { if (editingRecipe()) addToRecipe(id); else addToTrial(id); }
+    function ingredientFromAccord(a) { return { order: 0, name: a.name, cas: '', family: getAccordDominantFamily(a), tier: accordFacts(a).note, dilutionPct: 100, parts: 10, normalizedParts: 0, accordId: a.id }; }
+    function addToRecipe(id, at = -1, bottleId = '') {
+      const draft = accordEditDraft, a = organMode === 'accords' ? accordLibrary.find(x => x.id === id) : null, mat = a ? libraryMaterial(a.id) : materials.find(m => m.id === id); if (!draft || !(a || mat)) return;
+      if (a?.id === draft.id) return showToast('An accord can’t be an ingredient of itself', 'error');
+      if (a && accordContains(a, draft.id)) return showToast(`${a.name} already contains ${draft.name}`, 'error');
+      if (a && !a.ingredients.length) return showToast('This accord has no ingredients yet');
+      hideAccordIngAutocomplete();
+      const bottle = bottleId && mat?.dilutions.find(d => d.id === bottleId), pct = bottle ? parseAccordDilPct(parseConcNumber(bottle.conc), 100) : 100, name = (a || mat).name + (bottle ? ` (${bottleName(bottle)})` : '');
+      let row = draft.ingredients.find(i => parseAccordDilPct(i.dilutionPct, 100) === pct && (a ? i.accordId === a.id : usesMaterial(i, mat))); const already = Boolean(row);
+      if (!already) {
+        row = a ? ingredientFromAccord(a) : { order: 0, name: mat.name, cas: mat.cas || '', family: mat.family || '', tier: normalizePyramidNote(mat.pyramidNote) || inferPyramidNote(mat), dilutionPct: 100, parts: 10, normalizedParts: 0, materialId: mat.id };
+        row.dilutionPct = pct; draft.ingredients.splice(at < 0 ? draft.ingredients.length : at, 0, row);
+        draft.ingredients = draft.ingredients.filter(i => String(i.name || '').trim()); // the empty line of a new accord has done its job
+        draft.ingredients.forEach((x, i) => { x.order = i + 1; }); refreshAccordLiveMath(); renderAccordLibraryDetail();
+      }
+      const el = () => document.querySelectorAll('#accord-peek .ing-edit')[draft.ingredients.indexOf(row)];
+      if (NARROW.matches) return showToast(already ? `${name} is already in this recipe` : `Added ${name}`, 'info', { label: 'Set its parts', run: () => { el()?.scrollIntoView({ block: 'center' }); el()?.querySelector('[aria-label="Parts"]').focus({ preventScroll: true }); } });
+      if (already) showToast(`${name} is already in this recipe`);
+      const box = el()?.querySelector('[aria-label="Parts"]'); el()?.scrollIntoView({ block: 'nearest' }); box?.focus({ preventScroll: true }); box?.select();
+    }
+    function usesMaterial(ing, mat) { return !ing.accordId && Boolean(String(ing.name || '').trim()) && findAccordIngredientMaterial(ing) === mat; }
+    // Shows where a drop would land in the recipe, and says at which place
+    function markIngredientDrop(y) {
+      const rows = [...document.querySelectorAll('#accord-peek .ing-edit')], at = rows.findIndex(r => { const q = r.getBoundingClientRect(); return y < q.top + q.height / 2; }); clearIngredientDrop();
+      if (rows.length) at < 0 ? rows.at(-1).classList.add('ws-drop-below') : rows[at].classList.add('ws-drop-above'); return at < 0 ? rows.length : at;
+    }
+    function clearIngredientDrop() { document.querySelectorAll('#accord-peek .ing-edit').forEach(r => r.classList.remove('ws-drop-above', 'ws-drop-below')); }
+    let ingDrag = null;
+    function endIngDrag() { if (!ingDrag) return; const d = ingDrag; ingDrag = null; cancelAnimationFrame(d.raf); d.ghost?.remove(); d.row.classList.remove('ing-dragging'); document.body.classList.remove('ws-is-dragging'); clearIngredientDrop(); }
+    function initIngredientDrag() {
+      const card = document.getElementById('accord-peek');
+      const place = () => { const d = ingDrag; d.ghost.style.left = Math.max(8, Math.min(window.innerWidth - d.ghost.offsetWidth - 8, d.x + 14)) + 'px'; d.ghost.style.top = Math.max(8, d.y - 18) + 'px'; d.at = markIngredientDrop(d.y); };
+      const roll = () => {
+        const d = ingDrag; if (!d) return; const box = NARROW.matches ? { top: document.querySelector('header').offsetHeight, bottom: window.innerHeight } : card.getBoundingClientRect(), step = d.y < box.top + 40 ? -8 : d.y > box.bottom - 40 ? 8 : 0;
+        if (step) { if (NARROW.matches) window.scrollBy(0, step); else card.scrollTop += step; d.at = markIngredientDrop(d.y); }
+        d.raf = requestAnimationFrame(roll);
+      };
+      card.addEventListener('pointerdown', e => {
+        const row = e.target.closest('.ing-grip')?.closest('.ing-edit'); if (!row || e.button) return; e.preventDefault(); endIngDrag(); hideAccordIngAutocomplete();
+        const ghost = document.createElement('div'); ghost.className = 'ws-drag-ghost'; ghost.textContent = row.querySelector('.ing-name-input')?.value || row.querySelector('h4')?.textContent || 'New line'; document.body.append(ghost); document.body.classList.add('ws-is-dragging'); row.classList.add('ing-dragging');
+        ingDrag = { row, ghost, from: [...card.querySelectorAll('.ing-edit')].indexOf(row), pointer: e.pointerId, x: e.clientX, y: e.clientY }; place(); ingDrag.raf = requestAnimationFrame(roll);
+      });
+      window.addEventListener('pointermove', e => { const d = ingDrag; if (!d || e.pointerId !== d.pointer) return; d.x = e.clientX; d.y = e.clientY; e.preventDefault(); place(); });
+      window.addEventListener('pointerup', e => {
+        const d = ingDrag; if (!d || e.pointerId !== d.pointer) return; endIngDrag(); if (!accordEditDraft) return;
+        const list = accordEditDraft.ingredients, to = d.at > d.from ? d.at - 1 : d.at; if (to === d.from) return;
+        list.splice(to, 0, ...list.splice(d.from, 1)); list.forEach((x, i) => { x.order = i + 1; }); renderAccordLibraryDetail();
+      });
+      window.addEventListener('pointercancel', endIngDrag); window.addEventListener('blur', endIngDrag);
+      window.addEventListener('keydown', e => { if (e.key === 'Escape' && ingDrag) { e.stopPropagation(); endIngDrag(); } }, true);
+    }
+    // From a recipe to the recipe of an accord inside it
+    function openInnerAccord(id) { peekAccord(id); showSelectedAccord(); }
     let pickDrag = null;
     // v5.1: clicking an accord beside a trial shows its recipe where the trial was. The trial itself is not touched.
     let peekAccordId = '', peekFromOrgan = '';
     function peekAccord(id) { if (blindMode) return; if (peekAccordId === id) return accordEditDraft?.id === id ? undefined : closeAccordPeek(); if (accordEditDraft && accordEditDraft.id !== id && peekAccordId === accordEditDraft.id) return afterAccordEdit(() => peekAccord(id)); peekFromOrgan = ''; peekAccordId = id; renderAccordPeek(); const card = document.getElementById('accord-peek'); card.scrollTop = 0; if (NARROW.matches) scrollUnderHeader(card); }
     function closeAccordPeek() { if (peekAccordId) { const left = peekAccordId; peekAccordId = peekFromOrgan = ''; if (accordEditDraft?.id === left) { hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft) showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } renderAccordPeek(); requestAnimationFrame(resizeAllCanvases); } }
     function renderAccordPeek() {
-      const a = !blindMode && organMode === 'accords' && accordLibrary.find(x => x.id === peekAccordId), card = document.getElementById('accord-peek'); liftBottlePanel(); if (!a) peekAccordId = '';
+      const a = !blindMode && accordLibrary.find(x => x.id === peekAccordId), card = document.getElementById('accord-peek'), editing = editingRecipe(); if (!a && !(blindMode && accordEditDraft)) peekAccordId = '';
       card.classList.toggle('hidden', !a); document.getElementById('trial-card').classList.toggle('hidden', Boolean(a));
-      if (a && openPick !== a.id) openPickRow(a.id);
-      markOpenPick(); if (!a) { card.innerHTML = ''; return renderBottlePanel(); }
-      if (accordEditDraft?.id === a.id) { selectedAccordId = a.id; card.innerHTML = renderAccordLibraryDetail(true); return renderBottlePanel(); }
+      if (a && !editing && organMode === 'accords' && openPick !== a.id) openPickRow(a.id);
+      markOpenPick(); markTrialMaterials(); liftBottlePanel(); if (!a) { card.innerHTML = ''; return renderBottlePanel(); }
+      if (editing) { const top = card.scrollTop; selectedAccordId = a.id; card.innerHTML = renderAccordLibraryDetail(true); card.scrollTop = top; return renderBottlePanel(); }
       selectedAccordId = a.id; const f = getActiveFormula(), id = escapeHtml(a.id), scale = accordScale(a), organ = peekFromOrgan === a.id;
-      card.innerHTML = `<button type="button" class="peek-back" onclick="${organ ? `openAccordPage('${id}')` : 'closeAccordPeek()'}">‹ Back to ${escapeHtml(organ ? 'Organ' : f ? formulaFullTitle(f) : 'My Trials')}</button><div class="editor-section editor-top"><div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;"><div style="min-width:180px; flex:1;"><span class="code-badge" style="display:inline-block; margin-bottom:8px;">${accordNumber(a)}</span><h2 class="font-serif accord-title">${escapeHtml(a.name)}</h2><div class="accord-meta-line">${escapeHtml(accordMetaText(a))}</div></div><div class="accord-library-actions"><button type="button" class="btn-outline" onclick="startAccordEdit('${id}')">Edit</button>${f ? `<button type="button" class="btn-outline" title="Adds it to the open trial as one prepared bottle" onclick="addToTrial('${id}')">+ Add to trial</button>` : ''}<button type="button" class="btn-amber" title="Makes a new trial with each material on its own line at 100%" onclick="beginLoadAccordIntoTrial('${id}')">Load into My Trials (Neat)</button></div></div></div><div id="peek-bottle-slot"></div>${scale.html}${renderAccordComposition(a, false, scale.scaleFactor, true)}`; renderBottlePanel();
+      card.innerHTML = `<button type="button" class="peek-back" onclick="${organ ? `openAccordPage('${id}')` : 'closeAccordPeek()'}">‹ Back to ${escapeHtml(organ ? 'Organ' : f ? formulaFullTitle(f) : 'My Trials')}</button><div class="editor-section editor-top"><div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;"><div style="min-width:180px; flex:1;"><span class="code-badge" style="display:inline-block; margin-bottom:8px;">${accordNumber(a)}</span><h2 class="font-serif accord-title">${escapeHtml(a.name)}</h2><div class="accord-meta-line">${escapeHtml(accordMetaText(a))}</div></div><div class="accord-library-actions"><button type="button" class="btn-outline" onclick="startAccordEdit('${id}')">Edit</button>${f ? `<button type="button" class="btn-outline" title="Adds this accord to the open trial on one line" onclick="addToTrial('${id}')">+ Add accord</button>` : ''}<button type="button" class="btn-amber" title="Makes a new trial with every material on its own line, at 100%" onclick="beginLoadAccordIntoTrial('${id}')">Load all materials</button></div></div></div><div id="peek-bottle-slot"></div>${scale.html}${renderAccordComposition(a, false, scale.scaleFactor, true)}`; renderBottlePanel();
     }
     function endPickDrag() {
-      if (!pickDrag) return; const d = pickDrag; pickDrag = null; clearTimeout(d.wait); d.ghost?.remove(); cancelAnimationFrame(d.raf); document.body.classList.remove('ws-is-dragging'); document.getElementById('trial-card').classList.remove('drop-here');
+      if (!pickDrag) return; const d = pickDrag; pickDrag = null; clearTimeout(d.wait); d.ghost?.remove(); cancelAnimationFrame(d.raf); document.body.classList.remove('ws-is-dragging'); document.querySelectorAll('#trial-card, #accord-peek').forEach(c => c.classList.remove('drop-here')); clearIngredientDrop();
       document.querySelectorAll('#formula-lines-tbody tr').forEach(r => r.classList.remove('ws-drop-above', 'ws-drop-below'));
     }
     function updatePickDrop() {
-      const d = pickDrag, card = document.getElementById('trial-card'), b = card.getBoundingClientRect(), over = d.x >= b.left && d.x <= b.right && d.y >= b.top && d.y <= b.bottom && Boolean(getActiveFormula());
+      const d = pickDrag, card = document.getElementById(d.recipe ? 'accord-peek' : 'trial-card'), b = card.getBoundingClientRect(), over = d.x >= b.left && d.x <= b.right && d.y >= b.top && d.y <= b.bottom && (d.recipe || Boolean(getActiveFormula()));
       card.classList.toggle('drop-here', over); d.over = over; d.lineId = '';
+      if (d.recipe) { if (over) d.at = markIngredientDrop(d.y); else clearIngredientDrop(); return; }
       const rows = [...document.querySelectorAll('#formula-lines-tbody tr[data-line-id]')]; rows.forEach(r => r.classList.remove('ws-drop-above', 'ws-drop-below'));
       if (!over || !rows.length) return;
       const row = rows.find(r => { const q = r.getBoundingClientRect(); return d.y < q.top + q.height / 2; });
@@ -5321,14 +5427,14 @@
       if (row && d.y >= rows[0].getBoundingClientRect().top - 12) { d.lineId = row.dataset.lineId; d.pos = 'before'; row.classList.add('ws-drop-above'); } else rows.at(-1).classList.add('ws-drop-below');
     }
     function scrollPickDrag() {
-      if (!pickDrag) return; const card = document.getElementById('trial-card'), b = card.getBoundingClientRect();
+      if (!pickDrag) return; const card = document.getElementById(pickDrag.recipe ? 'accord-peek' : 'trial-card'), b = card.getBoundingClientRect();
       if (pickDrag.over) { const step = pickDrag.y < b.top + 40 ? -8 : pickDrag.y > b.bottom - 40 ? 8 : 0; if (step) { card.scrollTop += step; updatePickDrop(); } }
       pickDrag.raf = requestAnimationFrame(scrollPickDrag);
     }
     function initPickDrag() {
       const list = document.getElementById('tm-body'); let dragged = false;
       const startGhost = () => {
-        const d = pickDrag, f = getActiveFormula(); dragged = true; closeAccordPeek(); if (f && !isVersionMasked(f)) setFormulaTab('weigh');
+        const d = pickDrag, f = getActiveFormula(); dragged = true; d.recipe = editingRecipe(); if (!d.recipe) { closeAccordPeek(); if (f && !isVersionMasked(f)) setFormulaTab('weigh'); }
         d.ghost = document.createElement('div'); d.ghost.className = 'ws-drag-ghost'; d.ghost.textContent = d.name; document.body.append(d.ghost); document.body.classList.add('ws-is-dragging'); d.raf = requestAnimationFrame(scrollPickDrag); placeGhost();
       };
       const placeGhost = () => { const d = pickDrag; d.ghost.style.left = Math.max(8, Math.min(window.innerWidth - d.ghost.offsetWidth - 8, d.x + 14)) + 'px'; d.ghost.style.top = Math.max(8, d.y - 18) + 'px'; updatePickDrop(); };
@@ -5354,7 +5460,7 @@
       });
       window.addEventListener('pointerup', e => {
         const d = pickDrag; if (!d || e.pointerId !== d.pointer) return; endPickDrag(); if (!d.ghost) return;
-        if (d.over) addToTrial(d.id, d.lineId, d.pos, d.bottleId); else { const b = document.getElementById('trial-card').getBoundingClientRect(); if (!getActiveFormula() && d.x > b.left && d.y > b.top) showToast('Start or open a trial first'); }
+        if (d.recipe) { if (d.over) addToRecipe(d.id, d.at, d.bottleId); } else if (d.over) addToTrial(d.id, d.lineId, d.pos, d.bottleId); else { const b = document.getElementById('trial-card').getBoundingClientRect(); if (!getActiveFormula() && d.x > b.left && d.y > b.top) showToast('Start or open a trial first'); }
       });
       window.addEventListener('pointercancel', endPickDrag); window.addEventListener('blur', endPickDrag);
       window.addEventListener('keydown', e => { if (e.key === 'Escape' && pickDrag?.ghost) { e.stopPropagation(); endPickDrag(); } }, true);
@@ -5433,6 +5539,7 @@
       const now = recipeOfAccord(libraryAsVersion(a)), sig = r => r.parts.map(p => `${p.materialId}|${p.share.toFixed(4)}`).join() + Boolean(r.partial), held = mat.dilutions.length || accordInTrials(mat); if (!held) labelLikeAccord(mat);
       if ((!held || mat.accordRecipe.partial) && sig(now) !== sig(mat.accordRecipe)) { mat.accordRecipe = now; describeAccordMaterial(mat); }
     }
+    function followAccordAndHolders(a) { followLibraryAccord(a); accordLibrary.forEach(x => { if (x.id !== a.id && accordContains(x, a.id)) followLibraryAccord(x); }); }
     // The Smell panel exists once and moves to whichever page is open
     function placeMaterialPanels() {
       const smell = document.getElementById('mat-panel-smell'), slot = document.getElementById('accord-mat-slot');
@@ -5623,7 +5730,7 @@
       const box = list.getBoundingClientRect(), over = panel.getBoundingClientRect().bottom - box.bottom, room = row.getBoundingClientRect().top - box.top - 4; if (over > 0 && room > 0) list.scrollTop += Math.min(over, room);
     }
     function pickTrialRow(id) {
-      if (organMode === 'accords') { peekAccord(id); if (peekAccordId) openPickRow(peekAccordId); else openPickRow(''); }
+      if (organMode === 'accords' && !editingRecipe()) { peekAccord(id); if (peekAccordId) openPickRow(peekAccordId); else openPickRow(''); }
       else openPickRow(openPick === id ? '' : id);
       markOpenPick(); renderBottlePanel(); showOpenBottles();
     }
@@ -5662,16 +5769,16 @@
     function liftBottlePanel() { const panel = document.getElementById('bottle-panel'); if (!panel.closest('#accord-library-detail, #accord-peek')) return; if (panel.contains(document.activeElement)) liftedFrom = document.activeElement; document.getElementById('bottle-park').append(panel); }
     function bottleName(d) { return isNeatConc(d.conc) ? 'Neat' : `${d.conc} ${d.solvent || ''}`.trim(); }
     function renderBottleLines(mat, force) {
-      const host = document.getElementById('active-dilutions-list'), noteEl = document.getElementById('bottle-changed'), dils = mat.dilutions || [], inTrial = workspaceView === 'formulas' && getActiveFormula();
+      const host = document.getElementById('active-dilutions-list'), noteEl = document.getElementById('bottle-changed'), dils = mat.dilutions || [], recipe = editingRecipe() && accordEditDraft, inTrial = !recipe && workspaceView === 'formulas' && getActiveFormula(), place = recipe ? 'recipe' : 'trial';
       const changed = Boolean(mat.accordRecipe) && dils.length > 0 && accordRecipeChanged(mat); noteEl.classList.toggle('hidden', !changed);
       noteEl.innerHTML = changed ? `The recipe has changed since you made this. <button type="button" class="link-btn amber" onclick="updateAccordMaterial('${escapeHtml(mat.id)}')">Use the current recipe</button>` : '';
-      const used = new Set(inTrial && !isVersionMasked(inTrial) ? inTrial.lines.map(l => lineBottle(l, mat)?.id).filter(Boolean) : []);
+      const used = new Set(inTrial && !isVersionMasked(inTrial) ? inTrial.lines.map(l => lineBottle(l, mat)?.id).filter(Boolean) : recipe ? dils.filter(d => recipe.ingredients.some(i => parseAccordDilPct(i.dilutionPct, 100) === parseConcNumber(d.conc) && (mat.accordRecipe ? LIBRARY_PREFIX + i.accordId === mat.accordRecipe.formulaId : usesMaterial(i, mat)))).map(d => d.id) : []);
       const pills = [...dils].sort((a, b) => (parseConcNumber(b.conc) - parseConcNumber(a.conc)) || String(b.date || '').localeCompare(String(a.date || ''))).map(d => {
         const did = escapeHtml(d.id), name = bottleName(d), open = d.id === openBottleId, pct = bottleFull(d) ? bottleGrams(d) / bottleFull(d) * 100 : 0;
         // The carrier only shows when two bottles of the same strength need telling apart
         const alike = dils.some(x => x !== d && x.solvent !== d.solvent && parseConcNumber(x.conc) === parseConcNumber(d.conc)), text = isNeatConc(d.conc) || alike ? name : d.conc;
-        const tip = [name, `${Number(bottleGrams(d).toFixed(2))} of ${Number(bottleFull(d).toFixed(2))} g left`, d.date ? formatBottleDateAge(d.date).label : '', d.note].filter(Boolean).join(' · ') + (inTrial ? '. Drag it into the trial, or click to edit' : '. Click to edit');
-        return `<span class="bl-line ${open ? 'open' : ''} ${used.has(d.id) ? 'in-trial' : ''} ${pct < 20 ? 'red' : pct < 50 ? 'yellow' : ''}" data-bottle="${did}" data-name="${escapeHtml(name)}" role="button" tabindex="0" aria-expanded="${open}" title="${escapeHtml(tip)}" onclick="toggleBottleLine('${did}')" onkeydown="if (event.target === this && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); toggleBottleLine('${did}'); }">${inTrial ? `<button type="button" class="bl-add" aria-label="Add this ${escapeHtml(name)} bottle to the trial" title="Add this bottle to the open trial" onclick="event.stopPropagation(); addBottleToTrial('${did}')">+</button>` : ''}<strong>${escapeHtml(text)}</strong> · ${Number(bottleGrams(d).toFixed(2))} g</span>`;
+        const tip = [name, `${Number(bottleGrams(d).toFixed(2))} of ${Number(bottleFull(d).toFixed(2))} g left`, d.date ? formatBottleDateAge(d.date).label : '', d.note].filter(Boolean).join(' · ') + (inTrial || recipe ? `. Drag it into the ${place}, or click to edit` : '. Click to edit');
+        return `<span class="bl-line ${open ? 'open' : ''} ${used.has(d.id) ? 'in-trial' : ''} ${pct < 20 ? 'red' : pct < 50 ? 'yellow' : ''}" data-bottle="${did}" data-name="${escapeHtml(name)}" role="button" tabindex="0" aria-expanded="${open}" title="${escapeHtml(tip)}" onclick="toggleBottleLine('${did}')" onkeydown="if (event.target === this && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); toggleBottleLine('${did}'); }">${inTrial || recipe ? `<button type="button" class="bl-add" aria-label="Add this ${escapeHtml(name)} bottle to the ${place}" title="Add this bottle to ${recipe ? 'this recipe' : 'the open trial'}" onclick="event.stopPropagation(); addBottleToTrial('${did}')">+</button>` : ''}<strong>${escapeHtml(text)}</strong> · ${Number(bottleGrams(d).toFixed(2))} g</span>`;
       }).join('');
       const d = dils.find(x => x.id === openBottleId), html = `<div class="bl-pills">${pills}<button type="button" id="btn-toggle-log-bottle" class="bl-new" aria-label="Add a bottle" title="Add a bottle or make a dilution" onclick="toggleBottleDrawer('log')">${dils.length ? '+' : '+ Add bottle'}</button></div>${d ? bottleEditHtml(mat, d) : ''}`;
       const key = mat.id + html; if (!force && key === bottleKey) return; bottleKey = key;
@@ -5746,7 +5853,7 @@
     }
     // The bottle a trial line was added from, while that bottle still exists at the line's strength
     function lineBottle(l, mat) { return l.bottleId ? (mat?.dilutions || []).find(d => d.id === l.bottleId && Math.abs(parseConcNumber(d.conc) - (parseFloat(l.bottleConcPct) || 100)) < 0.05) || null : null; }
-    function addBottleToTrial(bottleId, nearLineId = '', pos = 'after') { if (openPick) addToTrial(openPick, nearLineId, pos, bottleId); }
+    function addBottleToTrial(bottleId, nearLineId = '', pos = 'after') { if (openPick) editingRecipe() ? addToRecipe(openPick, -1, bottleId) : addToTrial(openPick, nearLineId, pos, bottleId); }
     function stripCheckRowHtml(log, time, updateFn, removeFn) {
       return `<div class="strip-row"><span class="strip-time">${escapeHtml(time)}</span><span class="grow-text" data-value="${escapeHtml(log.text)}"><textarea rows="1" id="strip-${escapeHtml(log.id)}" aria-label="Strip check at ${escapeHtml(log.timestamp)}" placeholder="What do you smell?" class="input-field" oninput="this.parentNode.dataset.value = this.value; ${updateFn}('${escapeHtml(log.id)}', this.value)">${escapeHtml(log.text)}</textarea></span><button type="button" class="btn-ghost" aria-label="Remove strip check" onclick="${removeFn}('${escapeHtml(log.id)}')">✕</button></div>`;
     }
@@ -7666,7 +7773,7 @@
           const el = document.getElementById(mid); if (el && !el.classList.contains('hidden')) { fn(); break; }
         }
       });
-      window.addEventListener('popstate', showList); initPops(); initRowMenu(); initStockPill(); initPickDrag(); initBenchHeight(); setWorkspaceView('organ'); setFormulaWorkspaceTab('trials'); populateFormulaMaterialSelect(); initWeighSheetRowDrag(); initSubTrialDrag(); initInlineRename(); renderFormulaBench();
+      window.addEventListener('popstate', showList); initPops(); initRowMenu(); initStockPill(); initPickDrag(); initIngredientDrag(); initBenchHeight(); setWorkspaceView('organ'); setFormulaWorkspaceTab('trials'); populateFormulaMaterialSelect(); initWeighSheetRowDrag(); initSubTrialDrag(); initInlineRename(); renderFormulaBench();
       window.addEventListener('beforeunload', (e) => { if (sheetsWebAppUrl && (isPushingToSheet || syncDebounceTimer || syncRetryTimer)) { e.preventDefault(); e.returnValue = ''; } });
       window.addEventListener('online', retryPendingSyncWhenOnline);
       window.addEventListener('offline', () => { if (sheetsWebAppUrl && localDataDirty) updateSyncIndicators('local', 'Offline — local changes are saved and will sync when connectivity returns.'); });
