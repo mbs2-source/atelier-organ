@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.2)</title>
+  <title>Marlon’s Organ — private bench book (v6.3)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -137,9 +137,6 @@
     .search-box input { width: 100%; height: 36px; padding: 0 12px; font-size: 13px; background-color: var(--alabaster); border: 1px solid var(--hairline); border-radius: 3px; }
     .v11-filter-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-shrink: 0; }
     .v11-filter-toggles .btn-outline { height: 36px; padding: 0 11px; border-radius: 3px; font-size: 12px; }
-    .v11-clear-filters-btn { height: 36px; padding: 0 10px; border-radius: 3px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; background-color: var(--amberlight); color: var(--amberlab); border: 1px solid var(--inst-amber-border); cursor: pointer; white-space: nowrap; }
-    .v11-clear-filters-btn:hover { background-color: var(--amberlab); color: #FFFFFF; }
-    body.dark-studio .v11-clear-filters-btn:hover { color: #0E131C; }
     .filter-selects { flex: 1 0 100%; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 10px; border-top: 1px solid var(--hairline); }
     @media (min-width: 640px) { .filter-selects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .filter-selects { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
@@ -601,7 +598,6 @@
     .filter-row .select-field, .filter-row .btn-outline, .filter-row .btn-amber { height: 36px; padding-top: 0; padding-bottom: 0; }
     .scope-switch button { padding: 7px 12px; font-family: var(--font-sans); }
     .search-box { flex: 1 1 200px; min-width: 160px; }
-    #inventory-count { font-size: 11px; color: var(--slateink); }
     .filter-selects { margin-top: 10px; } .filter-selects .btn-outline { height: 34px; justify-content: center; padding: 0 10px; }
     .mat-tabs { display: flex; border-bottom: 1px solid var(--hairline); padding: 0 8px; background: var(--surface); }
     .mat-tabs button { padding: 11px 16px; background: none; border: none; border-bottom: 2px solid transparent; font-size: 13.5px; font-weight: 500; color: var(--slateink); cursor: pointer; }
@@ -669,14 +665,13 @@
     .fill-bar { display: inline-block; flex-shrink: 0; width: 34px; height: 10px; border: 1px solid var(--slateink); border-radius: 5px; overflow: hidden; vertical-align: middle; } .fill-bar i { display: block; height: 100%; }
     .fill-bar.green i { background: #2E7D32; } .fill-bar.yellow i { background: #EAB308; } .fill-bar.red i { background: #DC2626; } .fill-bar.red { border-color: #DC2626; } .fill-bar.none { background: #9CA3AF; border-color: #9CA3AF; opacity: 0.55; }
     body.dark-studio .fill-bar.green i { background: #34D399; } body.dark-studio .fill-bar.yellow i { background: #FACC15; } body.dark-studio .fill-bar.red i { background: #F87171; } body.dark-studio .fill-bar.red { border-color: #F87171; } body.dark-studio .fill-bar.none { background: #64748B; border-color: #64748B; }
-    #organ-side { min-width: 0; } .row-break { display: none; }
+    #organ-side { min-width: 0; }
     :is(#organ-side, #trial-materials) .filter-wrap { width: 100%; max-width: none; margin: 0; padding: 0; } :is(#organ-side, #trial-materials) .filter-card { margin: 0 0 8px; padding: 8px; }
-    :is(#organ-side, #trial-materials) .filter-row { gap: 6px; } :is(#organ-side, #trial-materials) .row-break { display: block; flex: 0 0 100%; height: 0; } :is(#organ-side, #trial-materials) .filter-wrap:not(.filtered) .row-break, :is(#organ-side, #trial-materials) .filter-wrap:not(.filtered) #inventory-count { display: none; }
+    :is(#organ-side, #trial-materials) .filter-row { gap: 6px; }
     :is(#organ-side, #trial-materials) .scope-switch { flex-wrap: nowrap; flex-shrink: 0; } :is(#organ-side, #trial-materials) .scope-switch button { padding: 7px 9px; white-space: nowrap; }
     :is(#organ-side, #trial-materials) .search-box { flex: 1 1 0; min-width: 0; order: 0; } .search-group { display: flex; align-items: center; gap: 6px; flex: 1 1 205px; min-width: 0; }
-    :is(#organ-side, #trial-materials) #more-filters-btn { flex-shrink: 0; padding-left: 9px; padding-right: 9px; } :is(#organ-side, #trial-materials) #new-material-btn { flex-shrink: 0; width: 36px; padding: 0; justify-content: center; font-size: 17px; } :is(#organ-side, #trial-materials) #new-material-btn span { display: none; }
-    :is(#organ-side, #trial-materials) .filter-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    :is(#organ-side, #trial-materials) #inventory-count { order: 1; } :is(#organ-side, #trial-materials) #reset-filters-btn { order: 2; margin-left: auto; }
+    :is(#more-filters-btn, #accord-filters-btn) { flex: 0 0 78px; width: 78px; padding-left: 0; padding-right: 0; justify-content: center; white-space: nowrap; } :is(#organ-side, #trial-materials) #new-material-btn { flex-shrink: 0; width: 36px; padding: 0; justify-content: center; font-size: 17px; } :is(#organ-side, #trial-materials) #new-material-btn span { display: none; }
+    :is(#organ-side, #trial-materials) .filter-selects { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); align-content: start; } :is(#organ-side, #trial-materials) #accord-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (max-width: 420px) { :is(#organ-side, #trial-materials) #accord-filters { grid-template-columns: minmax(0, 1fr); } }
     @media (min-width: 961px) { .bench-layout { grid-template-columns: minmax(340px, 1fr) minmax(0, 2fr); } #organ-side { display: flex; flex-direction: column; max-height: calc(100vh - 124px); } :is(#organ-side, #trial-materials) .material-list { max-height: none; flex: 1 1 auto; min-height: 160px; } }
     @media (max-width: 960px) { body.show-item #organ-side { display: none; } }
     @media (max-width: 760px) { .fill-bar { width: 26px; } }
@@ -780,7 +775,7 @@
     input::placeholder, textarea::placeholder { color: var(--slateink); opacity: 0.85; }
     :is(button, input, select, textarea, summary, a, [tabindex]):focus-visible { outline: 2px solid #2B7DF7; outline-offset: 2px; } #edit-name:focus-visible, #formula-group-name:focus-visible { border-radius: 8px; } .input-field:focus, .select-field:focus, .textarea-field:focus, .search-box input:focus, .ws-search-inp:focus, .grow-text > textarea:focus { border-color: #2B7DF7 !important; }
     /* buttons */
-    .btn-amber, .btn-dark, .btn-outline, .btn-preset, .obs-btn, .verdict-btn, .shelf-pill, .shelf-dilute-btn, .accord-fam-pill, .accord-export-btn, .accord-scale-apply, .accord-add-ing-btn, .v11-clear-filters-btn, .due-chip, .mix-chip, .blotter-chip, .dil-badge, .family-badge, .code-badge, .verdict-pill, .due-pill, .formula-dil-pill, .viz-badge, .tab-badge, .ifra-ok, .ifra-warn, .ifra-near, .ifra-neutral, .v11-lon-badge, .v11-ac-pill, .ws-ac-intrial, .accord-tag-chip, .shelf-neat-carrier { border-radius: 999px; }
+    .btn-amber, .btn-dark, .btn-outline, .btn-preset, .obs-btn, .verdict-btn, .shelf-pill, .shelf-dilute-btn, .accord-fam-pill, .accord-export-btn, .accord-scale-apply, .accord-add-ing-btn, .due-chip, .mix-chip, .blotter-chip, .dil-badge, .family-badge, .code-badge, .verdict-pill, .due-pill, .formula-dil-pill, .viz-badge, .tab-badge, .ifra-ok, .ifra-warn, .ifra-near, .ifra-neutral, .v11-lon-badge, .v11-ac-pill, .ws-ac-intrial, .accord-tag-chip, .shelf-neat-carrier { border-radius: 999px; }
     .btn-amber, .btn-dark, .btn-preset.btn-dark, body.dark-studio .btn-amber, body.dark-studio .btn-dark { background: var(--blue); color: #FFFFFF; border-color: transparent; box-shadow: var(--blue-shadow); font-weight: 600; } :is(.btn-amber, .btn-dark):hover, body.dark-studio .btn-dark:hover { background: var(--blue); color: #FFFFFF; border-color: transparent; opacity: 1; filter: brightness(1.07); }
     .btn-dark { padding: 7px 14px; } .btn-amber { padding: 9px 17px; } .btn-outline { padding: 8px 15px; }
     #blind-mode-btn.active .status-dot { background: currentColor; } .blind-reveal-bar strong { color: var(--warn) !important; }
@@ -820,7 +815,14 @@
     #scope-materials { display: inline-flex; align-items: center; gap: 6px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
     .scope-state { padding: 1px 7px; border-radius: 999px; background: var(--note-bg); color: var(--note-ink); font-size: 10.5px; font-weight: 600; } .scope-switch .active .scope-state { background: var(--amberlight); color: var(--amberlab); }
     .mat-item.not-owned h4 { color: var(--slateink); font-weight: 500; } .mat-item.not-owned .fill-bar { opacity: 0.45; }
-    #new-accord-pop > summary { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 17px; } #accord-library-count { align-self: center; font-size: 11px; color: var(--slateink); }
+    #new-accord-pop > summary { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 17px; }
+    /* v6.3: nothing at the top moves between Materials and Accords */
+    #filter-panels:not(.hidden) { display: grid; } #filter-panels > * { grid-area: 1 / 1; min-width: 0; } body[data-list="accords"] #more-filters, body:not([data-list="accords"]) #accord-filters { visibility: hidden; }
+    .search-group .search-box { position: relative; container-type: inline-size; } .search-state { display: none; position: absolute; top: 0; bottom: 0; right: 5px; align-items: center; gap: 5px; font-size: 11px; color: var(--slateink); white-space: nowrap; pointer-events: none; } .search-box.filtered .search-state { display: flex; }
+    .search-clear { width: 26px; height: 26px; padding: 0; border: none; border-radius: 50%; background: var(--amberlight); color: var(--amberlab); font-size: 11px; cursor: pointer; pointer-events: auto; } .search-box.filtered input { padding-right: 112px; } @container (max-width: 230px) { .search-state .font-mono { display: none; } .search-box.filtered input { padding-right: 36px; } }
+    #organ-side .material-list > .mat-item, #tm-body > .mat-item { min-height: 43px; } @media (max-width: 760px) { #organ-side .material-list > .mat-item, #tm-body > .mat-item { min-height: 46px; } }
+    #accord-library-detail .editor-top .code-badge { box-sizing: border-box; width: 72px; height: 24px; padding: 4px 8px; line-height: 16px; } #accord-library-detail .accord-title { padding: 4.5px 0; line-height: 26px; } #accord-library-detail .accord-meta-line { margin-top: 6px; } #accord-page-note { padding: 0 !important; margin-top: 10px; border: none; text-align: center; }
+    @media (max-width: 760px) { #accord-library-detail :is(.accord-title, .accord-meta-line) { margin-right: -114px; } #accord-library-detail .accord-title { padding: 2px 0; font-size: 18px; } }
     .accord-title { margin: 0; font-size: 22px; font-weight: 600; } .accord-meta-line { margin-top: 8px; font-size: 12px; color: var(--slateink); }
     .accord-detail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--hairline); } .accord-detail-row:last-child { border-bottom: none; } .accord-detail-row > .field-label { flex: 0 0 140px; margin: 0; } .accord-detail-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .formula-trials-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
@@ -837,7 +839,6 @@
     .accord-drop { outline: 2.5px solid #2B7DF7; outline-offset: -2px; } body.trial-dragging #scope-accords:not(.accord-drop) { outline: 1.5px dashed #2B7DF7; outline-offset: -1px; }
     @keyframes just-added { from { background: var(--row-on); box-shadow: inset 0 0 0 2px #2B7DF7; } } .just-added { animation: just-added 2s ease-out; }
     #accord-peek.hidden, #trial-card.hidden { display: none; } .peek-back { display: block; width: 100%; padding: 13px 22px; text-align: left; font-size: 13px; font-weight: 600; color: var(--amberlab); background: none; border: none; border-bottom: 1px solid var(--hairline); cursor: pointer; } .peek-back:hover { background: var(--row-hover); }
-    #accord-page-note { padding-top: 14px !important; padding-bottom: 14px !important; } #accord-page-note .btn-outline { margin-left: 8px; }
     .tm-head { display: none; } #tm-fold-btn { display: none; }
     #trial-materials { display: flex; flex-direction: column; min-width: 0; } #tm-body { flex: 1 1 auto; min-height: 0; max-height: none; border: none; }
     #tm-open-btn { display: none; } #tm-body .mat-item { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -970,8 +971,8 @@
                 <button type="button" id="scope-accords" onclick="setOrganMode('accords')">Accords</button>
               </div>
               <div class="search-group accords-only">
-                <div class="search-box"><input id="accord-library-search" type="text" aria-label="Search accords" placeholder="Search" title="Search by accord, number, material, CAS or tag" oninput="setAccordLibrarySearch(this.value)" /></div>
-                <button type="button" id="accord-filters-btn" class="btn-outline" aria-expanded="false" aria-controls="accord-filters" onclick="toggleAccordFilters()">Filters</button>
+                <div class="search-box"><input id="accord-library-search" type="text" aria-label="Search accords" placeholder="Search" title="Search by accord, number, material, CAS or tag" oninput="setAccordLibrarySearch(this.value)" /><span class="search-state"><span id="accord-library-count" class="font-mono"></span><button type="button" id="accord-reset-btn" class="search-clear" aria-label="Clear search and filters" title="Clear search and filters" onclick="clearAccordFilters()">✕</button></span></div>
+                <button type="button" id="accord-filters-btn" class="btn-outline" aria-expanded="false" aria-controls="filter-panels" onclick="toggleMoreFilters()">Filters</button>
                 <details class="pop" id="new-accord-pop">
                   <summary class="btn-amber" aria-label="New accord" title="New accord">+</summary>
                   <div class="pop-panel">
@@ -981,15 +982,13 @@
                 </details>
               </div>
               <div class="search-group materials-only">
-              <div class="search-box"><input type="text" id="search-input" aria-label="Search" oninput="renderFilteredViews()" placeholder="Search" title="Search by name, number or CAS" /></div>
-              <button type="button" id="more-filters-btn" class="btn-outline" aria-expanded="false" aria-controls="more-filters" onclick="toggleMoreFilters()">Filters</button>
+              <div class="search-box"><input type="text" id="search-input" aria-label="Search" oninput="renderFilteredViews()" placeholder="Search" title="Search by name, number or CAS" /><span class="search-state"><span id="inventory-count" class="font-mono"></span><button type="button" id="reset-filters-btn" class="search-clear" aria-label="Clear search and filters" title="Clear search and filters" onclick="clearAllFilters()">✕</button></span></div>
+              <button type="button" id="more-filters-btn" class="btn-outline" aria-expanded="false" aria-controls="filter-panels" onclick="toggleMoreFilters()">Filters</button>
               <button type="button" id="new-material-btn" class="btn-amber" aria-label="New material" title="New material" onclick="createNewMaterial()">+</button>
               </div>
-              <span class="row-break materials-only"></span>
-              <button type="button" id="reset-filters-btn" class="v11-clear-filters-btn materials-only hidden" onclick="clearAllFilters()">✕ Clear</button>
-              <span id="inventory-count" class="font-mono materials-only"></span>
             </div>
-            <div id="accord-filters" class="filter-selects accords-only hidden">
+            <div id="filter-panels" class="hidden">
+            <div id="accord-filters" class="filter-selects">
               <select id="accord-family-filter" class="select-field" aria-label="Family" onchange="setAccordLibraryFamilyFilter(this.value)"></select>
               <select id="accord-note-filter" class="select-field" aria-label="Top, heart or base" onchange="accordNoteFilter = this.value; renderAccordLibraryList()">
                 <option value="ALL">Top/Heart/Base</option>
@@ -1007,9 +1006,8 @@
                 <option value="num">Order: by number</option>
                 <option value="name">Order: by name</option>
               </select>
-              <span id="accord-library-count" class="font-mono"></span>
             </div>
-            <div id="more-filters" class="filter-selects materials-only hidden">
+            <div id="more-filters" class="filter-selects">
               <select id="filter-family" class="select-field" aria-label="Family" onchange="handleFilterSelectChange(this, 'families')"></select>
               <select id="filter-pyramid" class="select-field" aria-label="Top, heart or base" onchange="renderFilteredViews()">
                 <option value="ALL">Top/Heart/Base</option>
@@ -1034,6 +1032,7 @@
               </select>
               <button type="button" id="toggle-needs-notes-btn" class="btn-outline" onclick="toggleNeedsNotesFilter()">Not smelled yet</button>
             </div>
+            </div>
           </div>
         </div>
         <div id="material-list" class="material-list materials-only"></div>
@@ -1043,7 +1042,7 @@
         <button type="button" class="back-btn" onclick="goBackToList()">‹ Accords</button>
         <div class="detail-card">
           <div id="accord-library-detail"></div>
-          <div id="accord-mat-slot" class="hidden"><div id="accord-page-note" class="editor-section hidden"></div></div>
+          <div id="accord-mat-slot" class="hidden"></div>
         </div>
       </div>
       <div id="detail-panel" class="detail-card materials-only">
@@ -1097,7 +1096,7 @@
             <button type="button" role="tab" id="mat-tab-details" aria-selected="false" aria-controls="mat-panel-details" onclick="setMaterialTab('details')">Details</button>
           </div>
           <div id="mat-panel-smell" role="tabpanel" aria-labelledby="mat-tab-smell">
-            <div class="editor-section"><div id="organ-sensory-slot"></div></div>
+            <div class="editor-section"><div id="organ-sensory-slot"></div><div id="accord-page-note" class="accords-only hidden"></div></div>
             <div class="editor-section">
               <div class="smell-head">
                 <h3 class="section-heading"><button type="button" id="strips-fold-btn" class="fold-btn" aria-expanded="true" aria-controls="strips-body" onclick="foldStrips(!stripsFolded, true)">Strip checks</button></h3>
@@ -3570,7 +3569,11 @@
       btn.addEventListener('contextmenu', e => e.preventDefault());
       btn.addEventListener('click', e => { if (held) { held = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
     }
-    function toggleAccordFilters() { const open = !document.getElementById('accord-filters').classList.toggle('hidden'); document.getElementById('accord-filters-btn').setAttribute('aria-expanded', open); }
+    function clearAccordFilters() {
+      accordLibrarySearch = ''; accordLibraryFamilyFilter = accordNoteFilter = 'ALL'; accordLibraryKindFilter = 'all';
+      ['accord-library-search', 'accord-family-filter', 'accord-note-filter', 'accord-library-kind-filter'].forEach((id, i) => { document.getElementById(id).value = ['', 'ALL', 'ALL', 'all'][i]; });
+      renderAccordLibraryList(); showToast('Cleared all filters');
+    }
     function accordKind(accord) { return /\bbase\b/i.test(accord?.name || '') ? 'base' : 'accord'; }
     function accordIngredientKey(ingredient) { if (ingredient.accordId) return 'ACCORD:' + ingredient.accordId; const cas = String(ingredient.cas || '').trim(); if (cas) return 'CAS:' + cas.toUpperCase(); return 'NAME:' + String(ingredient.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
     function normalizedMaterialName(value) { return String(value || '').toLowerCase().replace(/\b(essential oil|oil|absolute|resinoid)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' '); }
@@ -3669,9 +3672,9 @@
       if (workspaceView === 'formulas') renderTrialMaterials();
       const list = document.getElementById('accord-library-list'); if (!list) return;
      
-      const filtered = getFilteredAccords(), customCount = accordLibrary.filter(a => !a.isReference).length, count = document.getElementById('accord-library-count');
-      const nOn = (accordLibraryFamilyFilter !== 'ALL') + (accordLibraryKindFilter !== 'all') + (accordNoteFilter !== 'ALL'), fBtn = document.getElementById('accord-filters-btn'); fBtn.textContent = nOn ? `Filters (${nOn})` : 'Filters'; fBtn.classList.toggle('active', nOn > 0);
-      if (count) count.textContent = accordLibrary.length ? `${filtered.length} of ${accordLibrary.length} · ${customCount} custom` : 'Not loaded';
+      const filtered = getFilteredAccords(), count = document.getElementById('accord-library-count');
+      const nOn = (accordLibraryFamilyFilter !== 'ALL') + (accordLibraryKindFilter !== 'all') + (accordNoteFilter !== 'ALL'), fBtn = document.getElementById('accord-filters-btn'); fBtn.textContent = nOn ? `Filters (${nOn})` : 'Filters'; fBtn.classList.toggle('active', nOn > 0); document.getElementById('accord-library-search').parentElement.classList.toggle('filtered', nOn > 0 || Boolean(accordLibrarySearch.trim()));
+      if (count) count.textContent = accordLibrary.length ? `${filtered.length} of ${accordLibrary.length}` : '';
       if (!accordLibrary.length) {
         list.innerHTML = `<div class="accord-state-note" style="text-align:center; padding:18px 14px;"><div style="font-weight:600; color:var(--charcoal); margin-bottom:6px;">No accords loaded locally</div><p class="section-sub" style="margin:0 0 12px;">Accords live in your Google Sheet so this app stays fast and light.</p><div style="display:flex; flex-direction:column; gap:6px;"><button type="button" class="btn-amber" onclick="${sheetsWebAppUrl ? 'syncNow()' : 'openSyncModal()'}">${sheetsWebAppUrl ? '↻ Pull Accords from Google Sheet' : 'Connect Google Sheet'}</button><button type="button" class="btn-outline" onclick="createNewAccordFromScratch()">+ New Accord from Scratch</button><button type="button" class="btn-outline" onclick="openAccordCsvImportModal()">↑ Import Accord CSV</button></div></div>`;
         selectedAccordId = null; renderAccordLibraryDetail(); return;
@@ -4857,8 +4860,8 @@
       return `${mark}${from}${to ? '–' + to : ''} ${name}${one || name === 'min' || name === 'mo' ? '' : 's'}`;
     }
     function toggleMoreFilters() {
-      const open = document.getElementById('more-filters').classList.toggle('hidden') === false;
-      document.getElementById('more-filters-btn').setAttribute('aria-expanded', open);
+      const open = !document.getElementById('filter-panels').classList.toggle('hidden'); // open or closed for both lists
+      ['more-filters-btn', 'accord-filters-btn'].forEach(id => document.getElementById(id).setAttribute('aria-expanded', open));
     }
     function renderFilterButtons() {
       const on = ['filter-family', 'filter-pyramid', 'filter-tier', 'filter-dilution', 'filter-carrier', 'filter-stock'].filter(id => !['ALL', EDIT_LIST_SENTINEL].includes(document.getElementById(id).value)).map(id => document.getElementById(id).selectedOptions[0]?.textContent.trim()).concat(onlyNeedsNotes ? 'Not smelled yet' : []), n = on.length;
@@ -5174,8 +5177,7 @@
     function getFilteredMaterials(ignoreScope = false) {
       const q = document.getElementById('search-input').value.trim().toLowerCase(), fam = document.getElementById('filter-family').value, pyr = document.getElementById('filter-pyramid').value, tier = document.getElementById('filter-tier').value, dil = document.getElementById('filter-dilution').value, car = document.getElementById('filter-carrier').value, stk = showRestock ? 'ALL' : document.getElementById('filter-stock').value;
       const hasAny = Boolean(q || fam !== 'ALL' || pyr !== 'ALL' || tier !== 'ALL' || dil !== 'ALL' || car !== 'ALL' || stk !== 'ALL' || showRestock || onlyNeedsNotes);
-      document.getElementById('reset-filters-btn')?.classList.toggle('hidden', !hasAny);
-      document.getElementById('organ-filters-wrap').classList.toggle('filtered', hasAny);
+      document.getElementById('search-input').parentElement.classList.toggle('filtered', hasAny);
       const list = rawMaterials().filter(mat => {
         if (showRestock && !ignoreScope) { if (!restockIds.includes(mat.id)) return false; }
         else if (onlyInStock && !ignoreScope && stk === 'ALL' && !isOwnedMaterial(mat)) return false;
