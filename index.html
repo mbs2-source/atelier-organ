@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.3.1)</title>
+  <title>Marlon’s Organ — private bench book (v6.4)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -443,6 +443,7 @@
     .calc-sheet { background-color: #141923; color: #F8FAFC; border-radius: 4px; padding: 16px; font-family: var(--font-mono); }
     .lists-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; background-color: var(--alabaster); border: 1px solid var(--hairline); border-radius: 4px; }
     .lists-tab-btn { border: none; background: transparent; padding: 7px 6px; border-radius: 3px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--slateink); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 480px) { .lists-tabs .lists-tab-btn { padding-inline: 2px; font-size: 10px; letter-spacing: -0.02em; } }
     .lists-tab-btn:hover { color: var(--charcoal); background-color: var(--parchment); }
     .lists-tab-btn.active { background-color: var(--surface); color: var(--amberlab); font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
     .lists-add-bar { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
@@ -691,7 +692,7 @@
     /* v2.4 */
     .toast-msg button { margin-left: 12px; padding: 0; background: none; border: none; color: #E2A458; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; pointer-events: auto; }
     .mix-changed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 12px; font-size: 12.5px; background: var(--amberlight); border: 1px solid var(--hairline); border-radius: 4px; } .mix-changed > span { flex: 1 1 260px; } .mix-changed.hidden { display: none; }
-    .mix-weighed { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--slateink); } .mix-weighed input { width: 84px; text-align: right; }
+    .mix-weighed { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--slateink); } .mix-weighed input { width: 96px; text-align: right; padding-left: 6px; appearance: textfield; -moz-appearance: textfield; } .mix-weighed input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     #btn-recipe-undo:disabled { opacity: 0.4; cursor: default; }
     /* v2.5 */
     .accord-parts { margin-top: 12px; padding: 10px 12px; background: var(--amberlight); border: 1px solid var(--hairline); border-radius: 4px; } .accord-parts.hidden { display: none; }
@@ -852,7 +853,7 @@
     @media (pointer: coarse) { .for-mouse { display: none !important; } }
     @media (pointer: fine) { .ing-arrow, .for-touch { display: none !important; } .list-row[data-option] { cursor: grab; -webkit-user-select: none; user-select: none; } .list-row .ing-grip { display: inline-flex; width: 14px; font-size: 15px; opacity: 0.8; } .list-row:hover .ing-grip { color: var(--amberlab); opacity: 1; } .lists-rows-wrap { padding: 4px 2px; } .ing-list.editing .ing-edit { cursor: grab; -webkit-user-select: none; user-select: none; } .ing-list.editing .ing-edit:hover { background: var(--row-hover); } .ing-edit :is(input, select) { -webkit-user-select: text; user-select: text; } .ing-edit input { cursor: text; } .ing-edit :is(select, button) { cursor: pointer; } }
     :is(#trial-card, #accord-peek).drop-here { outline: 2.5px solid #2B7DF7; outline-offset: -2px; }
-    @container (min-width: 430px) and (max-width: 689px) { .ws-table { min-width: 0; } .ws-col-stock { width: 88px; } .ws-col-dose { width: 76px; } .ws-col-dil { width: 74px; } .ws-col-fin { width: 74px; } .ws-col-conc { width: 80px; } .ws-col-act { width: 72px; } .ws-table th { white-space: normal !important; line-height: 1.25; } .ws-table th.num, .ws-table td.num { padding-left: 4px; padding-right: 8px; } .ws-table td.ws-row-actions { padding-left: 0 !important; padding-right: 6px !important; } .ws-row-actions .btn-ghost { padding: 2px 3px; } .ws-weigh-inp { width: 100%; max-width: 66px; } .ws-dil-sel { max-width: 68px; } #formula-total-row td.num { white-space: nowrap; padding-left: 0; padding-right: 8px !important; font-size: 12px; } }
+    @container (min-width: 430px) and (max-width: 689px) { .ws-table { min-width: 0; } .ws-weigh-inp { padding-inline: 2px; font-size: 12px; } .ws-table td.num:has(.ws-weigh-inp) { padding-inline: 2px; } .ws-col-stock { width: 88px; } .ws-col-dose { width: 76px; } .ws-col-dil { width: 74px; } .ws-col-fin { width: 74px; } .ws-col-conc { width: 80px; } .ws-col-act { width: 72px; } .ws-table th { white-space: normal !important; line-height: 1.25; } .ws-table th.num, .ws-table td.num { padding-left: 4px; padding-right: 8px; } .ws-table td.ws-row-actions { padding-left: 0 !important; padding-right: 6px !important; } .ws-row-actions .btn-ghost { padding: 2px 3px; } .ws-weigh-inp { width: 100%; max-width: 66px; } .ws-dil-sel { max-width: 68px; } #formula-total-row td.num { white-space: nowrap; padding-left: 0; padding-right: 8px !important; font-size: 12px; } }
     @container (min-width: 600px) and (max-width: 689px) { .ws-table .ws-col-fin { display: table-column; } .ws-table tr > :nth-child(5) { display: table-cell; } .ws-table #formula-total-row > :nth-child(5) { display: table-cell; } }
     #tm-body .mat-item.in-trial h4::after { content: ' ✓'; color: var(--botanical); }
     .dock-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 18px; } .dock-head > .input-field { flex: 1 1 170px; max-width: 300px; min-width: 0; } .dock-actions { display: flex; gap: 6px; margin-left: auto; } .dock-head .trials-hint { display: none; }
@@ -1063,7 +1064,7 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
               <div style="flex:1; min-width:0;">
                 <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-                  <input type="text" id="edit-code" class="code-badge active input-field font-mono" style="width:72px; padding:4px 8px; border-radius:2px;" oninput="updateActiveField('code', this.value); document.getElementById('edit-code-badge').textContent = this.value || '#---';" title="Bottle code" />
+                  <input type="text" id="edit-code" class="code-badge active input-field font-mono" style="width:72px; padding:4px 8px; border-radius:2px;" oninput="updateActiveField('code', this.value); document.getElementById('edit-code-badge').textContent = this.value || '#---';" onblur="checkBottleCode(this.value)" title="Bottle code" />
                   <span id="edit-code-badge" class="hidden">#001</span>
                   <span id="blind-warning-pill" class="family-badge hidden">BLIND</span>
                 </div>
@@ -2827,14 +2828,20 @@
     /* =========================================================================
        2. GLOBAL STATE & CORE UTILITIES
     ========================================================================= */
+    // A list that is missing or damaged goes back to its defaults, and the others stay. The combined families from the first versions give way to today's.
+    function cleanLists(saved) {
+      const out = { ...saved };
+      Object.keys(DEFAULT_LISTS).forEach(k => {
+        const items = Array.isArray(saved[k]) ? [...new Set(saved[k].filter(v => typeof v === 'string' && v.trim()))] : [], kept = k === 'families' ? items.filter(f => !isOldFamily(f)) : items;
+        out[k] = !kept.length ? DEFAULT_LISTS[k].slice() : kept.length < items.length ? [...new Set([...kept, ...NEW_OLFACTORY_FAMILIES])] : kept;
+      });
+      return out;
+    }
+    function isOldFamily(name) { return LEGACY_COMBINED_FAMILIES.has(String(name || '').trim().toLowerCase()); }
     let customLists = (() => {
       try {
         const saved = JSON.parse(localStorage.getItem(LISTS_KEY));
-        if (saved && Array.isArray(saved.tiers) && Array.isArray(saved.dilutions) && Array.isArray(saved.carriers)) {
-          const hasCleanFamilies = Array.isArray(saved.families) && saved.families.length > 0 && !saved.families.some(f => LEGACY_COMBINED_FAMILIES.has(String(f || '').trim().toLowerCase()));
-          saved.families = hasCleanFamilies ? saved.families.slice() : NEW_OLFACTORY_FAMILIES.slice();
-          return saved;
-        }
+        if (isPlainObject(saved)) return cleanLists(saved);
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_LISTS));
     })();
@@ -2890,11 +2897,14 @@
       try { document.execCommand('copy'); showToast(`Copied ${text}`); } catch (e) { showToast('Could not copy', 'error'); }
       document.body.removeChild(ta);
     }
+    // Safari and iPhones only play sound that was allowed by a tap, so Start wakes the bell and the end of the timer uses it
+    let bellCtx = null;
+    function wakeBell() { try { const AudioCtx = window.AudioContext || window.webkitAudioContext; if (AudioCtx) bellCtx ||= new AudioCtx(); if (bellCtx && bellCtx.state !== 'running') bellCtx.resume(); } catch (e) {} }
     function playTimerChime() {
       if (!chimeEnabled) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
-        const ctx = new AudioCtx(), now = ctx.currentTime;
+        wakeBell(); if (!bellCtx) return;
+        const ctx = bellCtx, now = ctx.currentTime;
         [880, 1318.5].forEach((f, i) => {
           const osc = ctx.createOscillator(), gain = ctx.createGain();
           osc.type = 'sine'; osc.frequency.setValueAtTime(f, now + i * 0.16);
@@ -2927,7 +2937,7 @@
       const raw = String(fam || '').trim(), f = raw.toLowerCase(), n = String(matName || '').trim().toLowerCase();
       if (!f || f === '—' || f === '-') return (customLists?.families?.[0]) || 'Citrus';
       const exact = NEW_OLFACTORY_FAMILIES.find(x => x.toLowerCase() === f);
-      if (exact) return exact;
+      if (exact) return customLists?.families?.includes(raw) ? raw : exact;
       if (!forceMapUnknown && !LEGACY_COMBINED_FAMILIES.has(f)) return raw;
       if (f === 'citrus & aromatic') return /\b(lavender|lavandin|clary\s*sage|rosemary|thyme|artemisia|armoise|peppermint|spearmint|eucalyptus|juniper|cypress|basil)\b/i.test(n) ? 'Aromatic' : 'Citrus';
       if (f === 'green & spice') return /\b(eugenol|isoeugenol|clove|cinnamon|cinnam|nutmeg|pepper|cardamom|coriander|ginger|cumin|safraleine|safranal|anethole|thymol)\b/i.test(n) ? 'Spicy' : 'Green';
@@ -3103,6 +3113,8 @@
       const cur = String(mat.ifraLimit || '').trim(), isAuto = isAutoIfraLimitText(cur), isStaleCit = mat.cas === '106-22-9' && /\b13\.3\s*%/i.test(cur), isNoisyPct = /\d+\.\d{3,}\s*%/.test(cur);
       // A supplier's stricter figure stays
       const curCap = parseIfraCapPercent(cur); if (!forceUpdate && std?.official && curCap !== null && curCap <= std.cat4) return false;
+      // So does one you typed that only mentions IFRA 51, if it is stricter
+      const newCap = parseIfraCapPercent(g); if (!forceUpdate && !isStaleCit && curCap !== null && newCap !== null && curCap < newCap && !/Fraterworks|\(IFRA 51 Cat\. 4\)$|FCF Exempt|Verify cert/i.test(cur)) return false;
       if (isAuto || isStaleCit || isNoisyPct || forceUpdate) {
         mat.ifraLimit = cleanIfraLimitText(g);
         if (mat.id === selectedId) { const el = document.getElementById('edit-ifra-limit'); if (el) el.value = mat.ifraLimit; refreshIfraStatusPill(mat); }
@@ -3153,7 +3165,7 @@
     ========================================================================= */
     function saveCustomLists(syncNowFlag = true) {
       if (!Array.isArray(customLists.families) || !customLists.families.length) customLists.families = NEW_OLFACTORY_FAMILIES.slice();
-      try { localStorage.setItem(LISTS_KEY, JSON.stringify(customLists)); } catch (e) {}
+      try { localStorage.setItem(LISTS_KEY, JSON.stringify(customLists)); if (materials.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(materials)); } catch (e) {} // renaming or deleting an item also changes the materials that use it
       applyCustomListsToSelects(); markLocalDirty();
       if (syncNowFlag && sheetsWebAppUrl) {
         updateSyncIndicators('syncing', 'Saving list changes to Google Sheet...');
@@ -3218,10 +3230,20 @@
       showToast(`Moved "${moved}" ${delta < 0 ? 'up' : 'down'}`);
     }
     function onListGripKey(e, idx) { const dir = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!dir) return; e.preventDefault(); moveCustomListItem(activeListTab, idx, dir); (document.querySelector(`.list-row[data-option="${idx + dir}"] .ing-grip`) || document.querySelector(`.list-row[data-option="${idx}"] .ing-grip`))?.focus(); }
+    // The name as the list keeps it, or '' after saying what is wrong with it
+    function checkListName(category, typed, index = -1) {
+      let val = typed;
+      if (category === 'dilutions') {
+        const n = /^(\d+([.,]\d*)?|[.,]\d+)\s*%?$/.test(val) ? parseFloat(val.replace(',', '.')) : 0;
+        if (!(n > 0 && n <= 100)) { showToast('A dilution is a number between 0 and 100, like 5%', 'error'); return ''; }
+        val = `${n}%`;
+      }
+      if (category === 'families' && isOldFamily(val)) { showToast(`"${val}" was a family in the first versions, so the app would swap it for "${mapLegacyFamilyToNew(val, '')}". Use another name`, 'error'); return ''; }
+      if (customLists[category].some((v, i) => i !== index && v.toLowerCase() === val.toLowerCase())) { showToast(`"${val}" is already in the list`, 'error'); return ''; }
+      return val;
+    }
     function addCustomListItem(category) {
-      const inp = document.getElementById(`new-list-input-${category}`); let val = inp ? inp.value.trim() : ''; if (!val) return;
-      if (category === 'dilutions' && !val.endsWith('%')) val = val + '%';
-      if (customLists[category].includes(val)) return showToast(`"${val}" is already in the list`, 'error');
+      const inp = document.getElementById(`new-list-input-${category}`), typed = inp ? inp.value.trim() : '', val = typed && checkListName(category, typed); if (!val) return;
       customLists[category].push(val); inp.value = '';
       saveCustomLists(true); renderListsManager(); renderFilteredViews(); renderDetailEditor(); showToast(`Added "${val}"`);
     }
@@ -3230,9 +3252,8 @@
     function commitRenameListItem(category, index) {
       const inp = document.getElementById('rename-list-inp'); let nextVal = inp ? inp.value.trim() : '';
       const oldVal = customLists?.[category]?.[index]; if (!oldVal || !nextVal) return cancelRenameListItem();
-      if (category === 'dilutions' && !nextVal.endsWith('%')) nextVal = nextVal + '%';
       if (nextVal === oldVal) return cancelRenameListItem();
-      if (customLists[category].some((v, i) => i !== index && v === nextVal)) return showToast(`"${nextVal}" already exists`, 'error');
+      nextVal = checkListName(category, nextVal, index); if (!nextVal) return; if (nextVal === oldVal) return cancelRenameListItem();
       customLists[category][index] = nextVal; let count = 0;
       materials.forEach(m => {
         if (category === 'families' && m.family === oldVal) { m.family = nextVal; count++; }
@@ -3245,7 +3266,9 @@
     }
     function removeCustomListItem(category, index) {
       if (customLists[category].length <= 1) return showToast('Keep at least one item in the list', 'error');
-      const removed = customLists[category][index]; customLists[category].splice(index, 1); const fallback = customLists[category][0], field = { families: 'family', tiers: 'tier' }[category];
+      const removed = customLists[category][index], inUse = { dilutions: 'conc', carriers: 'solvent' }[category], bottles = inUse ? materials.reduce((n, m) => n + m.dilutions.filter(d => d[inUse] === removed).length, 0) : 0;
+      if (bottles) return showToast(`${bottles} bottle${bottles === 1 ? ' is' : 's are'} "${removed}", so it stays in the list`, 'error');
+      customLists[category].splice(index, 1); const fallback = customLists[category][0], field = { families: 'family', tiers: 'tier' }[category];
       const moved = field ? materials.filter(m => m[field] === removed) : []; moved.forEach(m => { m[field] = fallback; });
       const show = () => { editingListTarget = null; saveCustomLists(true); renderListsManager(); renderFilteredViews(); renderDetailEditor(); }; show();
       showToast(`Deleted "${removed}"${moved.length ? `. ${moved.length} material${moved.length === 1 ? '' : 's'} moved to "${fallback}"` : ''}`, 'info', { label: 'Undo', run: () => {
@@ -3326,7 +3349,7 @@
     function normalizeMaterial(m) {
       const mappedFam = mapLegacyFamilyToNew(m.family, m.name, false);
       const baseMat = { code: m.code || '#000', name: m.name || '', family: mappedFam, strength: Math.min(10, Math.max(1, Number(m.strength) || 5)) };
-      const rawB = m.bearings || null, needsHydration = !rawB || isNeutralBearings(rawB);
+      const rawB = m.bearings || null, needsHydration = !rawB || (isNeutralBearings(rawB) && m.bearingsSource !== 'personal' && !m.accordRecipe); // one you centred yourself stays centred
       const finalBearings = needsHydration ? getStockBearingsForMaterial(baseMat) : { ...getStockBearingsForMaterial(baseMat), ...rawB };
       const bearingsSource = needsHydration ? ((m.accordImported || m.bearingsSource === 'accord-estimate') ? 'accord-estimate' : 'stock') : (m.bearingsSource || 'personal');
       const out = {
@@ -3370,6 +3393,11 @@
       }));
     }
     function benchGramDecimals(val) { const abs = Math.abs(Number(val) || 0); if (abs === 0 || abs >= 0.1) return 3; return Math.min(6, Math.max(3, 2 - Math.floor(Math.log10(abs)))); }
+    // Two bottles have the same strength if they differ by less than rounding does. 0.05% and 0.01% are different bottles.
+    function sameStrength(a, b) { return Math.abs(a - b) <= Math.min(0.05, Math.max(a, b) * 0.005); }
+    // Parts keep two decimals, and small ones keep enough not to become 0
+    function roundParts(v) { const n = Math.max(0, Number(v) || 0); return Number(n >= 10 ? n.toFixed(2) : n.toPrecision(4)); }
+    function partsText(v) { const n = Number(v) || 0; return n >= 0.1 || n <= 0 ? n.toFixed(2) : String(Number(n.toPrecision(3))); }
     function roundBenchGrams(val) { const n = Number(val) || 0; if (!isFinite(n) || n <= 0) return 0; return Number(n.toFixed(benchGramDecimals(n))); }
     function formatBenchGrams(val) { const n = Number(val) || 0; if (!isFinite(n) || n === 0) return '0.000'; return n.toFixed(benchGramDecimals(n)); }
     // The separate Cuts box went away in v2.1. Its text moves to the end of the notes.
@@ -3482,14 +3510,14 @@
       const rawIngs = Array.isArray(record.ingredients) ? record.ingredients : [], totalFromRows = rawIngs.reduce((s, x) => s + Math.max(0, Number(x.parts) || 0), 0);
       const ingredients = rawIngs.map((ing, idx) => {
         const parts = Number.isFinite(Number(ing.parts)) ? Number(ing.parts) : 0, dil = parseAccordDilPct(ing.dilutionPct, 100);
-        const norm = Number.isFinite(Number(ing.normalizedParts)) && Number(ing.normalizedParts) > 0 ? Number(ing.normalizedParts) : (totalFromRows > 0 ? Number(((parts / totalFromRows) * 1000).toFixed(2)) : 0);
+        const norm = Number.isFinite(Number(ing.normalizedParts)) && Number(ing.normalizedParts) > 0 ? Number(ing.normalizedParts) : (totalFromRows > 0 ? roundParts(parts / totalFromRows * 1000) : 0);
         const famRaw = String(ing.family || '').trim(), famNorm = isSolventFamily(famRaw, ing.name) ? 'Solvent' : (famRaw ? mapLegacyFamilyToNew(famRaw, ing.name, false) : '');
         return { order: Number(ing.order) || idx + 1, name: String(ing.name || '').trim(), cas: String(ing.cas || '').trim(), family: famNorm, tier: normalizePyramidNote(ing.tier || ing.pyramidNote) || '', dilutionPct: dil, parts, normalizedParts: norm, ...(ing.accordId ? { accordId: String(ing.accordId) } : ing.materialId ? { materialId: String(ing.materialId) } : {}) };
       });
       const totalWeight = totalFromRows > 0 ? Number(totalFromRows.toFixed(2)) : (Number(record.totalWeight) || 0);
       const computedLoad = ingredients.length ? computeAccordAromaticLoad(ingredients) : null;
       const tags = Array.isArray(record.tags) ? record.tags.map(t => String(t || '').trim()).filter(Boolean) : [];
-      return { id: record.id || ('acc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)), name: String(record.name || 'Untitled Accord').trim(), tags, sourceFile: record.sourceFile || '', sourceFiles: Array.isArray(record.sourceFiles) ? record.sourceFiles.slice() : (record.sourceFile ? [record.sourceFile] : []), duplicateSourcesIdentical: record.duplicateSourcesIdentical === true, metadataText: record.metadataText || '', totalWeight, normalizedTotal: Number(record.normalizedTotal) || 1000, aromaticLoadPct: Number.isFinite(Number(record.aromaticLoadPct)) ? Number(record.aromaticLoadPct) : computedLoad, ingredients, isReference: record.isReference !== false, recordType: record.recordType || (record.isReference === false ? 'custom' : 'reference'), sourceAccordId: record.sourceAccordId || '', createdAt: record.createdAt || '', updatedAt: record.updatedAt || '', ...(Number.isInteger(record.num) && record.num > 0 ? { num: record.num } : {}) };
+      return { id: record.id || ('acc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)), name: String(record.name || 'Untitled Accord').trim(), tags, sourceFile: record.sourceFile || '', sourceFiles: Array.isArray(record.sourceFiles) ? record.sourceFiles.slice() : (record.sourceFile ? [record.sourceFile] : []), duplicateSourcesIdentical: record.duplicateSourcesIdentical === true, metadataText: record.metadataText || '', totalWeight, normalizedTotal: Number(record.normalizedTotal) || 1000, aromaticLoadPct: record.aromaticLoadPct !== null && Number.isFinite(Number(record.aromaticLoadPct)) ? Number(record.aromaticLoadPct) : computedLoad, ingredients, isReference: record.isReference !== false, recordType: record.recordType || (record.isReference === false ? 'custom' : 'reference'), sourceAccordId: record.sourceAccordId || '', createdAt: record.createdAt || '', updatedAt: record.updatedAt || '', ...(Number.isInteger(record.num) && record.num > 0 ? { num: record.num } : {}) };
     }
     /* ----- v5.2 ACCORD NUMBERS -----
        #A01, #A02… A number is saved with its accord and doesn't change when another one is deleted.
@@ -3696,7 +3724,7 @@
         const curTotal = accordEditDraft.ingredients.reduce((s, i) => s + Math.max(0, Number(i.parts) || 0), 0);
         if (curTotal <= 0) return showToast('Add positive ingredient parts before scaling', 'error');
         const factor = target / curTotal;
-        accordEditDraft.ingredients.forEach(i => { i.parts = Number((Math.max(0, Number(i.parts) || 0) * factor).toFixed(2)); });
+        accordEditDraft.ingredients.forEach(i => { i.parts = roundParts(i.parts * factor); });
         accordEditDraft.totalWeight = Number(target.toFixed(2));
         renderAccordLibraryDetail(); showToast(`Scaled editable accord to ${target} parts`); return;
       }
@@ -3704,7 +3732,7 @@
         const curTotal = accord.ingredients.reduce((s, i) => s + Math.max(0, Number(i.parts) || 0), 0);
         if (curTotal <= 0) return showToast('Add positive ingredient parts before scaling', 'error');
         const factor = target / curTotal;
-        accord.ingredients.forEach(i => { i.parts = Number((Math.max(0, Number(i.parts) || 0) * factor).toFixed(2)); i.normalizedParts = Number(((i.parts / target) * 1000).toFixed(2)); });
+        accord.ingredients.forEach(i => { i.parts = roundParts(i.parts * factor); i.normalizedParts = roundParts(i.parts / target * 1000); });
         accord.totalWeight = Number(target.toFixed(2)); accord.updatedAt = new Date().toISOString();
         saveAccordLibrary(); renderAccordLibraryDetail(); showToast(`Scaled & saved to ${target} parts`);
       } else { accordPreviewScaleMap[accord.id] = target; renderAccordLibraryDetail(); showToast(`Previewing scaled parts at ${target} (source protected)`); }
@@ -3734,11 +3762,11 @@
       accord.ingredients.forEach((ing, idx) => {
         const mat = findAccordIngredientMaterial(ing), tier = getAccordIngredientTier(ing, mat), dilVal = parseAccordDilPct(ing.dilutionPct, 100);
         const scaledParts = Math.max(0, Number(ing.parts) || 0) * scaleFactor, norm = rawTotal > 0 ? ((Math.max(0, Number(ing.parts) || 0) / rawTotal) * 1000) : 0;
-        lines.push([idx + 1, ingredientName(ing), ing.cas || '', ing.family || '', tier, dilVal, scaledParts.toFixed(2), norm.toFixed(2)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        lines.push([idx + 1, ingredientName(ing), ing.cas || '', ing.family || '', tier, dilVal, partsText(scaledParts), partsText(norm)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
       });
       lines.push(`"","Total","","","","","${total.toFixed(2)}","1000.00"`);
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = `${accord.name.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'Accord'}.csv`; a.click(); URL.revokeObjectURL(url); showToast(`Exported ${accord.name}.csv`);
+      a.href = url; a.download = `${accord.name.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'Accord'}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 20000); showToast(`Exported ${accord.name}.csv`);
     }
     function exportAccordPDF(accordId) {
       const isEditing = Boolean(accordEditDraft && accordEditDraft.id === accordId), accord = isEditing ? accordEditDraft : accordLibrary.find(a => a.id === accordId); if (!accord) return;
@@ -3771,7 +3799,7 @@
       const total = accordEditDraft.ingredients.reduce((s, i) => s + Math.max(0, Number(i.parts) || 0), 0), load = computeAccordAromaticLoad(accordEditDraft.ingredients);
       accordEditDraft.totalWeight = Number(total.toFixed(2)); accordEditDraft.aromaticLoadPct = load;
       accordEditDraft.ingredients.forEach((ing, idx) => {
-        const norm = total > 0 ? ((Math.max(0, Number(ing.parts) || 0) / total) * 1000) : 0; ing.normalizedParts = Number(norm.toFixed(2));
+        const norm = total > 0 ? ((Math.max(0, Number(ing.parts) || 0) / total) * 1000) : 0; ing.normalizedParts = roundParts(norm);
       });
       const sumParts = document.getElementById('accord-summary-parts'); if (sumParts) sumParts.textContent = `${total.toFixed(2)} parts`;
       const sumLoad = document.getElementById('accord-summary-load'); if (sumLoad) sumLoad.textContent = `Aromatic load ${load.toFixed(1)}%`;
@@ -3793,7 +3821,7 @@
         ${numbers}</div>`;
     }
     function accordIngRowHtml(ing, parts, perThousand, idx) {
-      const mat = findAccordIngredientMaterial(ing), solvent = isSolventFamily(ing.family, ing.name), tier = getAccordIngredientTier(ing, mat), dil = parseAccordDilPct(ing.dilutionPct, 100), tidy = v => v % 1 === 0 ? v.toFixed(0) : v.toFixed(2);
+      const mat = findAccordIngredientMaterial(ing), solvent = isSolventFamily(ing.family, ing.name), tier = getAccordIngredientTier(ing, mat), dil = parseAccordDilPct(ing.dilutionPct, 100), tidy = v => v % 1 === 0 ? v.toFixed(0) : partsText(v);
       const inner = nestedAccord(ing), amount = `<span class="ing-parts">${tidy(parts)}${perThousand === null ? '' : `<small>${tidy(perThousand)} in 1000</small>`}</span>`;
       if (inner) { const x = accordFacts(inner), name = escapeHtml(inner.name); return `<div class="mat-item ing-row ing-accord ${x.owned || accordBottles(libraryMaterial(inner.id)).length ? '' : 'not-owned'}" data-ing="${idx}" role="button" tabindex="0" title="Open the recipe of ${name}" onclick="openInnerAccord('${escapeHtml(inner.id)}')" onkeydown="if(event.key==='Enter')this.click()"><span class="mat-code">${accordNumber(inner)}</span>${accordBarHtml(inner)}<div class="ing-name"><h4 title="${name}">${name}${dil < 100 ? ` <span class="ing-dil">at ${Number(dil.toFixed(2))}%</span>` : ''}</h4><div class="ing-sub">Accord</div></div><span class="acc-tags">${accordCountHtml(x)}${x.note ? `<span class="v11-pyr-badge ${x.note.toLowerCase()}">${x.note}</span>` : ''}</span><span class="mat-nums"><span>${familyPillHtml(getAccordDominantFamily(inner))}</span>${amount}</span></div>`; }
       const sub = mat || solvent ? '' : `<div class="ing-sub">${ing.accordId ? 'This accord was deleted' : 'Not in your organ'}</div>`;
@@ -3952,7 +3980,7 @@
       }
       if (!ingredients.length) return null;
       const total = ingredients.reduce((s, i) => s + i.parts, 0);
-      ingredients.forEach(i => { i.normalizedParts = total > 0 ? Number(((i.parts / total) * 1000).toFixed(2)) : 0; });
+      ingredients.forEach(i => { i.normalizedParts = total > 0 ? roundParts(i.parts / total * 1000) : 0; });
       const load = computeAccordAromaticLoad(ingredients), accordName = String(overrideName || '').trim() || detectedName || cleanAccordNameFromFilename(fileName);
       return normalizeAccordRecord({ id: 'acc-csv-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name: accordName, tags: detectedTags, sourceFile: fileName || 'Pasted CSV', sourceFiles: [fileName || 'Pasted CSV'], metadataText: comments.join(' | '), totalWeight: Number(total.toFixed(2)), normalizedTotal: 1000, aromaticLoadPct: load, ingredients, isReference: false, recordType: 'custom', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
     }
@@ -4047,7 +4075,7 @@
       const name = String(accordEditDraft.name || '').trim(), cleanedIngs = (accordEditDraft.ingredients || []).filter(i => String(i.name || '').trim() !== '');
       if (!name || !cleanedIngs.length || cleanedIngs.some(i => !(Number(i.parts) > 0) || Number(i.dilutionPct) <= 0 || Number(i.dilutionPct) > 100)) return showToast('Check accord name and rows — every ingredient needs a name, positive parts, and Dil % between 0.01 and 100.', 'error');
       const total = cleanedIngs.reduce((s, i) => s + Number(i.parts || 0), 0);
-      cleanedIngs.forEach((i, idx) => { i.order = idx + 1; i.normalizedParts = total > 0 ? Number(((Number(i.parts) / total) * 1000).toFixed(2)) : 0; });
+      cleanedIngs.forEach((i, idx) => { i.order = idx + 1; i.normalizedParts = total > 0 ? roundParts(i.parts / total * 1000) : 0; });
       accordEditDraft.ingredients = cleanedIngs; accordEditDraft.totalWeight = Number(total.toFixed(2)); accordEditDraft.normalizedTotal = 1000; accordEditDraft.aromaticLoadPct = computeAccordAromaticLoad(cleanedIngs); accordEditDraft.name = name; accordEditDraft.updatedAt = new Date().toISOString();
       const id = accordEditDraft.id, idx = accordLibrary.findIndex(x => x.id === id), was = idx < 0 ? null : accordLibrary[idx], next = normalizeAccordRecord({ ...accordEditDraft, num: was?.num || accordEditDraft.num }), own = libraryMaterial(id), dirty = accordEditDirty();
       // A bottle whose recipe had unmatched materials stops following the accord, now that the accord is a different one
@@ -4084,7 +4112,7 @@
       const wanted = accordMembers(accordKey(f)).length > 1 ? formulaFullTitle(f) : f.groupName, taken = new Set(accordLibrary.map(a => a.name.toLowerCase())), now = new Date().toISOString();
       let name = wanted, n = 2; while (taken.has(name.toLowerCase())) name = `${wanted} ${n++}`;
       const accord = normalizeAccordRecord({ id: 'acc-trial-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name, isReference: false, recordType: 'custom', createdAt: now, updatedAt: now,
-        ingredients: [...rows.values()].map((r, i) => ({ order: i + 1, name: r.name, cas: r.m?.cas || '', family: r.m?.family || '', tier: r.m ? normalizePyramidNote(r.m.pyramidNote) || inferPyramidNote(r.m) : '', dilutionPct: r.pct, parts: Math.max(0.01, Number((r.g / total * 1000).toFixed(2))), ...(r.m ? { materialId: r.m.id } : {}) })) });
+        ingredients: [...rows.values()].map((r, i) => ({ order: i + 1, name: r.name, cas: r.m?.cas || '', family: r.m?.family || '', tier: r.m ? normalizePyramidNote(r.m.pyramidNote) || inferPyramidNote(r.m) : '', dilutionPct: r.pct, parts: roundParts(r.g / total * 1000), ...(r.m ? { materialId: r.m.id } : {}) })) });
       accordLibrary.unshift(accord); accordLibraryFamilyFilter = 'ALL'; accordLibraryKindFilter = 'all'; accordLibrarySearch = ''; showAllNotes(); selectedAccordId = accord.id; keepDirtyAccordEdit();
       saveAccordLibrary(); setOrganMode('accords'); renderAccordLibrary();
       const list = document.getElementById('tm-body'), row = list.querySelector(`[data-pick="${CSS.escape(accord.id)}"]`);
@@ -4698,7 +4726,7 @@
       menu.id = 'row-menu'; menu.className = 'pop-panel'; menu.setAttribute('role', 'menu');
       // The first action is always the delete. It sits at the bottom, in red.
       rowActions(row).forEach(([text, run], i) => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = i ? '' : 'danger'; btn.setAttribute('role', 'menuitem'); btn.textContent = text; btn.onclick = () => { closeRowMenu(); run(); }; menu.prepend(btn); });
-      document.body.append(menu); row.classList.add('row-menu-target');
+      document.body.append(menu); row.classList.add('row-menu-target'); menu.rowTop = row.getBoundingClientRect().top;
       menu.style.left = Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8)) + 'px'; menu.style.top = Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8)) + 'px'; menu.firstElementChild.focus({ preventScroll: true });
     }
     function initRowMenu() {
@@ -4720,7 +4748,33 @@
       // Letting go after a long press must not also open the row
       document.addEventListener('click', e => { if (pressOpenedAt && !e.target.closest('#row-menu')) { pressOpenedAt = 0; e.preventDefault(); e.stopPropagation(); } }, true);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('row-menu')) { e.stopPropagation(); closeRowMenu(); } });
-      window.addEventListener('scroll', () => { stop(); closeRowMenu(); }, true); window.addEventListener('resize', closeRowMenu);
+      // Only when the row really moved: a leftover scroll from just before must not close it
+      window.addEventListener('scroll', () => { stop(); const menu = document.getElementById('row-menu'), row = document.querySelector('.row-menu-target'); if (menu && (!row || Math.abs(row.getBoundingClientRect().top - menu.rowTop) > 2)) closeRowMenu(); }, true); window.addEventListener('resize', closeRowMenu);
+    }
+    /* ----- v6.4 KEEPING YOUR PLACE IN A TABLE -----
+       A finished field redraws its table. The field you go to next, or the button you press, would be gone by then, so this finds the new one in its place. */
+    function initFieldMemory() {
+      const FIELDS = 'input, select, textarea', keyOf = el => `${el.tagName}|${el.id || ['onchange', 'oninput', 'onclick'].map(a => el.getAttribute(a) || '').join('|')}|${el.getAttribute('aria-label') || ''}`;
+      const remember = el => { const key = keyOf(el), alike = [...document.querySelectorAll(el.tagName)].filter(x => keyOf(x) === key); return { el, key, n: alike.indexOf(el) }; };
+      const twin = spot => [...document.querySelectorAll(spot.el.tagName)].filter(x => keyOf(x) === spot.key)[spot.n];
+      const back = (spot, select) => { if (!spot.el.isConnected && document.activeElement === document.body) { const now = twin(spot); now?.focus({ preventScroll: true }); if (select && now?.matches('input')) now.select(); } };
+      const later = (spot, select) => setTimeout(() => { back(spot, select); setTimeout(() => back(spot, select)); });
+      document.addEventListener('keydown', e => {
+        const el = e.target; if (!el.matches?.(FIELDS) || e.isComposing) return;
+        if (e.key === 'Tab') {
+          const all = [...document.querySelectorAll(`${FIELDS}, button, a[href], summary, [tabindex]`)].filter(x => x === el || (x.tabIndex >= 0 && !x.disabled && x.getClientRects().length)), next = all[all.indexOf(el) + (e.shiftKey ? -1 : 1)];
+          if (next) later(remember(next), true);
+        } else if (['Enter', 'ArrowUp', 'ArrowDown'].includes(e.key) && el.matches('input, select')) later(remember(el), false);
+      }, true);
+      let pressed = null, at = null;
+      document.addEventListener('mousedown', e => {
+        const el = e.target.closest?.(`${FIELDS}, button`); pressed = null; at = e; if (!el || e.button || (!document.activeElement?.matches(FIELDS) && !el.matches(FIELDS))) return;
+        const spot = remember(el); if (el.matches('button')) pressed = spot; else later(spot, true);
+      }, true);
+      document.addEventListener('mouseup', e => {
+        const spot = pressed; pressed = null; if (!spot || spot.el.isConnected) return;
+        const now = twin(spot); if (now && !now.disabled && Math.hypot(e.clientX - at.clientX, e.clientY - at.clientY) < 6) setTimeout(() => now.click());
+      }, true);
     }
     function initPops() {
       document.addEventListener('click', e => {
@@ -4844,7 +4898,7 @@
       if (key === restockKey) {
         filtered.forEach((mat, i) => {
           const row = el.querySelectorAll('[data-mat-id]')[i]; row.classList.toggle('selected', mat.id === selectedId); row.querySelector('.fill-bar').outerHTML = fillBarHtml(mat);
-          shown(mat).forEach((d, k) => { const label = row.querySelectorAll('.restock-bottles label')[k], input = label.querySelector('input'); if (Number(input.value) !== leftText(d)) input.value = leftText(d); label.lastElementChild.textContent = ofText(d); });
+          shown(mat).forEach((d, k) => { const label = row.querySelectorAll('.restock-bottles label')[k], input = label.querySelector('input'); if (input !== document.activeElement && Number(input.value) !== leftText(d)) input.value = leftText(d); label.lastElementChild.textContent = ofText(d); });
         });
         return;
       }
@@ -5078,7 +5132,7 @@
       if (clearBtn) clearBtn.classList.toggle('hidden', activeEvapStage === 'active' || !mat?.stageBearings?.[activeEvapStage]);
     }
     function setEvaporationStage(stage) { activeEvapStage = stage; const mat = getActiveMaterial(); if (mat) { updateWheelAndReadouts(mat); renderPrecisionSliders(getEffectiveBearings(mat)); } }
-    function saveCurrentStageSnapshot() { const mat = getActiveMaterial(); if (!mat || activeEvapStage === 'active') return; if (!mat.stageBearings) mat.stageBearings = { top: null, heart: null, base: null }; mat.stageBearings[activeEvapStage] = { ...getEffectiveBearings(mat) }; saveData(); updateStageToolbarUI(mat); showToast(`Saved ${activeEvapStage.toUpperCase()} stage snapshot`); }
+    function saveCurrentStageSnapshot() { const mat = getActiveMaterial(); if (!mat || activeEvapStage === 'active') return; if (isMaterialMasked(mat)) return showToast('Reveal this material first', 'error'); if (!mat.stageBearings) mat.stageBearings = { top: null, heart: null, base: null }; mat.stageBearings[activeEvapStage] = { ...getEffectiveBearings(mat) }; saveData(); updateStageToolbarUI(mat); showToast(`Saved ${activeEvapStage.toUpperCase()} stage snapshot`); }
     function clearCurrentStageSnapshot() { const mat = getActiveMaterial(); if (!mat || activeEvapStage === 'active') return; rememberWheel([mat]); if (mat.stageBearings) mat.stageBearings[activeEvapStage] = null; saveData(); updateWheelAndReadouts(mat); renderPrecisionSliders(getEffectiveBearings(mat)); showToast(`Cleared ${activeEvapStage.toUpperCase()} snapshot`); }
     function toggleGhostBaseline() {
       const mat = getActiveMaterial(); if (!mat) return showToast('Choose a material first', 'error');
@@ -5128,7 +5182,7 @@
     function applyBearingPreset(presetKey) {
       const mat = getActiveMaterial(), preset = BEARING_PRESETS[presetKey]; if (!mat || !preset) return;
       rememberWheel([mat]);
-      if (isMaterialMasked(mat)) mat.blindBearings = { ...preset };
+      if (isMaterialMasked(mat)) { mat.blindBearings = { ...preset }; blindPlaced.add(mat.id); }
       else if (activeEvapStage !== 'active') { if (!mat.stageBearings) mat.stageBearings = { top: null, heart: null, base: null }; mat.stageBearings[activeEvapStage] = { ...preset }; }
       else { mat.bearings = { ...preset }; mat.bearingsSource = 'personal'; }
       saveData(); updateWheelAndReadouts(mat); renderPrecisionSliders(getEffectiveBearings(mat)); renderFilteredViews(); showToast('Preset applied');
@@ -5647,9 +5701,9 @@
       if (!customLists.dilutions.includes(concStr)) { customLists.dilutions.push(concStr); saveCustomLists(false); }
       const finalNote = (document.getElementById('make-dil-note')?.value?.trim() || '') || `${batchG}g from ${src.label}`;
       if (mat.accordRecipe && mat.stockStatus === 'Out of Stock') mat.stockStatus = 'In Stock';
-      mat.dilutions.push({ id: 'dil-' + Date.now(), conc: concStr, solvent: carrier, grams: Number(batchG.toFixed(3)), date: todayIsoDate(), note: finalNote });
+      mat.dilutions.push({ id: 'dil-' + Date.now(), conc: concStr, solvent: carrier, grams: Number(batchG.toFixed(4)), date: todayIsoDate(), note: finalNote });
       const shouldDeduct = src.isShelfBottle && Boolean(document.getElementById('make-dil-deduct')?.checked);
-      if (shouldDeduct && src.bottle) src.bottle.grams = Number(Math.max(0, (parseFloat(src.bottle.grams) || 0) - rawG).toFixed(2));
+      if (shouldDeduct && src.bottle) src.bottle.grams = Number(Math.max(0, (parseFloat(src.bottle.grams) || 0) - rawG).toFixed(4));
       const flipped = autoMarkInStockIfDiluted(mat, concStr);
       closeBottleDrawers(); saveData(); renderDetailEditor(); renderFilteredViews(); populateFormulaMaterialSelect();
       if (workspaceView === 'formulas') renderFormulaLinesAndKpis();
@@ -5792,7 +5846,7 @@
     }
     function updateDilutionGrams(matId, dilId, val) {
       const entry = materials.find(x => x.id === matId)?.dilutions.find(d => d.id === dilId); if (!entry) return;
-      const fresh = entry.date === todayIsoDate() && bottleFull(entry) === bottleGrams(entry); entry.grams = Math.max(0, parseFloat(val) || 0); if (fresh) entry.full = entry.grams; // still putting in the size of a new bottle
+      const fresh = entry.date === todayIsoDate() && bottleFull(entry) === bottleGrams(entry); entry.grams = Math.max(0, parseFloat(val) || 0); if (fresh) { if (entry.grams > 0) entry.full = entry.grams; else delete entry.full; } // still putting in the size of a new bottle
       saveData(); afterBottleEdit();
     }
     function removeDilutionFromMat(matId, dilId) {
@@ -5801,16 +5855,24 @@
       showToast(`Deleted the ${bottleName(gone)} bottle`, 'info', { label: 'Undo', run: () => { const now = materials.find(x => x.id === matId); if (!now || now.dilutions.some(d => d.id === dilId)) return; now.dilutions.splice(at, 0, gone); saveData(); renderDetailEditor(); afterBottleEdit(); } });
     }
     // The bottle a trial line was added from, while that bottle still exists at the line's strength
-    function lineBottle(l, mat) { return l.bottleId ? (mat?.dilutions || []).find(d => d.id === l.bottleId && Math.abs(parseConcNumber(d.conc) - (parseFloat(l.bottleConcPct) || 100)) < 0.05) || null : null; }
+    function lineBottle(l, mat) { return l.bottleId ? (mat?.dilutions || []).find(d => d.id === l.bottleId && sameStrength(parseConcNumber(d.conc), parseFloat(l.bottleConcPct) || 100)) || null : null; }
     function addBottleToTrial(bottleId, nearLineId = '', pos = 'after') { if (openPick) editingRecipe() ? addToRecipe(openPick, -1, bottleId) : addToTrial(openPick, nearLineId, pos, bottleId); }
     function stripCheckRowHtml(log, time, updateFn, removeFn) {
       return `<div class="strip-row"><span class="strip-time">${escapeHtml(time)}</span><span class="grow-text" data-value="${escapeHtml(log.text)}"><textarea rows="1" id="strip-${escapeHtml(log.id)}" aria-label="Strip check at ${escapeHtml(log.timestamp)}" placeholder="What do you smell?" class="input-field" oninput="this.parentNode.dataset.value = this.value; ${updateFn}('${escapeHtml(log.id)}', this.value)">${escapeHtml(log.text)}</textarea></span><button type="button" class="btn-ghost" aria-label="Remove strip check" onclick="${removeFn}('${escapeHtml(log.id)}')">✕</button></div>`;
     }
     function newTimedLog() { const now = new Date(); return { id: 'log-' + Date.now(), timestamp: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (' + now.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ')', text: '' }; }
     function renderTimedLogs(mat) { document.getElementById('timed-logs-container').innerHTML = timedLogRowsHtml(mat.timedLogs, 'updateTimedLogText', 'removeTimedLog'); }
+    // Two materials can't have the same number: labels would be mixed up, and the Google Sheet refuses to save them
+    function codeTaken(mat, code) { const c = String(code).trim().toUpperCase(); return mat.accordRecipe ? null : materials.find(m => m.id !== mat.id && !m.accordRecipe && String(m.code || '').trim().toUpperCase() === c); }
+    function checkBottleCode(typed) {
+      const mat = getActiveMaterial(); if (!mat || typed === mat.code) return;
+      const other = typed.trim() && codeTaken(mat, typed); if (other) showToast(`${other.code} is already ${isMaterialMasked(other) ? 'another material' : other.name || 'another material'}`, 'error');
+      renderDetailEditor();
+    }
     function updateActiveField(field, value) {
       const mat = getActiveMaterial(); if (!mat) return;
-      if (field === 'ifraLimit') value = cleanIfraLimitText(value);
+      if (field === 'code' && (!String(value).trim() || codeTaken(mat, value))) return; // a cleared number keeps the old one
+      if (field === 'ifraLimit') value = cleanIfraLimitText(value); else if (field === 'strength') value = Number(value) || 5;
       mat[field] = value;
       if (field === 'code') { document.getElementById('edit-code-badge').textContent = value || '#---'; document.getElementById('blind-code-repeat').textContent = value || ''; }
       if (field === 'strength') { document.getElementById('edit-strength-val').textContent = `${value} / 10`; updateWheelAndReadouts(mat); }
@@ -5825,7 +5887,7 @@
     function updateBearing(key, val, shouldSaveNow = true) {
       const mat = getActiveMaterial(); if (!mat) return;
       forgetWheel();
-      if (isMaterialMasked(mat)) { if (!mat.blindBearings) mat.blindBearings = { ...getEffectiveBearings(mat) }; mat.blindBearings[key] = val; }
+      if (isMaterialMasked(mat)) { if (!mat.blindBearings) mat.blindBearings = { ...getEffectiveBearings(mat) }; mat.blindBearings[key] = val; blindPlaced.add(mat.id); }
       else if (activeEvapStage !== 'active') { if (!mat.stageBearings) mat.stageBearings = { top: null, heart: null, base: null }; if (!mat.stageBearings[activeEvapStage]) mat.stageBearings[activeEvapStage] = { ...getEffectiveBearings(mat) }; mat.stageBearings[activeEvapStage][key] = val; }
       else { if (!mat.bearings) mat.bearings = { ...DEFAULT_BEARINGS }; mat.bearings[key] = val; mat.bearingsSource = 'personal'; }
       updateWheelAndReadouts(mat);
@@ -5836,7 +5898,7 @@
     function resetBearings() {
       const mat = getActiveMaterial(); if (!mat) return;
       rememberWheel([mat]);
-      if (isMaterialMasked(mat)) mat.blindBearings = { ...DEFAULT_BEARINGS };
+      if (isMaterialMasked(mat)) { mat.blindBearings = { ...DEFAULT_BEARINGS }; blindPlaced.add(mat.id); }
       else if (activeEvapStage !== 'active') { if (!mat.stageBearings) mat.stageBearings = { top: null, heart: null, base: null }; mat.stageBearings[activeEvapStage] = { ...DEFAULT_BEARINGS }; }
       else { mat.bearings = { ...DEFAULT_BEARINGS }; mat.bearingsSource = 'personal'; }
       saveData(); updateWheelAndReadouts(mat); renderPrecisionSliders(getEffectiveBearings(mat)); renderFilteredViews(); showToast('Centered');
@@ -5856,7 +5918,11 @@
     }
     function stampCurrentTimeNote() { const mat = getActiveMaterial(); if (!mat) return; foldStrips(false, true); const log = newTimedLog(); mat.timedLogs.unshift(log); saveData(); renderTimedLogs(mat); const box = document.getElementById('strip-' + log.id); box?.focus(); box?.closest('.strip-row').scrollIntoView({ block: 'nearest' }); }
     function updateTimedLogText(logId, text) { const e = getActiveMaterial()?.timedLogs.find(l => l.id === logId); if (e) { e.text = text; saveData(); } }
-    function removeTimedLog(logId) { const m = getActiveMaterial(); if (m) { m.timedLogs = m.timedLogs.filter(l => l.id !== logId); saveData(); renderTimedLogs(m); } }
+    function removeTimedLog(logId) {
+      const m = getActiveMaterial(), at = m ? m.timedLogs.findIndex(l => l.id === logId) : -1; if (at < 0) return;
+      const [log] = m.timedLogs.splice(at, 1), id = m.id; saveData(); renderTimedLogs(m);
+      showToast('Strip check removed', 'info', { label: 'Undo', run: () => { const x = materials.find(y => y.id === id); if (!x || x.timedLogs.some(l => l.id === logId)) return; x.timedLogs.splice(at, 0, log); saveData(); renderDetailEditor(); } });
+    }
     function getNextBottleCode() { const maxNum = materials.reduce((max, m) => { const match = String(m.code || '').match(/(\d+)/); return Math.max(max, match ? parseInt(match[1], 10) : 0); }, 0); return '#' + String(maxNum + 1).padStart(3, '0'); }
     function createNewMaterial() {
       const paddedCode = getNextBottleCode(), seqId = buildSequentialMaterialId(paddedCode, null);
@@ -5929,13 +5995,13 @@
       saveData(); renderDetailEditor(); renderFilteredViews(); syncMaterialNameUi(mat); showToast(`Selected ${item.name}`);
     }
     async function pickFraterworksItem(fwIdx) {
-      const item = fwAcMatches[fwIdx], mat = getActiveMaterial(); hideNameAutocomplete(); if (!item || !mat || !sheetsWebAppUrl) return;
+      const item = fwAcMatches[fwIdx]; let mat = getActiveMaterial(); hideNameAutocomplete(); if (!item || !mat || !sheetsWebAppUrl) return;
       mat.name = item.title || mat.name; syncMaterialNameUi(mat); renderDetailEditor(); syncMaterialNameUi(mat); showToast(`Fetching Fraterworks specs for "${item.title}"...`);
       try {
         const sep = sheetsWebAppUrl.includes('?') ? '&' : '?';
         const res = await fetch(`${sheetsWebAppUrl}${sep}action=fw_product&handle=${encodeURIComponent(item.handle)}`), data = await res.json();
         if (!data || data.status !== 'ok' || !data.product) throw new Error(data?.message || 'Extract failed');
-        const p = data.product;
+        const p = data.product; mat = materials.find(m => m.id === mat.id) || mat;
         if (p.title) mat.name = p.title; if (p.cas && isValidCas(p.cas)) mat.cas = p.cas; if (p.materialKind) mat.materialKind = p.materialKind; if (typeof p.isFcfOrRectified === 'boolean') mat.isFcfOrRectified = p.isFcfOrRectified;
         if (p.ifraText) { mat.ifraLimit = p.ifraText; if (mat.cas && typeof p.ifraCat4Limit === 'number') cacheDynamicIfraStandard(mat.cas, mat.name, p.ifraCat4Limit); } else applyIfraGuidanceToActive(mat, true);
         const mappedFam = mapLegacyFamilyToNew(p.odourFamily, mat.name, false); if (p.odourFamily && customLists.families.includes(mappedFam)) mat.family = mappedFam;
@@ -5946,14 +6012,14 @@
       } catch (err) { showToast(`Fraterworks fetch failed: ${err.message}`, 'error'); }
     }
     async function lookupCasForActive() {
-      const mat = getActiveMaterial(); if (!mat || !mat.name) return showToast('Enter a material name first', 'error');
+      let mat = getActiveMaterial(); if (!mat || !mat.name) return showToast('Enter a material name first', 'error');
       const btn = document.getElementById('btn-cas-lookup'); if (btn) { btn.disabled = true; btn.textContent = 'Looking up...'; }
       try {
         const low = mat.name.toLowerCase(), catHit = MATERIAL_CATALOG.find(c => c.name.toLowerCase() === low || low.includes(c.name.toLowerCase()));
         if (catHit && catHit.cas) { mat.cas = catHit.cas; mat.materialKind = catHit.kind || mat.materialKind; applyIfraGuidanceToActive(mat, true); saveData(); renderDetailEditor(); renderFilteredViews(); showToast(`Matched CAS ${mat.cas}`); return; }
         const clean = mat.name.replace(/\([^)]*\)/g, ' ').replace(/\b(oil|essential|resinoid|absolute|synthetic|natural|fcf)\b/gi, ' ').trim();
         const res = await fetch(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(clean)}/synonyms/JSON`);
-        if (res.ok) { const j = await res.json(); const cas = (j?.InformationList?.Information?.[0]?.Synonym || []).find(isValidCas); if (cas) { mat.cas = cas; applyIfraGuidanceToActive(mat, true); saveData(); renderDetailEditor(); renderFilteredViews(); showToast(`PubChem CAS: ${cas}`); return; } }
+        if (res.ok) { const j = await res.json(); const cas = (j?.InformationList?.Information?.[0]?.Synonym || []).find(isValidCas); if (cas) { mat = materials.find(m => m.id === mat.id) || mat; mat.cas = cas; applyIfraGuidanceToActive(mat, true); saveData(); renderDetailEditor(); renderFilteredViews(); showToast(`PubChem CAS: ${cas}`); return; } }
         showToast('No CAS found automatically — try Fraterworks ↗', 'error');
       } catch (e) { showToast(`CAS lookup error: ${e.message}`, 'error'); }
       finally { if (btn) { btn.disabled = false; btn.textContent = 'Lookup'; } }
@@ -6144,7 +6210,7 @@
     }
 
     function parseIfraCapPercent(str) {
-      if (!str) return null; const s = String(str).trim();
+      if (!str) return null; const s = String(str).trim().replace(/(\d),(?=\d)/g, '$1.'); // "0,5%" is a half percent
       if (/no\s*restriction|unrestricted|not\s*restricted|no\s*limit/i.test(s)) return 100;
       if (/prohibited|banned|not\s*permitted|0\s*%\s*[—\-]?\s*PROHIBITED/i.test(s)) return 0;
       const m = s.match(/(\d+(?:\.\d+)?)\s*%/); return m ? parseFloat(m[1]) : null;
@@ -6526,7 +6592,7 @@
     function getTrialBaseVialStrengthPct(f) {
       const lines = f?.lines || [], totalLoggedG = lines.reduce((s, l) => s + (parseFloat(l.grams) || 0), 0), totalNeatG = lines.reduce((s, l) => s + (parseFloat(l.grams) || 0) * ((parseFloat(l.bottleConcPct) || 100) / 100), 0);
       if (totalLoggedG <= 0 || totalNeatG <= 0) return 100;
-      return Number(((totalNeatG / totalLoggedG) * 100).toFixed(2));
+      const pct = totalNeatG / totalLoggedG * 100; return Number(pct >= 1 ? pct.toFixed(2) : pct.toPrecision(3));
     }
     function closeTrialDilDrawer() { trialDilDrawerOpen = false; document.getElementById('trial-dil-drawer')?.classList.add('hidden'); document.getElementById('btn-toggle-trial-dil')?.classList.remove('btn-dark'); }
     function toggleTrialDilDrawer() { if (trialDilDrawerOpen) { closeTrialDilDrawer(); return; } openTrialDilDrawer(null); }
@@ -6599,17 +6665,16 @@
     function updateTrialDilutionField(dilId, field, rawVal) {
       const f = getActiveFormula(); if (!f || !Array.isArray(f.dilutions)) return;
       const d = f.dilutions.find(x => x.id === dilId); if (!d) return;
-      if (field === 'targetPct') {
-        const v = parseFloat(rawVal); if (!isFinite(v) || v <= 0 || v >= (d.sourcePct || 100) + 0.0001) { renderTrialDilutions(f); return; }
-        d.targetPct = Number(v.toFixed(4)); const sp = d.sourcePct || 100; d.sourceGrams = Number(((d.batchGrams * d.targetPct) / sp).toFixed(6)); d.carrierGrams = Number(Math.max(0, d.batchGrams - d.sourceGrams).toFixed(6));
-      } else if (field === 'batchGrams') {
-        const v = parseFloat(rawVal); if (!isFinite(v) || v < 0) { renderTrialDilutions(f); return; } if (/^(v\d+|Base vial) \(/.test(d.sourceLabel) && v * d.targetPct / (d.sourcePct || 100) > dilutionSourceGrams(f, null) + 1e-6) { showToast('There isn’t enough of this sub trial to make that much', 'error'); renderTrialDilutions(f); return; }
-        d.batchGrams = Number(v.toFixed(4)); const sp = d.sourcePct || 100; d.sourceGrams = Number(((d.batchGrams * d.targetPct) / sp).toFixed(6)); d.carrierGrams = Number(Math.max(0, d.batchGrams - d.sourceGrams).toFixed(6));
+      if (field === 'targetPct' || field === 'batchGrams') {
+        const v = parseFloat(rawVal), sp = d.sourcePct || 100, pct = field === 'targetPct' ? v : d.targetPct, batch = field === 'batchGrams' ? v : d.batchGrams, need = batch * pct / sp;
+        if (!isFinite(v) || pct <= 0 || pct >= sp + 0.0001 || batch < 0) { renderTrialDilutions(f); return; }
+        if (need > d.sourceGrams + 1e-6 && /^(v\d+|Base vial) \(/.test(d.sourceLabel) && need > dilutionSourceGrams(f, null) + 1e-6) { showToast('There isn’t enough of this sub trial to make that', 'error'); renderTrialDilutions(f); return; }
+        d.targetPct = Number(pct.toFixed(4)); d.batchGrams = Number(batch.toFixed(4)); d.sourceGrams = Number((d.batchGrams * d.targetPct / sp).toFixed(6)); d.carrierGrams = Number(Math.max(0, d.batchGrams - d.sourceGrams).toFixed(6));
       } else if (field === 'solvent') d.solvent = String(rawVal || 'SDA 40B').trim();
       else if (field === 'note') d.note = String(rawVal || '').trim();
       saveFormulas(true); renderTrialDilutions(f); renderFormulaList();
     }
-    function removeTrialDilution(dilId) { const f = getActiveFormula(); if (!f || !Array.isArray(f.dilutions)) return; f.dilutions = f.dilutions.filter(d => d.id !== dilId); saveFormulas(true); renderTrialDilutions(f); renderFormulaList(); showToast('Removed trial dilution'); }
+    function removeTrialDilution(dilId) { removeFromTrial('dilutions', dilId, 'Removed trial dilution'); }
     function applyTrialDilutionStrength(pct) {
       const f = getActiveFormula(); if (!f || !isFinite(pct) || pct <= 0) return;
       f.finishedPct = Math.min(100, Math.max(0.1, Number(pct)));
@@ -6882,7 +6947,7 @@
         f.dilutions.forEach(d => { out.push([formatIfraPercent(d.targetPct) + '%', d.solvent, formatBenchGrams(d.batchGrams), formatBenchGrams(d.sourceGrams), formatBenchGrams(d.carrierGrams), d.date || '', d.note || ''].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')); });
       }
       const blob = new Blob([out.join('\n')], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = `${formulaFullTitle(f).replace(/[^\p{L}\p{N}]+/gu, '_')}.csv`; a.click(); URL.revokeObjectURL(url); showToast(`Exported ${formulaFullTitle(f)}`);
+      a.href = url; a.download = `${formulaFullTitle(f).replace(/[^\p{L}\p{N}]+/gu, '_')}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 20000); showToast(`Exported ${formulaFullTitle(f)}`);
     }
     function exportFormulaPDF() {
       const f = getActiveFormula(); if (!f) return;
@@ -6911,7 +6976,7 @@
       if (!mat) return '';
       const dils = (mat.dilutions || []).map(d => parseFloat(String(d.conc || '').replace('%', ''))).filter(n => !isNaN(n));
       if (!dils.length) return `No working bottle logged for ${mat.code}`;
-      if (dils.some(n => Math.abs(n - bottlePct) < 0.05 || (bottlePct === 100 && n >= 99))) return '';
+      if (dils.some(n => sameStrength(n, bottlePct) || (bottlePct === 100 && n >= 99))) return '';
       return `No ${bottlePct === 100 ? 'neat' : bottlePct + '%'} bottle logged for ${mat.code}`;
     }
 
@@ -6928,7 +6993,7 @@
     function closeRatioMatrixModal() { document.getElementById('ratio-matrix-modal').classList.add('hidden'); }
     function generateRatioMatrixTrials() {
       const aId = document.getElementById('ratio-mat-a').value, bId = document.getElementById('ratio-mat-b').value;
-      const vialG = parseFloat(document.getElementById('ratio-vial-grams').value) || 1, finPct = parseFloat(document.getElementById('ratio-finished-pct').value) || 10;
+      const vialG = parseFloat(document.getElementById('ratio-vial-grams').value), finPct = parseFloat(document.getElementById('ratio-finished-pct').value) || 10; if (!(vialG > 0)) return showToast('Enter grams > 0', 'error');
       if (!aId || !bId || aId === bId) return showToast('Select two distinct materials', 'error');
       const mA = materials.find(m => m.id === aId), mB = materials.find(m => m.id === bId); if (!mA || !mB) return;
       const concA = getPreferredBottleConcPct(mA), concB = getPreferredBottleConcPct(mB);
@@ -7170,7 +7235,7 @@
       if (audit.unchecked.length) { unEl.classList.remove('hidden'); unEl.innerHTML = `<strong>${audit.unchecked.length} of ${audit.totalMaterials} materials ${audit.unchecked.length === 1 ? 'has' : 'have'} no IFRA limit on file, so ${audit.unchecked.length === 1 ? 'it wasn’t' : 'they weren’t'} checked:</strong> ${escapeHtml(audit.unchecked.join(', '))}. Add the limit from your supplier’s IFRA certificate under Details.`; } else unEl.classList.add('hidden');
       document.getElementById('ifra-basis').textContent = [`Checked at ${formatIfraPercent(Number(realStrengthPct(f).toFixed(2)))}% strength against IFRA’s 51st Amendment.`, audit.naturals && 'Natural oils are broken down with IFRA’s typical figures, so your batch can differ.', audit.noLimit.length && `IFRA has no limit for ${audit.noLimit.join(', ')}.`, audit.estimated.length && `Estimated from a Category 4 supplier limit: ${audit.estimated.join(', ')}.`].filter(Boolean).join(' ');
       const small = audit.rows.filter(r => r.status === 'OK' && r.totalPct < r.limit * 0.1), shown = audit.rows.filter(r => !small.includes(r));
-      document.getElementById('ifra-tbody').innerHTML = audit.rows.length ? shown.map(r => `<tr class="${r.kind === 'group' ? 'v11-group-row' : ''}"><td><div style="font-weight:600;">${escapeHtml(r.name)}${r.kind === 'group' ? ' <span class="family-badge" style="font-size:9px;">GROUP</span>' : ''}</div><div class="font-mono" style="font-size:10px; color:var(--slateink);">${escapeHtml(r.cas)}</div></td><td style="font-size:11px; color:var(--slateink);">${escapeHtml(r.sources.map(s => `${s.label} (${formatIfraPercent(s.pct)}%)`).join(' + '))}</td><td class="font-mono" style="text-align:right; font-weight:600;">${formatIfraPercent(r.totalPct)}%</td><td class="font-mono" style="text-align:right;">${r.limit === 0 ? 'PROHIBITED' : (r.limit >= 100 ? 'None' : formatIfraPercent(r.limit) + '%')}</td><td style="text-align:center;"><span class="${r.status === 'OVER' ? 'ifra-warn' : r.status === 'NEAR' ? 'ifra-near' : 'ifra-ok'}">${r.status}</span></td></tr>`).join('') + (small.length ? `<tr><td colspan="5" style="font-size:11.5px; color:var(--slateink);">${small.length} more under a tenth of ${small.length === 1 ? 'its limit' : 'their limits'}: ${escapeHtml(small.map(r => r.name).join(', '))}</td></tr>` : '') : `<tr><td colspan="5" style="text-align:center; padding:16px; color:var(--slateink);">No restricted materials detected.</td></tr>`;
+      document.getElementById('ifra-tbody').innerHTML = audit.rows.length ? shown.map(r => `<tr class="${r.kind === 'group' ? 'v11-group-row' : ''}"><td><div style="font-weight:600;">${escapeHtml(r.name)}${r.kind === 'group' ? ' <span class="family-badge" style="font-size:9px;">GROUP</span>' : ''}</div><div class="font-mono" style="font-size:10px; color:var(--slateink);">${escapeHtml(r.cas)}</div></td><td style="font-size:11px; color:var(--slateink);">${escapeHtml(r.sources.map(s => `${s.label} (${s.pct > 0 && s.pct < 0.0005 ? '<0.001' : formatIfraPercent(s.pct)}%)`).join(' + '))}</td><td class="font-mono" style="text-align:right; font-weight:600;">${formatIfraPercent(r.totalPct)}%</td><td class="font-mono" style="text-align:right;">${r.limit === 0 ? 'PROHIBITED' : (r.limit >= 100 ? 'None' : formatIfraPercent(r.limit) + '%')}</td><td style="text-align:center;"><span class="${r.status === 'OVER' ? 'ifra-warn' : r.status === 'NEAR' ? 'ifra-near' : 'ifra-ok'}">${r.status}</span></td></tr>`).join('') + (small.length ? `<tr><td colspan="5" style="font-size:11.5px; color:var(--slateink);">${small.length} more under a tenth of ${small.length === 1 ? 'its limit' : 'their limits'}: ${escapeHtml(small.map(r => r.name).join(', '))}</td></tr>` : '') : `<tr><td colspan="5" style="text-align:center; padding:16px; color:var(--slateink);">No restricted materials detected.</td></tr>`;
     }
     function setIfraCategory(cat) { activeIfraCat = cat || 'cat4'; document.getElementById('ifra-limit-hdr').textContent = cat === 'cat2' ? 'Limit • Cat 2' : cat === 'cat5a' ? 'Limit • Cat 5A' : 'Limit • Cat 4'; renderFormulaList(); if (getActiveFormula()) renderFormulaLinesAndKpis(); }
     function autoCapIfraOverages() {
@@ -7250,7 +7315,12 @@
       saveFormulas(true); renderFormulaTimedLogs(f); renderReSmell(f); renderFormulaList(); document.getElementById('strip-' + log.id)?.focus();
     }
     function updateFormulaTimedLog(logId, text) { const log = getActiveFormula()?.timedLogs.find(l => l.id === logId); if (log) { log.text = text; saveFormulas(true); } }
-    function removeFormulaTimedLog(logId) { const f = getActiveFormula(); if (f) { f.timedLogs = f.timedLogs.filter(l => l.id !== logId); saveFormulas(true); renderFormulaTimedLogs(f); } }
+    function removeFormulaTimedLog(logId) { removeFromTrial('timedLogs', logId, 'Strip check removed'); }
+    function removeFromTrial(field, itemId, message) {
+      const f = getActiveFormula(), at = f ? f[field].findIndex(x => x.id === itemId) : -1; if (at < 0) return;
+      const [item] = f[field].splice(at, 1), id = f.id, show = () => { saveFormulas(true); renderFormulaBench(); }; show();
+      showToast(message, 'info', { label: 'Undo', run: () => { const x = formulas.find(y => y.id === id); if (!x || x[field].some(y => y.id === itemId)) return; x[field].splice(at, 0, item); show(); } });
+    }
 
     /* ----- Verdict ----- */
     function setVerdict(v) { const f = getActiveFormula(); if (!f) return; f.verdict = f.verdict === v ? '' : v; ensureFormulaVisibleInFilter(f); saveFormulas(true); renderVerdict(f); renderFormulaList(); if (f.verdict && !f.verdictNote) document.getElementById('formula-verdict-note').focus(); }
@@ -7273,7 +7343,7 @@
       const left = new Map();
       mixDraft = { formulaId: f.id, lines: lines.map(l => {
         const mat = materials.find(m => m.id === l.materialId), pct = parseFloat(l.bottleConcPct) || 100, grams = parseFloat(l.grams);
-        const fits = (mat?.dilutions || []).filter(d => Math.abs(parseConcNumber(d.conc) - pct) < 0.05).map(d => { if (!left.has(d.id)) left.set(d.id, parseFloat(d.grams) || 0); return d; }).sort((a, b) => left.get(b.id) - left.get(a.id));
+        const fits = (mat?.dilutions || []).filter(d => sameStrength(parseConcNumber(d.conc), pct)).map(d => { if (!left.has(d.id)) left.set(d.id, parseFloat(d.grams) || 0); return d; }).sort((a, b) => left.get(b.id) - left.get(a.id));
         const own = lineBottle(l, mat), pick = own && left.get(own.id) > 0 ? own : fits.find(d => left.get(d.id) > 0); if (pick) left.set(pick.id, left.get(pick.id) - grams);
         return { materialId: l.materialId, pct, grams, weighed: grams, roleNote: l.roleNote || '', bottles: fits.map(d => d.id), bottleId: pick?.id || '' };
       }) };
@@ -7314,9 +7384,9 @@
       showToast(`Mixed. Write ${code} on the vial. ${taken.length ? `Updated ${new Set(taken.map(p => p.bottle.id)).size} bottle(s)` : 'No bottles changed'}`, 'info', { label: 'OK', run: () => {} });
     }
     function undoMix(id) {
-      const f = getActiveFormula(), mix = f?.mixes.find(m => m.id === id); if (!mix) return;
+      const f = getActiveFormula(), mix = f?.mixes.find(m => m.id === id), fid = f?.id; if (!mix) return;
       openConfirmModal('Undo this mix?', `Remove ${mix.vial ? `${vialCode(mix)}, mixed ${shortDay(mix.date)},` : `the ${shortDay(mix.date)} mix`} and put its grams back in the bottles?${mix.vial ? ' Its code won’t be used again.' : ''}`, () => {
-        let missing = 0;
+        const f = formulas.find(x => x.id === fid), mix = f?.mixes.find(m => m.id === id); if (!mix) return; let missing = 0;
         mix.taken.forEach(t => { const d = materials.find(m => m.id === t.materialId)?.dilutions.find(x => x.id === t.bottleId); if (d) d.grams = Number(((parseFloat(d.grams) || 0) + t.grams).toFixed(4)); else missing++; });
         f.mixes = f.mixes.filter(m => m.id !== id); if (mix.taken.length) saveData(); saveFormulas(true); renderAfterBottleChange();
         showToast(missing ? `Mix removed. ${missing} bottle(s) no longer exist, so those grams were not put back` : 'Mix removed and grams put back');
@@ -7463,7 +7533,7 @@
       const total = [...amounts.values()].reduce((a, b) => a + b, 0); if (!total) return null;
       return { formulaId: f.id, accordId: f.accordId, label: accordLabel(f), parts: [...amounts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([materialId, g]) => ({ materialId, name: names.get(materialId) || '', share: Number((g / total).toFixed(6)) })) };
     }
-    function versionStrengthPct(f) { const lines = recipeLinesNow(f), total = lines.reduce((s, l) => s + l.grams, 0); return total ? Number((lines.reduce((s, l) => s + l.grams * l.pct / 100, 0) / total * 100).toFixed(1)) || 0.1 : 100; }
+    function versionStrengthPct(f) { const lines = recipeLinesNow(f), total = lines.reduce((s, l) => s + l.grams, 0); return total ? Number((lines.reduce((s, l) => s + l.grams * l.pct / 100, 0) / total * 100).toPrecision(3)) || 0.1 : 100; }
     function accordMaterialOf(f) { return materials.find(m => m.accordRecipe?.formulaId === f.id); }
     function accordSource(mat) { return mat?.accordRecipe && findVersion(mat.accordRecipe.formulaId); }
     function accordRecipeChanged(mat) {
@@ -7620,31 +7690,38 @@
       populateCompareSelect(); populateFormulaMaterialSelect(); renderFilteredViews(); renderDetailEditor();
       if (workspaceView === 'formulas') renderFormulaBench();
     }
+    // Materials you placed on the wheel while blind. Revealing one uses that wheel, but never an older one from an earlier session.
+    const blindPlaced = new Set();
     function toggleRevealActiveBlind() {
       const mat = getActiveMaterial(); if (!mat || !blindMode) return;
       if (revealedBlindIds.has(mat.id)) revealedBlindIds.delete(mat.id);
-      else { revealedBlindIds.add(mat.id); if (mat.blindBearings) { mat.bearings = { ...mat.blindBearings }; mat.bearingsSource = 'personal'; saveData(); } showGhostBaseline = true; const gb = document.getElementById('ghost-baseline-btn'); if (gb) { gb.textContent = 'Hide reference'; gb.classList.add('active-toggle'); } }
+      else { revealedBlindIds.add(mat.id); if (mat.blindBearings && blindPlaced.has(mat.id)) { rememberWheel([mat]); wheelUndo[0].was.blindBearings = null; mat.bearings = { ...mat.blindBearings }; mat.bearingsSource = 'personal'; mat.blindBearings = null; blindPlaced.delete(mat.id); saveData(); } showGhostBaseline = true; const gb = document.getElementById('ghost-baseline-btn'); if (gb) { gb.textContent = 'Hide reference'; gb.classList.add('active-toggle'); } }
       populateCompareSelect(); renderFilteredViews(); renderDetailEditor();
     }
     function setTimerPreset(sec, label) { pauseTimer(); timerSeconds = sec; timerInitialSeconds = sec; document.getElementById('timer-status-label').textContent = label; updateTimerDisplay(); }
     function toggleTimer() {
       if (timerRunning) return pauseTimer();
       if (timerSeconds <= 0) timerSeconds = timerInitialSeconds;
-      timerRunning = true; document.getElementById('timer-toggle-btn').textContent = 'Pause'; document.getElementById('timer-indicator').classList.add('live');
-      timerInterval = setInterval(() => { timerSeconds--; updateTimerDisplay(); if (timerSeconds <= 0) { pauseTimer(); playTimerChime(); document.getElementById('timer-status-label').textContent = 'Done. Get some fresh air.'; showToast('Timer done'); } }, 1000);
+      wakeBell(); timerEndsAt = Date.now() + timerSeconds * 1000; timerRunning = true; document.getElementById('timer-toggle-btn').textContent = 'Pause'; document.getElementById('timer-indicator').classList.add('live');
+      timerInterval = setInterval(tickTimer, 250);
+    }
+    // Goes by the clock, because a phone or a hidden tab stops counting
+    let timerEndsAt = 0;
+    function tickTimer() {
+      if (!timerRunning) return; timerSeconds = Math.max(0, Math.ceil((timerEndsAt - Date.now()) / 1000)); updateTimerDisplay(); if (timerSeconds <= 0) { pauseTimer(); playTimerChime(); document.getElementById('timer-status-label').textContent = 'Done. Get some fresh air.'; showToast('Timer done'); }
     }
     function pauseTimer() { timerRunning = false; clearInterval(timerInterval); document.getElementById('timer-toggle-btn').textContent = 'Start'; document.getElementById('timer-indicator').classList.remove('live'); }
     function resetTimer() { pauseTimer(); timerSeconds = timerInitialSeconds; updateTimerDisplay(); }
     function updateTimerDisplay() { document.getElementById('timer-display').textContent = `${String(Math.floor(timerSeconds / 60)).padStart(2, '0')}:${String(timerSeconds % 60).padStart(2, '0')}`; }
     function exportJSON() {
       const blob = new Blob([JSON.stringify({ materials, formulas, customLists, accordLibrary, accordIngredientMappings }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `atelier-organ-backup-${todayIsoDate()}.json`; a.click(); URL.revokeObjectURL(url); showToast('Exported JSON backup');
+      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `atelier-organ-backup-${todayIsoDate()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 20000); showToast('Exported JSON backup');
     }
     function exportCSV() {
       const headers = ['Code', 'Name', 'Family', 'Pyramid Note', 'Tier', 'Stock Status', 'Strength', 'IFRA Cat 4', 'Longevity', 'CAS', 'Safety Notes', 'Working bottles', 'First Sniff', 'Heart', 'Drydown'];
       const rows = materials.map(m => [codeOf(m), m.name, m.family, m.pyramidNote, m.tier, m.stockStatus, m.strength, m.ifraLimit, m.longevity, m.cas, m.safetyNotes, (m.dilutions || []).map(d => `${d.conc} in ${d.solvent} (${d.grams || 0}g)`).join('; '), m.noteTop, m.noteHeart, m.noteBase].map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(','));
       const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = `atelier-organ-log-${todayIsoDate()}.csv`; a.click(); URL.revokeObjectURL(url); showToast('Exported CSV log');
+      a.href = url; a.download = `atelier-organ-log-${todayIsoDate()}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 20000); showToast('Exported CSV log');
     }
     function importJSON(event) {
       const file = event.target.files[0]; event.target.value = ''; if (!file) return;
@@ -7663,10 +7740,15 @@
       reader.readAsText(file);
     }
     function applyBackup(imp, mats) {
-      materials = mats.map(normalizeMaterial); wheelUndo = null;
-      if (Array.isArray(imp?.formulas)) { const codes = new Map(vialsOf(formulas).map(m => [m.id, m.vial])); rememberLastVial(formulas); formulas = organizeVersions(imp.formulas.map(normalizeFormula)); vialsOf(formulas).forEach(m => { if (!m.vial && codes.get(m.id)) m.vial = codes.get(m.id); }); numberVials(formulas); selectedFormulaId = formulas[0]?.id || null; trackRecipes(false); saveFormulas(false); }
-      if (imp?.customLists?.families?.length) customLists = { ...customLists, ...imp.customLists };
-      if (Array.isArray(imp?.accordLibrary)) { const nums = new Map(accordLibrary.map(a => [a.id, a.num])); accordLibrary = imp.accordLibrary.map(a => normalizeAccordRecord(a.num || !nums.get(a.id) ? a : { ...a, num: nums.get(a.id) })); saveAccordLibrary(); }
+      // Everything is read before anything is replaced
+      const listsWere = customLists; let newMats, newFormulas, newAccords;
+      try {
+        if (imp?.customLists?.families?.length) customLists = cleanLists({ ...customLists, ...imp.customLists });
+        newMats = mats.map(normalizeMaterial); newFormulas = Array.isArray(imp?.formulas) && imp.formulas.map(normalizeFormula); newAccords = Array.isArray(imp?.accordLibrary) && imp.accordLibrary.map(normalizeAccordRecord);
+      } catch (err) { customLists = listsWere; return showToast('Part of that file is damaged. Nothing was changed.', 'error'); }
+      materials = newMats; wheelUndo = null;
+      if (newFormulas) { const codes = new Map(vialsOf(formulas).map(m => [m.id, m.vial])); rememberLastVial(formulas); formulas = organizeVersions(newFormulas); vialsOf(formulas).forEach(m => { if (!m.vial && codes.get(m.id)) m.vial = codes.get(m.id); }); numberVials(formulas); selectedFormulaId = formulas[0]?.id || null; trackRecipes(false); saveFormulas(false); }
+      if (newAccords) { const nums = new Map(accordLibrary.map(a => [a.id, a.num])); accordLibrary = newAccords.map(a => a.num || !nums.get(a.id) ? a : { ...a, num: nums.get(a.id) }); saveAccordLibrary(); }
       if (imp?.accordIngredientMappings && typeof imp.accordIngredientMappings === 'object') { accordIngredientMappings = imp.accordIngredientMappings; saveAccordIngredientMappings(); }
       mergeDataValuesIntoLists(); applyCustomListsToSelects(); selectedId = materials[0]?.id || null;
       saveData(); populateCompareSelect(); populateFormulaMaterialSelect(); renderFilteredViews(); renderDetailEditor(); renderFormulaBench();
@@ -7713,16 +7795,16 @@
       window.addEventListener('resize', () => { if (accordIngAcRowIdx !== null) hideAccordIngAutocomplete(); hideFormulaMatSearchMenu(); });
       window.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
-        for (const [mid, fn] of [['confirm-modal', closeConfirmModal], ['accord-csv-import-modal', closeAccordCsvImportModal], ['accord-mapping-modal', closeAccordMappingModal], ['ratio-matrix-modal', closeRatioMatrixModal], ['lists-modal', closeListsModal], ['sync-modal', closeSyncModal]]) {
+        for (const [mid, fn] of [['confirm-modal', closeConfirmModal], ['accord-csv-import-modal', closeAccordCsvImportModal], ['accord-mapping-modal', closeAccordMappingModal], ['ratio-matrix-modal', closeRatioMatrixModal], ['lists-modal', closeListsModal], ['sync-modal', closeSyncModal], ['mix-recipe-modal', closeMixRecipe], ['mix-modal', closeMixModal], ['bottle-modal', closeBottleModal], ['compare-modal', closeCompareModal]]) {
           const el = document.getElementById(mid); if (el && !el.classList.contains('hidden')) { fn(); break; }
         }
       });
-      window.addEventListener('popstate', showList); initPops(); initRowMenu(); initStockPill(); initPickDrag(); initLineDrag(); initBenchHeight(); setWorkspaceView('organ'); setFormulaWorkspaceTab('trials'); populateFormulaMaterialSelect(); initWeighSheetRowDrag(); initSubTrialDrag(); initInlineRename(); renderFormulaBench();
+      window.addEventListener('popstate', showList); initPops(); initFieldMemory(); initRowMenu(); initStockPill(); initPickDrag(); initLineDrag(); initBenchHeight(); setWorkspaceView('organ'); setFormulaWorkspaceTab('trials'); populateFormulaMaterialSelect(); initWeighSheetRowDrag(); initSubTrialDrag(); initInlineRename(); renderFormulaBench();
       window.addEventListener('beforeunload', (e) => { if (sheetsWebAppUrl && (isPushingToSheet || syncDebounceTimer || syncRetryTimer)) { e.preventDefault(); e.returnValue = ''; } });
       window.addEventListener('online', retryPendingSyncWhenOnline);
       window.addEventListener('offline', () => { if (sheetsWebAppUrl && localDataDirty) updateSyncIndicators('local', 'Offline — local changes are saved and will sync when connectivity returns.'); });
       document.addEventListener('visibilitychange', syncWhenReturning); window.addEventListener('focus', syncWhenReturning);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderDueStrip(); refreshStripDays(); } });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickTimer(); renderDueStrip(); refreshStripDays(); } });
       if (sheetsWebAppUrl) await pushToGoogleSheet(true);
     }
     window.addEventListener('DOMContentLoaded', initApp);
