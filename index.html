@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v5.5)</title>
+  <title>Marlon’s Organ — private bench book (v5.6)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -864,6 +864,18 @@
     .blotter-inner .blotter-chip { gap: 6px; padding: 4px 6px 4px 11px; border: none; border-radius: 999px; box-shadow: none; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--fam, #64708C) 20%, transparent); color: color-mix(in srgb, var(--fam, #64708C) 45%, #111827); } .blotter-chip :is(.code, .name, .x) { color: inherit; font-family: var(--font-sans); } .blotter-chip .code { font-weight: 500; opacity: 0.85; } .blotter-chip .x { opacity: 0.7; }
     body.dark-studio .blotter-inner .blotter-chip { background: color-mix(in srgb, var(--fam, #A8B4D0) 28%, transparent); color: color-mix(in srgb, var(--fam, #A8B4D0) 40%, #FFFFFF); } .blotter-chip:hover { filter: brightness(0.96); } .due-chip { border-radius: 999px; padding: 3px 10px; }
     .list-gap { grid-column: 1 / -1; }
+    /* v5.6 the bottles of the open row */
+    #bottle-panel { flex-shrink: 0; margin: 2px 0 8px; padding: 4px 10px 10px 34px; container-type: inline-size; cursor: default; } #bottle-panel.on-page { margin: 0; padding: 10px 22px 14px; border-bottom: 1px solid var(--hairline); }
+    .bl-line { position: relative; display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 6px 8px 6px 10px; border-radius: 13px; font-size: 13px; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .bl-line:hover, .bl-line.open { background: var(--row-hover); } #tm-body .bl-line { cursor: grab; }
+    .bl-line strong { flex-shrink: 0; font-weight: 600; } .bl-line.in-trial strong::after { content: ' ✓'; color: var(--botanical); } .bl-info { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--slateink); } .bl-left { flex-shrink: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .bl-edit { flex-shrink: 0; padding: 4px 2px 4px 6px; border: none; background: none; font-size: 12px; font-weight: 600; color: var(--amberlab); cursor: pointer; } .bl-none { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 10px; font-size: 12.5px; color: var(--slateink); }
+    .bl-edit-box { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 2px 0 8px; padding: 12px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--glass-inner); } .bl-edit-box label { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 11.5px; color: var(--slateink); } .bl-edit-box :is(input, select) { width: 100%; min-width: 0; font-size: 13px; }
+    .bl-wide { grid-column: 1 / 3; } .bl-actions { grid-column: 3 / -1; display: flex; flex-wrap: wrap; align-items: center; align-self: end; justify-content: flex-end; gap: 6px; font-size: 11.5px; color: var(--slateink); } .bl-actions .btn-outline, .bl-foot .btn-outline { padding: 6px 12px; font-size: 12px; }
+    .bl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px 0 10px; } #stock-status-row { display: flex; align-items: center; gap: 7px; margin-left: auto; font-size: 12px; color: var(--slateink); } #stock-status-row.hidden { display: none; } #stock-status-row select { width: 132px; padding-top: 5px; padding-bottom: 5px; font-size: 12px; } #bottle-panel .shelf-drawer { margin: 10px 0 0; }
+    #bottle-changed { padding: 6px 10px; font-size: 12.5px; color: var(--slateink); } .ws-bottle-sub { margin-top: 2px; font-size: 11.5px; color: var(--slateink); }
+    @container (max-width: 520px) { .bl-edit-box { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bl-wide, .bl-actions { grid-column: 1 / -1; } }
+    @media (pointer: coarse) { .bl-edit-box :is(input, select), .bl-foot select { font-size: 16px; } .bl-line { min-height: 46px; } .bl-edit { padding: 10px 4px 10px 8px; } }
+    @media (max-width: 960px) { #tm-body #bottle-panel { padding-left: 14px; } }
     @media (min-width: 961px) {
       .bench-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; } #organ-side { height: calc(100vh - var(--bench-top, 90px) - 40px); max-height: none; }
       .formula-trials-panel { height: max(620px, calc(100vh - var(--bench-top, 90px) - 40px)); grid-template-rows: minmax(0, 1fr) auto; } :is(#trial-card, #accord-peek) { grid-column: 2; grid-row: 1 / 3; } #trial-materials { grid-column: 1; grid-row: 1; } #trials-dock { grid-column: 1; grid-row: 2; } main:has(#formula-bench-view:not(.hidden)) { padding-bottom: 20px; }
@@ -1035,7 +1047,7 @@
         <div id="empty-detail-state" style="padding:40px; text-align:center;">
           <div class="code-badge" style="display:inline-block; margin-bottom:10px;">#000</div>
           <h2 class="font-serif" style="margin:0 0 8px; font-size:24px;">Choose a bottle from the organ</h2>
-          <p class="section-sub" style="max-width:440px; margin:0 auto 16px;">Pick a material from the list to smell it, log its bottles or check its details.</p>
+          <p class="section-sub" style="max-width:440px; margin:0 auto 16px;">Pick a material from the list to see its bottles, smell it or check its details.</p>
           <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn-amber" onclick="createNewMaterial()">+ New material</button>
             <button type="button" class="btn-outline" onclick="openAccordLibraryFromOrgan()">Browse accords</button>
@@ -1075,9 +1087,9 @@
             </div>
 
           </div>
+          <div id="mat-bottle-slot"></div>
           <div class="mat-tabs" role="tablist" aria-label="Material">
             <button type="button" role="tab" id="mat-tab-smell" class="active" aria-selected="true" aria-controls="mat-panel-smell" onclick="setMaterialTab('smell')">Smell</button>
-            <button type="button" role="tab" id="mat-tab-bottles" aria-selected="false" aria-controls="mat-panel-bottles" onclick="setMaterialTab('bottles')">Bottles</button>
             <button type="button" role="tab" id="mat-tab-details" aria-selected="false" aria-controls="mat-panel-details" onclick="setMaterialTab('details')">Details</button>
           </div>
           <div id="mat-panel-smell" role="tabpanel" aria-labelledby="mat-tab-smell">
@@ -1107,109 +1119,6 @@
             </div>
           </div>
 
-          <div id="mat-panel-bottles" class="hidden" role="tabpanel" aria-labelledby="mat-tab-bottles">
-          <div class="editor-section">
-            <div class="shelf-header">
-              <div class="shelf-header-left">
-                <h3 class="section-heading">Bottles</h3>
-                <span id="dilution-summary" class="shelf-summary-pill"></span>
-              </div>
-              <div class="shelf-header-actions">
-                <button type="button" id="btn-toggle-log-bottle" class="btn-outline" style="padding:5px 10px;" onclick="toggleBottleDrawer('log')">+ Log bottle</button>
-                <button type="button" id="btn-toggle-make-dil" class="btn-preset" style="padding:6px 10px;" onclick="toggleBottleDrawer('make')">Make dilution</button>
-              </div>
-            </div>
-
-              <div id="stock-status-row" style="max-width:220px; margin-bottom:12px;">
-                <label class="field-label">Stock</label>
-                <select id="edit-stock-status" class="select-field" style="width:100%;" onchange="updateActiveField('stockStatus', this.value)">
-                  <option value="In Stock">In Stock</option>
-                  <option value="Low Stock">Low Stock (&lt; 3g)</option>
-                  <option value="Needs Dilution">Needs Dilution</option>
-                  <option value="Out of Stock">Out of Stock</option>
-                </select>
-              </div>
-            <div id="bottle-log-drawer" class="shelf-drawer hidden">
-              <div class="shelf-drawer-top">
-                <div class="shelf-pill-row" id="quick-dil-pills">
-                  <span class="font-mono" style="font-size:10px; color:var(--slateink); margin-right:4px;">Strength:</span>
-                  <button type="button" class="shelf-pill" data-qconc="100%" onclick="pickQuickDilConc('100%')">Neat</button>
-                  <button type="button" class="shelf-pill" data-qconc="20%" onclick="pickQuickDilConc('20%')">20%</button>
-                  <button type="button" class="shelf-pill" data-qconc="10%" onclick="pickQuickDilConc('10%')">10%</button>
-                  <button type="button" class="shelf-pill" data-qconc="5%" onclick="pickQuickDilConc('5%')">5%</button>
-                  <button type="button" class="shelf-pill" data-qconc="1%" onclick="pickQuickDilConc('1%')">1%</button>
-                  <button type="button" class="shelf-pill" data-qconc="0.1%" onclick="pickQuickDilConc('0.1%')">0.1%</button>
-                </div>
-                <button type="button" class="btn-ghost" style="padding:2px 6px;" title="Close" onclick="closeBottleDrawers()">✕</button>
-              </div>
-              <div class="shelf-log-row">
-                <select id="quick-dil-conc" class="select-field font-mono" onchange="handleQuickSelectChange(this, 'dilutions')"></select>
-                <select id="quick-dil-solvent" class="select-field font-mono" onchange="handleQuickSelectChange(this, 'carriers')"></select>
-                <span id="quick-dil-neat-badge" class="shelf-neat-carrier hidden" title="Undiluted material has no added carrier">No carrier</span>
-                <input type="number" id="quick-dil-grams" step="0.1" min="0" value="10" placeholder="Wt (g)" class="input-field font-mono" style="width:76px;" title="Bottle weight in grams" onkeydown="if(event.key==='Enter'){event.preventDefault(); addDilutionToActive();}" />
-                <input type="text" id="quick-dil-note" placeholder="Batch note (optional)…" class="input-field" style="flex:1; min-width:130px;" onkeydown="if(event.key==='Enter'){event.preventDefault(); addDilutionToActive();}" />
-                <button type="button" class="btn-amber" style="padding:6px 12px;" onclick="addDilutionToActive()">+ Log</button>
-              </div>
-            </div>
-
-            <div id="bottle-make-drawer" class="shelf-drawer is-make hidden">
-              <div class="shelf-drawer-top">
-                <span class="font-mono" style="font-size:10.5px; font-weight:700; color:var(--amberlab);">Make a dilution</span>
-                <button type="button" class="btn-ghost" style="padding:2px 6px;" title="Close" onclick="closeBottleDrawers()">✕</button>
-              </div>
-              <div class="shelf-make-grid">
-                <div style="grid-column: span 2; min-width:180px;">
-                  <label class="field-label">Start from</label>
-                  <select id="make-dil-source" class="select-field font-mono" style="width:100%;" onchange="onMakeDilSourceChange()"></select>
-                </div>
-                <div>
-                  <label class="field-label">Target %</label>
-                  <input type="number" id="make-dil-target-pct" value="10" step="0.1" min="0.01" max="99.9" class="input-field font-mono" style="width:100%;" oninput="recalculateInlineMakeDilution()" />
-                </div>
-                <div>
-                  <label class="field-label">Amount to make (g)</label>
-                  <input type="number" id="make-dil-batch-g" value="10" step="0.5" min="0.1" class="input-field font-mono" style="width:100%;" oninput="recalculateInlineMakeDilution()" />
-                </div>
-                <div>
-                  <label class="field-label">Carrier</label>
-                  <select id="make-dil-carrier" class="select-field font-mono" style="width:100%;" onchange="recalculateInlineMakeDilution()"></select>
-                </div>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-                <div class="shelf-pill-row" id="make-dil-target-pills">
-                  <span class="font-mono" style="font-size:10px; color:var(--slateink); margin-right:2px;">Target:</span>
-                  <button type="button" class="shelf-pill" data-mtgt="20" onclick="setMakeDilTarget(20)">20%</button>
-                  <button type="button" class="shelf-pill" data-mtgt="10" onclick="setMakeDilTarget(10)">10%</button>
-                  <button type="button" class="shelf-pill" data-mtgt="5" onclick="setMakeDilTarget(5)">5%</button>
-                  <button type="button" class="shelf-pill" data-mtgt="1" onclick="setMakeDilTarget(1)">1%</button>
-                  <button type="button" class="shelf-pill" data-mtgt="0.1" onclick="setMakeDilTarget(0.1)">0.1%</button>
-                </div>
-                <div class="shelf-pill-row">
-                  <span class="font-mono" style="font-size:10px; color:var(--slateink); margin-right:2px;">Amount:</span>
-                  <button type="button" class="shelf-pill" onclick="setMakeDilBatch(5)">5g</button>
-                  <button type="button" class="shelf-pill" onclick="setMakeDilBatch(10)">10g</button>
-                  <button type="button" class="shelf-pill" onclick="setMakeDilBatch(15)">15g</button>
-                  <button type="button" class="shelf-pill" onclick="setMakeDilBatch(30)">30g</button>
-                </div>
-              </div>
-              <div id="make-dil-readout" class="shelf-recipe-strip"></div>
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-                <label id="make-dil-deduct-wrap" class="shelf-deduct-label hidden">
-                  <input type="checkbox" id="make-dil-deduct" checked onchange="recalculateInlineMakeDilution()" />
-                  <span id="make-dil-deduct-label">Deduct from source bottle</span>
-                </label>
-                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-left:auto; flex:1; justify-content:flex-end;">
-                  <input type="text" id="make-dil-note" class="input-field" style="flex:1; min-width:140px; max-width:240px;" placeholder="Batch note (optional)…" onkeydown="if(event.key==='Enter'){event.preventDefault(); commitInlineMakeDilution();}" />
-                  <button type="button" class="btn-outline" style="padding:5px 10px;" onclick="closeBottleDrawers()">Cancel</button>
-                  <button type="button" id="btn-commit-make-dil" class="btn-amber" style="padding:6px 12px;" onclick="commitInlineMakeDilution()">Log Diluted Bottle</button>
-                </div>
-              </div>
-            </div>
-
-            <div id="active-dilutions-list"></div>
-          </div>
-
-          </div>
           <div id="mat-panel-details" class="hidden" role="tabpanel" aria-labelledby="mat-tab-details">
             <div class="editor-section">
             <div id="editor-meta-grid" class="editor-meta-grid" style="margin-top:0; padding-top:0; border-top:none; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));">
@@ -1807,6 +1716,104 @@
       </div>
     </div>
   </div>
+  <!-- v5.6: moves to under the selected row in the list (renderBottlePanel) -->
+  <div id="bottle-park" class="hidden">
+    <div id="bottle-panel">
+      <div id="bottle-changed" class="hidden"></div>
+      <div id="active-dilutions-list"></div>
+      <div class="bl-foot">
+        <button type="button" id="btn-toggle-log-bottle" class="btn-outline" onclick="toggleBottleDrawer('log')">+ Add bottle</button>
+        <button type="button" id="btn-toggle-make-dil" class="btn-outline" onclick="toggleBottleDrawer('make')">Make dilution</button>
+        <span id="dilution-summary" class="shelf-summary-pill"></span>
+        <label id="stock-status-row">Stock
+          <select id="edit-stock-status" class="select-field" onchange="updateBottleStock(this.value)">
+            <option value="In Stock">In Stock</option>
+            <option value="Low Stock">Low Stock (&lt; 3g)</option>
+            <option value="Needs Dilution">Needs Dilution</option>
+            <option value="Out of Stock">Out of Stock</option>
+          </select>
+        </label>
+      </div>
+            <div id="bottle-log-drawer" class="shelf-drawer hidden">
+              <div class="shelf-drawer-top">
+                <div class="shelf-pill-row" id="quick-dil-pills">
+                  <span class="font-mono" style="font-size:10px; color:var(--slateink); margin-right:4px;">Strength:</span>
+                  <button type="button" class="shelf-pill" data-qconc="100%" onclick="pickQuickDilConc('100%')">Neat</button>
+                  <button type="button" class="shelf-pill" data-qconc="20%" onclick="pickQuickDilConc('20%')">20%</button>
+                  <button type="button" class="shelf-pill" data-qconc="10%" onclick="pickQuickDilConc('10%')">10%</button>
+                  <button type="button" class="shelf-pill" data-qconc="5%" onclick="pickQuickDilConc('5%')">5%</button>
+                  <button type="button" class="shelf-pill" data-qconc="1%" onclick="pickQuickDilConc('1%')">1%</button>
+                  <button type="button" class="shelf-pill" data-qconc="0.1%" onclick="pickQuickDilConc('0.1%')">0.1%</button>
+                </div>
+                <button type="button" class="btn-ghost" style="padding:2px 6px;" title="Close" onclick="closeBottleDrawers()">✕</button>
+              </div>
+              <div class="shelf-log-row">
+                <select id="quick-dil-conc" class="select-field font-mono" onchange="handleQuickSelectChange(this, 'dilutions')"></select>
+                <select id="quick-dil-solvent" class="select-field font-mono" onchange="handleQuickSelectChange(this, 'carriers')"></select>
+                <span id="quick-dil-neat-badge" class="shelf-neat-carrier hidden" title="Undiluted material has no added carrier">No carrier</span>
+                <input type="number" id="quick-dil-grams" step="0.1" min="0" value="10" placeholder="Wt (g)" class="input-field font-mono" style="width:76px;" title="Bottle weight in grams" onkeydown="if(event.key==='Enter'){event.preventDefault(); addDilutionToActive();}" />
+                <input type="text" id="quick-dil-note" placeholder="Batch note (optional)…" class="input-field" style="flex:1; min-width:130px;" onkeydown="if(event.key==='Enter'){event.preventDefault(); addDilutionToActive();}" />
+                <button type="button" class="btn-amber" style="padding:6px 12px;" onclick="addDilutionToActive()">+ Log</button>
+              </div>
+            </div>
+
+            <div id="bottle-make-drawer" class="shelf-drawer is-make hidden">
+              <div class="shelf-drawer-top">
+                <span class="font-mono" style="font-size:10.5px; font-weight:700; color:var(--amberlab);">Make a dilution</span>
+                <button type="button" class="btn-ghost" style="padding:2px 6px;" title="Close" onclick="closeBottleDrawers()">✕</button>
+              </div>
+              <div class="shelf-make-grid">
+                <div style="grid-column: span 2; min-width:180px;">
+                  <label class="field-label">Start from</label>
+                  <select id="make-dil-source" class="select-field font-mono" style="width:100%;" onchange="onMakeDilSourceChange()"></select>
+                </div>
+                <div>
+                  <label class="field-label">Target %</label>
+                  <input type="number" id="make-dil-target-pct" value="10" step="0.1" min="0.01" max="99.9" class="input-field font-mono" style="width:100%;" oninput="recalculateInlineMakeDilution()" />
+                </div>
+                <div>
+                  <label class="field-label">Amount to make (g)</label>
+                  <input type="number" id="make-dil-batch-g" value="10" step="0.5" min="0.1" class="input-field font-mono" style="width:100%;" oninput="recalculateInlineMakeDilution()" />
+                </div>
+                <div>
+                  <label class="field-label">Carrier</label>
+                  <select id="make-dil-carrier" class="select-field font-mono" style="width:100%;" onchange="recalculateInlineMakeDilution()"></select>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div class="shelf-pill-row" id="make-dil-target-pills">
+                  <span class="font-mono" style="font-size:10px; color:var(--slateink); margin-right:2px;">Target:</span>
+                  <button type="button" class="shelf-pill" data-mtgt="20" onclick="setMakeDilTarget(20)">20%</button>
+                  <button type="button" class="shelf-pill" data-mtgt="10" onclick="setMakeDilTarget(10)">10%</button>
+                  <button type="button" class="shelf-pill" data-mtgt="5" onclick="setMakeDilTarget(5)">5%</button>
+                  <button type="button" class="shelf-pill" data-mtgt="1" onclick="setMakeDilTarget(1)">1%</button>
+                  <button type="button" class="shelf-pill" data-mtgt="0.1" onclick="setMakeDilTarget(0.1)">0.1%</button>
+                </div>
+                <div class="shelf-pill-row">
+                  <span class="font-mono" style="font-size:10px; color:var(--slateink); margin-right:2px;">Amount:</span>
+                  <button type="button" class="shelf-pill" onclick="setMakeDilBatch(5)">5g</button>
+                  <button type="button" class="shelf-pill" onclick="setMakeDilBatch(10)">10g</button>
+                  <button type="button" class="shelf-pill" onclick="setMakeDilBatch(15)">15g</button>
+                  <button type="button" class="shelf-pill" onclick="setMakeDilBatch(30)">30g</button>
+                </div>
+              </div>
+              <div id="make-dil-readout" class="shelf-recipe-strip"></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                <label id="make-dil-deduct-wrap" class="shelf-deduct-label hidden">
+                  <input type="checkbox" id="make-dil-deduct" checked onchange="recalculateInlineMakeDilution()" />
+                  <span id="make-dil-deduct-label">Deduct from source bottle</span>
+                </label>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-left:auto; flex:1; justify-content:flex-end;">
+                  <input type="text" id="make-dil-note" class="input-field" style="flex:1; min-width:140px; max-width:240px;" placeholder="Batch note (optional)…" onkeydown="if(event.key==='Enter'){event.preventDefault(); commitInlineMakeDilution();}" />
+                  <button type="button" class="btn-outline" style="padding:5px 10px;" onclick="closeBottleDrawers()">Cancel</button>
+                  <button type="button" id="btn-commit-make-dil" class="btn-amber" style="padding:6px 12px;" onclick="commitInlineMakeDilution()">Log Diluted Bottle</button>
+                </div>
+              </div>
+            </div>
+
+    </div>
+  </div>
+
   <div id="bottle-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="bottle-heading" onclick="if(event.target===this) closeBottleModal()">
     <div class="modal-box">
       <div class="editor-section editor-top" style="padding:14px 20px; display:flex; justify-content:space-between; align-items:center;">
@@ -3418,7 +3425,7 @@
         let lid = String(l.id || '').trim();
         if (!lid || seenLineIds.has(lid)) lid = 'fl-' + Date.now() + '-' + idx + '-' + li + '-' + Math.random().toString(36).slice(2, 6);
         seenLineIds.add(lid);
-        return { id: lid, materialId: l.materialId || '', bottleConcPct: parseFloat(l.bottleConcPct) || 100, grams: Number(Math.max(0, parseFloat(l.grams) || 0).toFixed(6)), roleNote: cleanAutoRoleNote(l.roleNote) };
+        return { id: lid, materialId: l.materialId || '', bottleConcPct: parseFloat(l.bottleConcPct) || 100, grams: Number(Math.max(0, parseFloat(l.grams) || 0).toFixed(6)), roleNote: cleanAutoRoleNote(l.roleNote), ...(l.bottleId ? { bottleId: String(l.bottleId) } : {}) };
       }) : [];
       const seenDilIds = new Set();
       const dilutions = Array.isArray(f.dilutions) ? f.dilutions.map((d, di) => {
@@ -3556,14 +3563,14 @@
       hideAccordIngAutocomplete(); hideFormulaMatSearchMenu(); renderFormulaBench();
     }
     function openAccordPage(id) {
-      selectedAccordId = id; keepDirtyAccordEdit(); accordTab = 'smell'; organMode = 'accords'; closeBottleDrawers();
+      selectedAccordId = id; keepDirtyAccordEdit(); accordTab = 'smell'; organMode = 'accords'; closeBottleDrawers(); openBottleId = ''; bottlesFolded = false;
       if (!getFilteredAccords().some(a => a.id === id)) { accordLibraryFamilyFilter = 'ALL'; accordLibraryKindFilter = 'all'; accordLibrarySearch = ''; showAllNotes(); }
       setWorkspaceView('organ'); showItem();
     }
     function openAccordLibraryFromOrgan() { organMode = 'accords'; setWorkspaceView('organ'); }
     // v5.0: the Organ tab lists either materials or accords
     function setOrganMode(mode) {
-      const changed = mode !== organMode; organMode = mode; hideAccordIngAutocomplete(); if (changed) { closeBottleDrawers(); if (mode === 'accords') accordTab = 'smell'; else closeAccordPeek(); } applyOrganMode();
+      const changed = mode !== organMode; organMode = mode; hideAccordIngAutocomplete(); if (changed) { closeBottleDrawers(); openPick = openBottleId = ''; bottlesFolded = false; if (mode === 'accords') accordTab = 'smell'; else closeAccordPeek(); } applyOrganMode();
       if (workspaceView === 'formulas') { renderAccordFamilyFilter(); renderFilteredViews(); if (changed) document.getElementById('tm-body').scrollTop = 0; return; }
       if (mode === 'accords') renderAccordLibrary(); else { renderFilteredViews(); renderDetailEditor(); requestAnimationFrame(resizeAllCanvases); }
       if (changed) document.getElementById(mode === 'accords' ? 'accord-library-list' : 'material-list').scrollTop = 0;
@@ -3670,10 +3677,10 @@
       }
       if (selectedAccordId && !filtered.some(a => a.id === selectedAccordId)) selectedAccordId = filtered[0]?.id || null;
       else if (!selectedAccordId && filtered.length) selectedAccordId = filtered[0].id;
-      list.innerHTML = filtered.length ? filtered.map(a => accordRowHtml(a, `data-accord-id="${escapeHtml(a.id)}" onclick="selectAccordLibraryRecord('${escapeHtml(a.id)}')"`, a.id === selectedAccordId ? 'selected' : '', accordStarHtml(a))).join('') : '<div class="mat-item" style="cursor:default;"><p class="mat-snippet" style="margin:0; white-space:normal;">No accords match.</p></div>';
+      fillList(list, filtered.length ? filtered.map(a => accordRowHtml(a, `data-accord-id="${escapeHtml(a.id)}" onclick="pickOrganRow('${escapeHtml(a.id)}')"`, a.id === selectedAccordId ? 'selected' : '', accordStarHtml(a))).join('') : '<div class="mat-item" style="cursor:default;"><p class="mat-snippet" style="margin:0; white-space:normal;">No accords match.</p></div>');
       renderAccordLibraryDetail();
     }
-    function selectAccordLibraryRecord(id) { if (id !== selectedAccordId) closeBottleDrawers(); selectedAccordId = id; hideAccordIngAutocomplete(); renderAccordLibraryList(); showItem(); }
+    function selectAccordLibraryRecord(id) { if (id !== selectedAccordId) { closeBottleDrawers(); openBottleId = ''; bottlesFolded = false; } selectedAccordId = id; hideAccordIngAutocomplete(); renderAccordLibraryList(); showItem(); }
     function toggleAccordPartsSort() { setTimeout(() => { if (peekAccordId) renderAccordPeek(); }); accordSortMode = accordSortMode === 'parts-desc' ? 'parts-asc' : (accordSortMode === 'parts-asc' ? 'order' : 'parts-desc'); renderAccordLibraryDetail(); }
     function applyAccordScaleToActive() {
       const target = parseFloat(document.getElementById('accord-scale-target-input')?.value);
@@ -3740,7 +3747,7 @@
       w.document.write(`<!DOCTYPE html><html><head><title>${escapeHtml(accord.name)} — Bench Sheet</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:28px;color:#141210;}h1{margin:0 0 6px;font-size:22px;}.meta{font-family:monospace;font-size:12px;color:#555;margin-bottom:16px;}table{width:100%;border-collapse:collapse;font-size:12px;}th,td{padding:7px 8px;border-bottom:1px solid #ddd;text-align:left;}th{background:#f4f1ea;font-family:monospace;font-size:10px;text-transform:uppercase;}tfoot td{font-weight:700;border-top:2px solid #222;background:#f9f7f2;}</style></head><body><h1>${escapeHtml(accord.name)}</h1><div class="meta">${total.toFixed(2)} parts &nbsp;·&nbsp; normalized to 1000 &nbsp;·&nbsp; Aromatic load ${load.toFixed(1)}% &nbsp;·&nbsp; Dominant: ${escapeHtml(getAccordDominantFamily(accord))}</div><table><thead><tr><th>#</th><th>Material</th><th>CAS</th><th>Family</th><th>Tier</th><th style="text-align:right;">Dil %</th><th style="text-align:right;">Parts</th><th style="text-align:right;">/1000</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr><td colspan="6">Total</td><td style="text-align:right;font-family:monospace;">${total.toFixed(2)}</td><td style="text-align:right;font-family:monospace;">1000.00</td></tr></tfoot></table>${'<' + 'script>window.onload=function(){window.print();};<' + '/script></body></html>'}`);
       w.document.close();
     }
-    function jumpToOrganMaterialFromAccord(matId) { if (!matId) return; selectedId = matId; organMode = 'materials'; setWorkspaceView('organ'); showItem(); }
+    function jumpToOrganMaterialFromAccord(matId) { if (!matId) return; closeBottleDrawers(); openBottleId = ''; bottlesFolded = false; selectedId = matId; organMode = 'materials'; setWorkspaceView('organ'); showItem(); }
     function cycleAccordDraftTier(idx) {
       if (!accordEditDraft || !accordEditDraft.ingredients[idx]) return;
       const cur = getAccordIngredientTier(accordEditDraft.ingredients[idx], findAccordIngredientMaterial(accordEditDraft.ingredients[idx]));
@@ -3795,7 +3802,7 @@
       const host = document.getElementById('accord-library-detail'), accord = accordLibrary.find(a => a.id === selectedAccordId); if (!host) return;
       if (accordDraftIsClean()) accordDraft = null; // the recipe may have changed
       if (accord) followLibraryAccord(accord);
-      if (workspaceView === 'formulas' && !asHtml) { host.innerHTML = ''; return renderAccordPeek(); } // the same boxes never exist twice
+      if (!asHtml) liftBottlePanel(); if (workspaceView === 'formulas' && !asHtml) { host.innerHTML = ''; return renderAccordPeek(); } // the same boxes never exist twice
       if (!accord) {
         host.innerHTML = `<div style="padding:46px 26px; text-align:center;"><div class="code-badge" style="display:inline-block; margin-bottom:10px;">Accords</div><h2 class="font-serif" style="margin:0 0 8px; font-size:22px;">${accordLibrary.length ? 'Choose an accord' : 'Ready to load from Google Sheets'}</h2><p class="section-sub" style="max-width:440px; margin:0 auto 16px;">${accordLibrary.length ? 'Pick an accord from the list to see its recipe or load it into My Trials.' : 'Pull your saved accords from Google Sheets, build a brand-new accord from scratch, or import a CSV file.'}</p><div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">${!accordLibrary.length ? `<button type="button" class="btn-amber" onclick="${sheetsWebAppUrl ? 'syncNow()' : 'openSyncModal()'}">${sheetsWebAppUrl ? '↻ Pull from Google Sheet' : 'Connect Google Sheet'}</button>` : ''}<button type="button" class="btn-outline" onclick="createNewAccordFromScratch()">+ New Accord</button><button type="button" class="btn-outline" onclick="openAccordCsvImportModal()">↑ Import CSV</button></div></div>`;
         placeMaterialPanels(); return;
@@ -3808,12 +3815,12 @@
       const tagsHtml = tags.map(t => `<span class="accord-tag-chip">${escapeHtml(t)}<button type="button" aria-label="Remove tag" onclick="removeTagFromAccord('${a.id}','${escapeHtml(t).replace(/'/g, "\\'")}')">×</button></span>`).join('');
       const meta = accordMetaText(a);
       const head = `<div class="editor-section editor-top"><div style="display:flex; justify-content:space-between; align-items:flex-start; ${editing ? 'flex-wrap:wrap; ' : ''}gap:12px;"><div style="min-width:${editing ? '210px' : '0'}; flex:1;"><div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;"><span class="code-badge">${accordNumber(a)}</span>${a.isReference ? '' : '<span class="v11-pyr-badge base">Custom</span>'}</div>${titleHtml}<div class="font-mono accord-meta-line">${escapeHtml(meta)}</div></div><div class="accord-library-actions">${actionsHtml}</div></div></div>`;
-      const tabs = editing ? '' : `<div class="mat-tabs" role="tablist" aria-label="Accord">${[['smell', 'Smell'], ['bottles', 'Bottles'], ['details', 'Details']].map(([k, t]) => `<button type="button" role="tab" id="accord-tab-${k}" class="${tab === k ? 'active' : ''}" aria-selected="${tab === k}" onclick="setAccordTab('${k}')">${t}</button>`).join('')}</div>`;
+      const tabs = editing ? '' : `<div id="accord-bottle-slot"></div><div class="mat-tabs" role="tablist" aria-label="Accord">${[['smell', 'Smell'], ['details', 'Details']].map(([k, t]) => `<button type="button" role="tab" id="accord-tab-${k}" class="${tab === k ? 'active' : ''}" aria-selected="${tab === k}" onclick="setAccordTab('${k}')">${t}</button>`).join('')}</div>`;
       const row = (label, html) => `<div class="accord-detail-row"><span class="field-label">${label}</span><div>${html}</div></div>`;
       const details = `<div class="editor-section">${row('Tags', `${tagsHtml}<button type="button" class="accord-export-btn" onclick="addTagToAccord('${a.id}')">+ Tag</button>`)}${row('Matched materials', `<button type="button" class="btn-outline" onclick="openAccordMappingModal('${a.id}')">Mappings</button>`)}${row('Export', `<button type="button" class="btn-outline" onclick="exportAccordCSV('${a.id}')">CSV</button><button type="button" class="btn-outline" onclick="exportAccordPDF('${a.id}')">PDF</button>`)}${row('Source', `<span class="section-sub" style="margin:0;">${a.isReference ? 'From your Google Sheet. Your changes save here and in the sheet.' : 'Your own accord. It saves here and in your Google Sheet.'}</span>`)}</div><div class="editor-section" style="text-align:right;"><button type="button" class="btn-outline" onclick="deleteLibraryAccord('${a.id}')">Delete this accord</button></div>`;
       if (editing) return head + accordScale(a, true).html + heldNote(a.id) + renderAccordComposition(a, true, 1);
       host.innerHTML = head + tabs + (tab === 'details' ? details : ''); placeMaterialPanels();
-      const mat = libraryMaterial(a.id), n = mat?.dilutions.length || 0; document.getElementById('accord-tab-bottles').textContent = n ? `Bottles (${n})` : 'Bottles'; updateStudyToggleButton(mat || { studying: false });
+      updateStudyToggleButton(libraryMaterial(a.id) || { studying: false }); renderBottlePanel();
     }
     // Total parts, scaling and aromatic load, above the recipe
     function accordScale(a, editing = false) {
@@ -4611,10 +4618,11 @@
 
     function closePops(except) { document.querySelectorAll('details.pop[open]').forEach(d => { if (d !== except) d.open = false; }); }
     /* ----- RIGHT-CLICK OR LONG PRESS TO DELETE ----- */
-    const DELETE_ROWS = '.mat-item:is([data-mat-id], [data-accord-id], [data-pick]), .formula-child-row, .formula-group-hdr, #formula-lines-tbody tr[data-line-id]';
+    const DELETE_ROWS = '.bl-line, .mat-item:is([data-mat-id], [data-accord-id], [data-pick]), .formula-child-row, .formula-group-hdr, #formula-lines-tbody tr[data-line-id]';
     let pressTimer = null, pressStart = null, pressOpenedAt = 0;
     function rowActions(row) {
-      const { matId, accordId, pick, trialId, lineId, groupKey: key } = row.dataset, inAccords = organMode === 'accords';
+      const { matId, accordId, pick, trialId, lineId, bottle, groupKey: key } = row.dataset, inAccords = organMode === 'accords';
+      if (bottle) return [['Delete this bottle', () => removeDilutionFromMat(bottleMaterial().id, bottle)], ['Make a dilution from it', () => openMakeDilutionDrawer(bottle)], ['Edit', () => { openBottleId = ''; toggleBottleLine(bottle); }], ...(workspaceView === 'formulas' && getActiveFormula() ? [['Add to trial', () => addBottleToTrial(bottle)]] : [])];
       if (accordId || (pick && inAccords)) return [['Delete this accord', () => deleteLibraryAccord(accordId || pick)], ['Duplicate', () => duplicateAccord(accordId || pick)], ['Edit', () => startAccordEdit(accordId || pick)], ['Load into My Trials (Neat)', () => beginLoadAccordIntoTrial(accordId || pick)]];
       if (matId || pick) return [['Delete this material', () => deleteRowById(matId || pick)]];
       if (lineId) return [['Remove from this sub trial', () => removeFormulaLine(lineId)]];
@@ -4670,8 +4678,8 @@
     }
 
     function setMaterialTab(tab) {
-      materialTab = ['bottles', 'details'].includes(tab) ? tab : 'smell';
-      ['smell', 'bottles', 'details'].forEach(t => {
+      materialTab = tab === 'details' ? tab : 'smell';
+      ['smell', 'details'].forEach(t => {
         const on = t === materialTab, btn = document.getElementById(`mat-tab-${t}`);
         document.getElementById(`mat-panel-${t}`).classList.toggle('hidden', !on);
         btn.classList.toggle('active', on); btn.setAttribute('aria-selected', on);
@@ -4700,7 +4708,6 @@
     function pickMaterial(id) {
       selectMaterial(id); showItem();
     }
-    function openMaterialBottles(id) { selectMaterial(id); setMaterialTab('bottles'); organMode = 'materials'; setWorkspaceView('organ'); showItem(); }
     function renderMaterialMeta(mat) {
       const el = document.getElementById('material-meta'); if (!el || !mat) return;
       const parts = isMaterialMasked(mat) ? ['Blind'] : [mat.family, normalizePyramidNote(mat.pyramidNote) || inferPyramidNote(mat)];
@@ -4753,7 +4760,7 @@
     }
     function updateBottleFull(matId, dilId, val) {
       const d = materials.find(x => x.id === matId)?.dilutions.find(x => x.id === dilId); if (!d) return;
-      d.full = Math.max(parseFloat(val) || 0, bottleGrams(d)); saveData(); renderFilteredViews(); if (matId === getActiveMaterial()?.id) renderActiveDilutions(getActiveMaterial());
+      d.full = Math.max(parseFloat(val) || 0, bottleGrams(d)); saveData(); afterBottleEdit();
     }
     function isOwnedMaterial(m) { return m.stockStatus !== 'Out of Stock' || (m.dilutions || []).some(d => parseFloat(d.grams) > 0); }
     // Red and yellow materials, lowest first
@@ -4773,16 +4780,16 @@
       const key = JSON.stringify(filtered.map(m => [m.id, m.code, isMaterialMasked(m) || m.name, shown(m).map(d => [d.id, d.conc, d.solvent])]));
       if (key === restockKey) {
         filtered.forEach((mat, i) => {
-          const row = el.children[i]; row.classList.toggle('selected', mat.id === selectedId); row.querySelector('.fill-bar').outerHTML = fillBarHtml(mat);
+          const row = el.querySelectorAll('[data-mat-id]')[i]; row.classList.toggle('selected', mat.id === selectedId); row.querySelector('.fill-bar').outerHTML = fillBarHtml(mat);
           shown(mat).forEach((d, k) => { const label = row.querySelectorAll('.restock-bottles label')[k], input = label.querySelector('input'); if (Number(input.value) !== leftText(d)) input.value = leftText(d); label.lastElementChild.textContent = ofText(d); });
         });
         return;
       }
       restockKey = key;
-      el.innerHTML = filtered.map(mat => {
+      fillList(el, filtered.map(mat => {
         const masked = isMaterialMasked(mat), name = masked ? `Blind Sample ${mat.code}` : (mat.name || 'Untitled Material'), bottles = shown(mat), many = bottles.length > 1;
-        return `<div class="mat-item restock-row ${mat.id === selectedId ? 'selected' : ''}" data-mat-id="${escapeHtml(mat.id)}" onclick="openMaterialBottles('${escapeHtml(mat.id)}')"><span class="mat-code">${escapeHtml(mat.code)}</span>${fillBarHtml(mat)}<h4 title="${escapeHtml(masked ? '' : name)}">${escapeHtml(name)}</h4><div class="restock-bottles ${many ? 'many' : ''}" onclick="event.stopPropagation()">${bottles.map(d => `<label>${many ? `<span>${escapeHtml(isNeatConc(d.conc) ? 'Neat' : `${d.conc} ${d.solvent}`)}</span>` : ''}<input type="number" step="0.1" min="0" inputmode="decimal" aria-label="Grams left" title="Grams left" value="${leftText(d)}" onchange="updateDilutionGrams('${escapeHtml(mat.id)}', '${escapeHtml(d.id)}', this.value)" /><span>${ofText(d)}</span></label>`).join('')}</div></div>`;
-      }).join('');
+        return `<div class="mat-item restock-row ${mat.id === selectedId ? 'selected' : ''}" data-mat-id="${escapeHtml(mat.id)}" onclick="pickOrganRow('${escapeHtml(mat.id)}')"><span class="mat-code">${escapeHtml(mat.code)}</span>${fillBarHtml(mat)}<h4 title="${escapeHtml(masked ? '' : name)}">${escapeHtml(name)}</h4><div class="restock-bottles ${many ? 'many' : ''}" onclick="event.stopPropagation()">${bottles.map(d => `<label>${many ? `<span>${escapeHtml(isNeatConc(d.conc) ? 'Neat' : `${d.conc} ${d.solvent}`)}</span>` : ''}<input type="number" step="0.1" min="0" inputmode="decimal" aria-label="Grams left" title="Grams left" value="${leftText(d)}" onchange="updateDilutionGrams('${escapeHtml(mat.id)}', '${escapeHtml(d.id)}', this.value)" /><span>${ofText(d)}</span></label>`).join('')}</div></div>`;
+      }).join(''));
     }
     // "> 70 hours on a smelling strip." reads ">70 hrs" in the list. The full text stays on the right.
     function shortLongevity(text) {
@@ -4853,7 +4860,7 @@
     let listScrollY = 0, openItemTimer = null;
     function showItem() {
       if (!NARROW.matches || document.body.classList.contains('show-item')) return;
-      listScrollY = window.scrollY; document.body.classList.add('show-item'); window.scrollTo(0, 0);
+      listScrollY = window.scrollY; document.body.classList.add('show-item'); renderBottlePanel(); window.scrollTo(0, 0);
       // Lets the phone's own back gesture return to the list too.
       try { history.scrollRestoration = 'manual'; if (!history.state?.organItem) history.pushState({ organItem: true }, ''); } catch (_) {}
       requestAnimationFrame(resizeAllCanvases);
@@ -4863,7 +4870,7 @@
       document.body.classList.remove('show-item'); if (NARROW.matches) window.scrollTo(0, listScrollY);
     }
     function goBackToList() { if (history.state?.organItem) history.back(); showList(); }
-    function openTab(view) { showList(); listScrollY = 0; setWorkspaceView(view); if (NARROW.matches) window.scrollTo(0, 0); }
+    function openTab(view) { if (view !== workspaceView) carryOpenRow(view); showList(); listScrollY = 0; setWorkspaceView(view); if (NARROW.matches) window.scrollTo(0, 0); }
     // Waits a moment on a name, so a double tap can still rename it.
     function pickFormula(id, e) {
       closeAccordPeek();
@@ -4875,7 +4882,7 @@
       // The list keeps its place when going between Organ and Formulas
       const from = document.getElementById(workspaceView === 'formulas' ? 'tm-body' : document.body.dataset.list === 'accords' ? 'accord-library-list' : 'material-list').scrollTop;
       document.body.dataset.view = view;
-      workspaceView = view; hideFormulaMatSearchMenu(); if (view === 'organ') { document.getElementById('accord-peek').innerHTML = ''; hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft && peekAccordId === accordEditDraft.id) { const left = accordEditDraft.id; showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } peekFromOrgan = ''; }
+      workspaceView = view; hideFormulaMatSearchMenu(); if (view === 'organ') { liftBottlePanel(); document.getElementById('accord-peek').innerHTML = ''; hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft && peekAccordId === accordEditDraft.id) { const left = accordEditDraft.id; showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } peekFromOrgan = ''; }
       document.getElementById('view-organ-btn').classList.toggle('active', view === 'organ');
       document.getElementById('view-formulas-btn').classList.toggle('active', view === 'formulas');
       document.getElementById('organ-bench-view').classList.toggle('hidden', view !== 'organ');
@@ -5211,7 +5218,7 @@
       renderFilterButtons();
       const filtered = getFilteredMaterials();
       document.getElementById('inventory-count').textContent = `${filtered.length} of ${rawMaterials().length}`;
-      refreshAccordRows(); renderMaterialList(filtered, 'material-list'); if (workspaceView === 'formulas') renderTrialMaterials();
+      refreshAccordRows(); renderMaterialList(filtered, 'material-list'); if (workspaceView === 'formulas') renderTrialMaterials(); else renderBottlePanel();
       renderBlotterRail();
     }
     function familyPillHtml(family) {
@@ -5222,11 +5229,11 @@
       const el = document.getElementById(containerId); if (!el) return;
       if (showRestock && filtered.length) return renderRestockList(filtered, el);
       restockKey = '';
-      if (!filtered.length) { el.innerHTML = `<div class="mat-item" style="cursor:default;">${noMatchHtml()}</div>`; return; }
-      el.innerHTML = filtered.map(mat => {
+      if (!filtered.length) return fillList(el, `<div class="mat-item" style="cursor:default;">${noMatchHtml()}</div>`);
+      fillList(el, filtered.map(mat => {
         const studying = Boolean(mat.studying), star = `<button type="button" class="study-star-btn ${studying ? 'on' : ''}" title="${studying ? 'Remove from blotter' : 'Add to blotter'}" onclick="event.stopPropagation(); toggleStudy('${mat.id}')">${studying ? '★' : '☆'}</button>`;
-        return materialRowHtml(mat, `data-mat-id="${escapeHtml(mat.id)}" onclick="pickMaterial('${mat.id}')"`, mat.id === selectedId ? 'selected' : '', star);
-      }).join('');
+        return materialRowHtml(mat, `data-mat-id="${escapeHtml(mat.id)}" onclick="pickOrganRow('${mat.id}')"`, mat.id === selectedId ? 'selected' : '', star);
+      }).join(''));
     }
     function materialRowHtml(mat, attrs, cls = '', lead = '') {
       const masked = isMaterialMasked(mat), note = normalizePyramidNote(mat.pyramidNote) || inferPyramidNote(mat);
@@ -5243,20 +5250,20 @@
       const say = html => `<div class="mat-item" style="cursor:default;">${html}</div>`, note = text => say(`<p class="mat-snippet" style="margin:0; white-space:normal;">${text}</p>`), top = el.scrollTop;
       const addBtn = name => `<button type="button" class="tm-add" aria-label="Add ${escapeHtml(name || 'this')} to the trial" title="Add to the open trial" onclick="addToTrial(this.closest('[data-pick]').dataset.pick)">+</button>`;
       if (accords) {
-        el.innerHTML = blindMode ? note('Accords are hidden while Blind is on.') : getFilteredAccords().map(a => accordRowHtml(a, `data-pick="${escapeHtml(a.id)}"`, '', addBtn(a.name))).join('') || note(accordLibrary.length ? 'No accords match.' : 'No accords yet.');
+        fillList(el, blindMode ? note('Accords are hidden while Blind is on.') : getFilteredAccords().map(a => accordRowHtml(a, `data-pick="${escapeHtml(a.id)}"`, '', addBtn(a.name))).join('') || note(accordLibrary.length ? 'No accords match.' : 'No accords yet.'));
       } else {
-        el.innerHTML = getFilteredMaterials().map(m => materialRowHtml(m, `data-pick="${escapeHtml(m.id)}"`, '', addBtn(isMaterialMasked(m) ? m.code : m.name))).join('') || say(noMatchHtml());
+        fillList(el, getFilteredMaterials().map(m => materialRowHtml(m, `data-pick="${escapeHtml(m.id)}"`, '', addBtn(isMaterialMasked(m) ? m.code : m.name))).join('') || say(noMatchHtml()));
       }
-      el.scrollTop = top; markTrialMaterials(); renderAccordPeek();
+      el.scrollTop = top; markTrialMaterials(); renderAccordPeek(); renderBottlePanel();
     }
     // Ticks what the open trial already uses, unless that would give away a blind trial.
     function markTrialMaterials() {
       const rowOf = id => { const from = String(id || '').startsWith(ACCORD_PREFIX) ? id.slice(ACCORD_PREFIX.length) : materials.find(m => m.id === id)?.accordRecipe?.formulaId; return String(from || '').startsWith(LIBRARY_PREFIX) ? from.slice(LIBRARY_PREFIX.length) : id; };
       const f = getActiveFormula(), used = new Set(f && !isVersionMasked(f) ? (f.lines || []).map(l => rowOf(l.materialId)) : []);
-      document.querySelectorAll('#tm-body [data-pick]').forEach(row => { const id = row.dataset.pick; row.classList.toggle('in-trial', used.has(id)); });
+      document.querySelectorAll('#tm-body [data-pick]').forEach(row => { const id = row.dataset.pick; row.classList.toggle('in-trial', used.has(id)); }); if (openPick) renderBottlePanel();
     }
     // Puts a material or an accord into the open trial with no weight yet, and goes to its dose.
-    function addToTrial(id, nearLineId = '', pos = 'after') {
+    function addToTrial(id, nearLineId = '', pos = 'after', bottleId = '') {
       closeAccordPeek(); const f = getActiveFormula(); if (!f) return showToast('Start or open a trial first');
       if (isVersionMasked(f)) return showToast('Reveal this trial before you change it');
       let mat = organMode === 'accords' ? null : materials.find(m => m.id === id), bottlePct = mat && getPreferredBottleConcPct(mat);
@@ -5271,9 +5278,12 @@
         populateCompareSelect();
       }
       setFormulaTab('weigh'); setFormulaPick('');
-      let line = f.lines.find(l => l.materialId === mat.id); const already = Boolean(line), name = isMaterialMasked(mat) ? mat.code : mat.name;
-      if (!already) {
-        line = { id: 'fl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), materialId: mat.id, bottleConcPct: bottlePct || 100, grams: 0, roleNote: '' };
+      const bottle = bottleId && mat.dilutions.find(d => d.id === bottleId), same = f.lines.filter(l => l.materialId === mat.id), name = (isMaterialMasked(mat) ? mat.code : mat.name) + (bottle ? ` (${bottleName(bottle)})` : ''); if (bottle) bottlePct = parseConcNumber(bottle.conc);
+      // A line that has no weight yet takes the bottle. One that is already weighed stays, and the bottle gets a line of its own.
+      let line = bottle ? same.find(l => lineBottle(l, mat) === bottle) : same[0]; const already = Boolean(line), empty = !already && bottle && same.find(l => !(parseFloat(l.grams) > 0) && !lineBottle(l, mat));
+      if (empty) { line = empty; line.bottleId = bottle.id; line.bottleConcPct = bottlePct; saveFormulas(true); renderFilteredViews(); renderFormulaBench(); }
+      else if (!already) {
+        line = { id: 'fl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), materialId: mat.id, bottleConcPct: bottlePct || 100, grams: 0, roleNote: '', ...(bottle ? { bottleId: bottle.id } : {}) };
         const at = f.lines.findIndex(l => l.id === nearLineId); f.lines.splice(at < 0 ? f.lines.length : at + (pos === 'after' ? 1 : 0), 0, line);
         if (!f.anchorMaterialId) f.anchorMaterialId = mat.id;
         saveData(); saveFormulas(true); renderFilteredViews(); renderFormulaBench();
@@ -5289,12 +5299,13 @@
     function peekAccord(id) { if (blindMode) return; if (peekAccordId === id) return accordEditDraft?.id === id ? undefined : closeAccordPeek(); if (accordEditDraft && accordEditDraft.id !== id && peekAccordId === accordEditDraft.id) return afterAccordEdit(() => peekAccord(id)); peekFromOrgan = ''; peekAccordId = id; renderAccordPeek(); const card = document.getElementById('accord-peek'); card.scrollTop = 0; if (NARROW.matches) scrollUnderHeader(card); }
     function closeAccordPeek() { if (peekAccordId) { const left = peekAccordId; peekAccordId = peekFromOrgan = ''; if (accordEditDraft?.id === left) { hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft) showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } renderAccordPeek(); requestAnimationFrame(resizeAllCanvases); } }
     function renderAccordPeek() {
-      const a = !blindMode && organMode === 'accords' && accordLibrary.find(x => x.id === peekAccordId), card = document.getElementById('accord-peek'); if (!a) peekAccordId = '';
+      const a = !blindMode && organMode === 'accords' && accordLibrary.find(x => x.id === peekAccordId), card = document.getElementById('accord-peek'); liftBottlePanel(); if (!a) peekAccordId = '';
       card.classList.toggle('hidden', !a); document.getElementById('trial-card').classList.toggle('hidden', Boolean(a));
-      document.querySelectorAll('#tm-body [data-pick]').forEach(r => r.classList.toggle('selected', r.dataset.pick === peekAccordId)); if (!a) { card.innerHTML = ''; return; }
-      if (accordEditDraft?.id === a.id) { selectedAccordId = a.id; card.innerHTML = renderAccordLibraryDetail(true); return; }
+      if (a && openPick !== a.id) openPickRow(a.id);
+      markOpenPick(); if (!a) { card.innerHTML = ''; return renderBottlePanel(); }
+      if (accordEditDraft?.id === a.id) { selectedAccordId = a.id; card.innerHTML = renderAccordLibraryDetail(true); return renderBottlePanel(); }
       selectedAccordId = a.id; const f = getActiveFormula(), id = escapeHtml(a.id), scale = accordScale(a), organ = peekFromOrgan === a.id;
-      card.innerHTML = `<button type="button" class="peek-back" onclick="${organ ? `openAccordPage('${id}')` : 'closeAccordPeek()'}">‹ Back to ${escapeHtml(organ ? 'Organ' : f ? formulaFullTitle(f) : 'My Trials')}</button><div class="editor-section editor-top"><div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;"><div style="min-width:180px; flex:1;"><span class="code-badge" style="display:inline-block; margin-bottom:8px;">${accordNumber(a)}</span><h2 class="font-serif accord-title">${escapeHtml(a.name)}</h2><div class="accord-meta-line">${escapeHtml(accordMetaText(a))}</div></div><div class="accord-library-actions"><button type="button" class="btn-outline" onclick="startAccordEdit('${id}')">Edit</button>${f ? `<button type="button" class="btn-outline" title="Adds it to the open trial as one prepared bottle" onclick="addToTrial('${id}')">+ Add to trial</button>` : ''}<button type="button" class="btn-amber" title="Makes a new trial with each material on its own line at 100%" onclick="beginLoadAccordIntoTrial('${id}')">Load into My Trials (Neat)</button></div></div></div>${scale.html}${renderAccordComposition(a, false, scale.scaleFactor, true)}`;
+      card.innerHTML = `<button type="button" class="peek-back" onclick="${organ ? `openAccordPage('${id}')` : 'closeAccordPeek()'}">‹ Back to ${escapeHtml(organ ? 'Organ' : f ? formulaFullTitle(f) : 'My Trials')}</button><div class="editor-section editor-top"><div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;"><div style="min-width:180px; flex:1;"><span class="code-badge" style="display:inline-block; margin-bottom:8px;">${accordNumber(a)}</span><h2 class="font-serif accord-title">${escapeHtml(a.name)}</h2><div class="accord-meta-line">${escapeHtml(accordMetaText(a))}</div></div><div class="accord-library-actions"><button type="button" class="btn-outline" onclick="startAccordEdit('${id}')">Edit</button>${f ? `<button type="button" class="btn-outline" title="Adds it to the open trial as one prepared bottle" onclick="addToTrial('${id}')">+ Add to trial</button>` : ''}<button type="button" class="btn-amber" title="Makes a new trial with each material on its own line at 100%" onclick="beginLoadAccordIntoTrial('${id}')">Load into My Trials (Neat)</button></div></div></div><div id="peek-bottle-slot"></div>${scale.html}${renderAccordComposition(a, false, scale.scaleFactor, true)}`; renderBottlePanel();
     }
     function endPickDrag() {
       if (!pickDrag) return; const d = pickDrag; pickDrag = null; clearTimeout(d.wait); d.ghost?.remove(); cancelAnimationFrame(d.raf); document.body.classList.remove('ws-is-dragging'); document.getElementById('trial-card').classList.remove('drop-here');
@@ -5323,13 +5334,15 @@
       const placeGhost = () => { const d = pickDrag; d.ghost.style.left = Math.max(8, Math.min(window.innerWidth - d.ghost.offsetWidth - 8, d.x + 14)) + 'px'; d.ghost.style.top = Math.max(8, d.y - 18) + 'px'; updatePickDrop(); };
       list.addEventListener('touchmove', e => { if (pickDrag?.ghost && e.cancelable) e.preventDefault(); }, { passive: false }); list.addEventListener('contextmenu', e => { if (pickDrag?.ghost) e.preventDefault(); });
       list.addEventListener('pointerdown', e => {
-        const row = e.target.closest('[data-pick]'); dragged = false; endPickDrag();
+        const bottle = e.target.closest('[data-bottle]'), row = bottle ? bottleRow() : e.target.closest('[data-pick]'); dragged = false; endPickDrag();
         if (!row || e.button || e.target.closest('button') || (e.pointerType === 'touch' && NARROW.matches)) return;
-        pickDrag = { id: row.dataset.pick, name: row.querySelector('h4').textContent, pointer: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+        pickDrag = { id: row.dataset.pick, bottleId: bottle?.dataset.bottle || '', name: row.querySelector('h4').textContent + (bottle ? ` · ${bottle.querySelector('strong').textContent}` : ''), pointer: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
         // A finger scrolls the list, so it has to rest on the row for a moment before it drags
         if (e.pointerType === 'touch') { const d = pickDrag; d.wait = setTimeout(() => { d.wait = 0; if (pickDrag === d) startGhost(); }, 350); }
       });
-      list.addEventListener('click', e => { const row = e.target.closest('[data-pick]'); if (!row || dragged || e.target.closest('button')) return; if (organMode === 'accords') peekAccord(row.dataset.pick); else showToast(NARROW.matches ? 'Press + to add it to the trial' : 'Drag it into the trial, or press +'); });
+      list.addEventListener('click', e => { const row = e.target.closest('[data-pick]'); if (!row || dragged || e.target.closest('button')) return; pickTrialRow(row.dataset.pick); });
+      // Letting go of a bottle after dragging it must not also open it
+      list.addEventListener('click', e => { if (dragged && e.target.closest('#bottle-panel')) { dragged = false; e.stopPropagation(); e.preventDefault(); } }, true);
       window.addEventListener('pointermove', e => {
         const d = pickDrag; if (!d || e.pointerId !== d.pointer) return; d.x = e.clientX; d.y = e.clientY;
         if (!d.ghost) {
@@ -5341,7 +5354,7 @@
       });
       window.addEventListener('pointerup', e => {
         const d = pickDrag; if (!d || e.pointerId !== d.pointer) return; endPickDrag(); if (!d.ghost) return;
-        if (d.over) addToTrial(d.id, d.lineId, d.pos); else { const b = document.getElementById('trial-card').getBoundingClientRect(); if (!getActiveFormula() && d.x > b.left && d.y > b.top) showToast('Start or open a trial first'); }
+        if (d.over) addToTrial(d.id, d.lineId, d.pos, d.bottleId); else { const b = document.getElementById('trial-card').getBoundingClientRect(); if (!getActiveFormula() && d.x > b.left && d.y > b.top) showToast('Start or open a trial first'); }
       });
       window.addEventListener('pointercancel', endPickDrag); window.addEventListener('blur', endPickDrag);
       window.addEventListener('keydown', e => { if (e.key === 'Escape' && pickDrag?.ghost) { e.stopPropagation(); endPickDrag(); } }, true);
@@ -5392,22 +5405,22 @@
     function toggleStudyActive() { const mat = getActiveMaterial(); if (!mat) return; if (accordDraft?.mat === mat) keepAccordDraft(true); toggleStudy(mat.id); }
     function updateStudyToggleButton(mat) { if (!mat) return; const on = Boolean(mat.studying); document.querySelectorAll('#btn-study-toggle, #accord-blotter-btn').forEach(btn => { btn.textContent = on ? '★ On blotter' : '☆ Blotter'; btn.classList.toggle('btn-amber', on); btn.classList.toggle('btn-outline', !on); }); }
     function clearBlotter() { const n = materials.filter(m => m.studying).length; if (!n) return; materials.forEach(m => { m.studying = false; m.studyStartedAt = null; }); saveData(); renderFilteredViews(); const active = getActiveMaterial(); if (active) updateStudyToggleButton(active); showToast(`Cleared ${n} from blotter`); }
-    function selectMaterial(id) { if (selectedId !== id) closeBottleDrawers(false); selectedId = id; try { if (id) localStorage.setItem(LAST_SELECTED_KEY, id); } catch (_) {} renderFilteredViews(); renderDetailEditor(); requestAnimationFrame(() => resizeAllCanvases()); }
+    function selectMaterial(id) { if (selectedId !== id) { closeBottleDrawers(); openBottleId = ''; bottlesFolded = false; } selectedId = id; try { if (id) localStorage.setItem(LAST_SELECTED_KEY, id); } catch (_) {} renderFilteredViews(); renderDetailEditor(); requestAnimationFrame(() => resizeAllCanvases()); }
     function resolveDefaultSelectedId() {
       try { const last = localStorage.getItem(LAST_SELECTED_KEY); if (last && materials.some(m => m.id === last && !m.accordRecipe)) return last; } catch (_) {}
       const studying = getStudyingMaterials(); if (studying.length) return studying[0].id;
       return rawMaterials().sort(compareBottleCodes)[0]?.id || null;
     }
     function getActiveMaterial() { return onAccordPage() ? accordPageMaterial() : materials.find(m => m.id === selectedId) || null; }
-    /* ----- v5.1 THE SMELL AND BOTTLES PAGES OF AN ACCORD -----
+    /* ----- v5.1 THE SMELL PAGE AND BOTTLES OF AN ACCORD -----
        A library accord uses the same pages as a material. What is on them is kept in its prepared-accord material (see v2.5).
        Until something is really changed there, that material is only a draft, so looking at accords adds nothing to the sheet. */
     let accordDraft = null;
     function onAccordPage() { return workspaceView === 'organ' && organMode === 'accords'; }
     function libraryMaterial(id) { return materials.find(m => m.accordRecipe?.formulaId === LIBRARY_PREFIX + id); }
     function accordDraftIsClean() { return Boolean(accordDraft) && JSON.stringify(accordDraft.mat) === accordDraft.clean; }
-    function accordPageMaterial() {
-      const a = accordLibrary.find(x => x.id === selectedAccordId); if (!a) return null;
+    function accordPageMaterial(id = selectedAccordId) {
+      const a = accordLibrary.find(x => x.id === id); if (!a) return null;
       const real = libraryMaterial(a.id); if (real) return real;
       if (accordDraft?.id !== a.id) { const mat = newAccordMaterial(libraryAsVersion(a)); accordDraft = { id: a.id, mat, clean: JSON.stringify(mat) }; }
       return accordDraft.mat;
@@ -5420,19 +5433,18 @@
       const now = recipeOfAccord(libraryAsVersion(a)), sig = r => r.parts.map(p => `${p.materialId}|${p.share.toFixed(4)}`).join() + Boolean(r.partial), held = mat.dilutions.length || accordInTrials(mat); if (!held) labelLikeAccord(mat);
       if ((!held || mat.accordRecipe.partial) && sig(now) !== sig(mat.accordRecipe)) { mat.accordRecipe = now; describeAccordMaterial(mat); }
     }
-    // The Smell and Bottles panels exist once and move to whichever page is open
+    // The Smell panel exists once and moves to whichever page is open
     function placeMaterialPanels() {
-      const smell = document.getElementById('mat-panel-smell'), bottles = document.getElementById('mat-panel-bottles'), slot = document.getElementById('accord-mat-slot');
-      if (!onAccordPage()) { if (smell.parentElement === slot) document.getElementById('mat-panel-details').before(smell, bottles); setMaterialTab(materialTab); return; }
-      if (smell.parentElement !== slot) slot.append(smell, bottles);
+      const smell = document.getElementById('mat-panel-smell'), slot = document.getElementById('accord-mat-slot');
+      if (!onAccordPage()) { if (smell.parentElement === slot) document.getElementById('mat-panel-details').before(smell); setMaterialTab(materialTab); return; }
+      if (smell.parentElement !== slot) slot.append(smell);
       const a = accordLibrary.find(x => x.id === selectedAccordId), tab = a ? accordTab : '';
-      slot.classList.toggle('hidden', !['smell', 'bottles'].includes(tab)); smell.classList.toggle('hidden', tab !== 'smell'); bottles.classList.toggle('hidden', tab !== 'bottles');
-      if (tab !== 'smell' && tab !== 'bottles') return;
+      slot.classList.toggle('hidden', tab !== 'smell'); smell.classList.toggle('hidden', tab !== 'smell');
+      if (tab !== 'smell') return;
       const mat = accordPageMaterial(), r = mat.accordRecipe, note = document.getElementById('accord-page-note'), missing = libraryAsVersion(a).missing.length;
-      const text = tab === 'bottles' ? (mat.dilutions.length && accordRecipeChanged(mat) ? `The recipe has changed since you made this bottle. <button type="button" class="btn-outline" onclick="updateAccordMaterial('${escapeHtml(mat.id)}')">Use the current recipe</button>` : '')
-        : mat.bearingsSource === 'personal' ? '' : r.partial && !libraryAsVersion(a).lines.length ? 'None of its materials are in your organ, so the wheel starts in the middle.' : `This wheel starts as an estimate from its materials${missing ? `, without the ${missing} not in your organ` : ''}. Drag it to what you smell.`;
+      const text = mat.bearingsSource === 'personal' ? '' : r.partial && !libraryAsVersion(a).lines.length ? 'None of its materials are in your organ, so the wheel starts in the middle.' : `This wheel starts as an estimate from its materials${missing ? `, without the ${missing} not in your organ` : ''}. Drag it to what you smell.`;
       note.innerHTML = `<p class="section-sub" style="margin:0;">${text}</p>`; note.classList.toggle('hidden', !text);
-      renderDetailEditor(); if (tab === 'smell') requestAnimationFrame(resizeAllCanvases);
+      renderDetailEditor(); requestAnimationFrame(resizeAllCanvases);
     }
 
     function renderDetailEditor() {
@@ -5443,7 +5455,6 @@
       const masked = isMaterialMasked(mat), pyrVal = normalizePyramidNote(mat.pyramidNote) || inferPyramidNote(mat);
       mat.pyramidNote = pyrVal;
       renderMaterialMeta(mat); renderAccordParts(mat); renderOlderNotes(mat); renderWheelUndo();
-      document.getElementById('stock-status-row').classList.toggle('hidden', masked);
       document.getElementById('edit-code-badge').textContent = mat.code || '#---';
       document.getElementById('edit-code').value = mat.code || '';
       const nameInp = document.getElementById('edit-name'); if (nameInp && nameInp.value !== (mat.name || '')) nameInp.value = mat.name || '';
@@ -5459,12 +5470,11 @@
       document.getElementById('blind-safety-hidden-note').classList.toggle('hidden', !masked);
       const famSel = document.getElementById('edit-family'); if (mat.family && ![...famSel.options].some(o => o.value === mat.family)) { customLists.families.push(mat.family); saveCustomLists(false); } famSel.value = mat.family || customLists.families[0]; prevSelectValues['edit-family'] = famSel.value;
       const tierSel = document.getElementById('edit-tier'); if (mat.tier && ![...tierSel.options].some(o => o.value === mat.tier)) { customLists.tiers.push(mat.tier); saveCustomLists(false); } tierSel.value = mat.tier || customLists.tiers[0]; prevSelectValues['edit-tier'] = tierSel.value;
-      document.getElementById('edit-stock-status').value = mat.stockStatus || 'In Stock';
       updateStudyToggleButton(mat);
       document.getElementById('edit-strength').value = mat.strength || 5;
       document.getElementById('edit-strength-val').textContent = `${mat.strength || 5} / 10`;
       document.getElementById('behavior-tags-container').innerHTML = BEHAVIOR_TAGS.map(tag => `<button type="button" class="btn-preset ${(mat.tags || []).includes(tag) ? 'btn-dark' : ''}" onclick="toggleBehaviorTag('${tag}')">${tag}</button>`).join('');
-      renderActiveDilutions(mat);
+      renderBottlePanel();
       document.getElementById('edit-safety-notes').value = mat.safetyNotes || '';
       const casEl = document.getElementById('edit-cas'); if (document.activeElement !== casEl) casEl.value = mat.cas || '';
       document.getElementById('edit-kind').value = mat.materialKind || 'synthetic';
@@ -5517,7 +5527,7 @@
       else if (mode === 'make') { populateMakeDilSourceSelect(); recalculateInlineMakeDilution(); }
     }
     function populateMakeDilSourceSelect(preferredDilId = null) {
-      const sel = document.getElementById('make-dil-source'), mat = getActiveMaterial(); if (!sel || !mat) return;
+      const sel = document.getElementById('make-dil-source'), mat = bottleMaterial(); if (!sel || !mat) return;
       const sortedDils = [...(mat.dilutions || [])].sort((a, b) => parseConcNumber(b.conc) - parseConcNumber(a.conc));
       let opts = '';
       if (sortedDils.length) opts += `<optgroup label="From this material's shelf">` + sortedDils.map(d => `<option value="bottle:${escapeHtml(d.id)}">${escapeHtml((isNeatConc(d.conc) ? '100% Neat' : `${d.conc} ${d.solvent}`) + ((parseFloat(d.grams) > 0) ? ` (${parseFloat(d.grams).toFixed(1)}g left)` : ' (0g)'))}</option>`).join('') + `</optgroup>`;
@@ -5528,7 +5538,7 @@
       onMakeDilSourceChange(false);
     }
     function getSelectedMakeDilSource() {
-      const val = document.getElementById('make-dil-source')?.value || 'manual:100', mat = getActiveMaterial();
+      const val = document.getElementById('make-dil-source')?.value || 'manual:100', mat = bottleMaterial();
       if (val.startsWith('bottle:')) {
         const bottle = (mat?.dilutions || []).find(d => d.id === val.slice(7)) || null;
         if (bottle) return { isShelfBottle: true, bottle, stockPct: parseConcNumber(bottle.conc), label: isNeatConc(bottle.conc) ? '100% Neat' : `${bottle.conc} ${bottle.solvent}` };
@@ -5572,7 +5582,7 @@
       }
     }
     function commitInlineMakeDilution() {
-      const mat = getActiveMaterial(); if (!mat) return;
+      const mat = bottleMaterial(); if (!mat) return;
       const src = getSelectedMakeDilSource(), targetPct = parseFloat(document.getElementById('make-dil-target-pct')?.value) || 0, batchG = parseFloat(document.getElementById('make-dil-batch-g')?.value) || 0, carrier = document.getElementById('make-dil-carrier')?.value || getLiquidCarriers()[0];
       if (batchG <= 0 || targetPct <= 0 || targetPct >= src.stockPct) return;
       const rawG = (batchG * targetPct) / src.stockPct, concStr = `${targetPct}%`;
@@ -5588,45 +5598,123 @@
       showToast(`Logged ${concStr} ${carrier} (${batchG} g)${shouldDeduct ? ` · deducted ${formatBenchGrams(rawG)} g from ${src.label}` : ''}${flipped ? ' · In Stock' : ''}`);
     }
     function quickLogPresetBottle(concStr, solventStr, grams) {
-      const mat = getActiveMaterial(); if (!mat) return;
+      const mat = bottleMaterial(); if (!mat) return;
       const neat = isNeatConc(concStr), finalConc = neat ? '100%' : concStr, finalSolv = neat ? 'Neat' : (solventStr || getLiquidCarriers()[0]);
       if (mat.accordRecipe && mat.stockStatus === 'Out of Stock') mat.stockStatus = 'In Stock';
       mat.dilutions.push({ id: 'dil-' + Date.now(), conc: finalConc, solvent: finalSolv, grams: Number((parseFloat(grams) || 10).toFixed(2)), date: todayIsoDate(), note: '' });
       const flipped = autoMarkInStockIfDiluted(mat, finalConc);
-      saveData(); renderDetailEditor(); renderFilteredViews(); populateFormulaMaterialSelect();
+      saveData(); renderDetailEditor(); renderFilteredViews(); populateFormulaMaterialSelect(); if (workspaceView === 'formulas') renderFormulaLinesAndKpis();
       showToast(`Logged ${neat ? '100% Neat' : `${finalConc} ${finalSolv}`} (${grams} g)${flipped ? ' · In Stock' : ''}`);
     }
-    function renderActiveDilutions(mat) {
-      const host = document.getElementById('active-dilutions-list'), sumEl = document.getElementById('dilution-summary'); if (!host) return;
-      const dils = mat.dilutions || [];
-      ['mat-tab-bottles', 'accord-tab-bottles'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = dils.length ? `Bottles (${dils.length})` : 'Bottles'; });
-      if (sumEl) {
-        if (!dils.length) sumEl.textContent = 'No bottles logged';
-        else { const neatEq = dils.reduce((s, d) => s + (parseFloat(d.grams) || 0) * (parseConcNumber(d.conc) / 100), 0); sumEl.textContent = `${dils.length} bottle${dils.length === 1 ? '' : 's'}${neatEq > 0 ? ` · ${neatEq >= 1 ? neatEq.toFixed(1) : formatBenchGrams(neatEq)} g neat eq.` : ''}`; }
-      }
-      if (!dils.length) {
-        const defCarrier = getLiquidCarriers()[0];
-        host.innerHTML = `<div class="shelf-empty"><span style="font-size:12px; color:var(--slateink);">No bottles on the shelf yet.</span><div style="display:flex; flex-wrap:wrap; gap:6px;"><button type="button" class="btn-preset" onclick="quickLogPresetBottle('100%', 'Neat', 10)">+ Log 10g Neat</button><button type="button" class="btn-preset" onclick="openMakeDilutionDrawer(null, 10, 10)">Make 10g @ 10% ${escapeHtml(defCarrier)} →</button></div></div>`;
-        return;
-      }
-      const ordered = [...dils].sort((a, b) => (parseConcNumber(b.conc) - parseConcNumber(a.conc)) || String(b.date || '').localeCompare(String(a.date || '')));
-      const baseDils = customLists.dilutions || ['100%', '20%', '10%', '5%', '1%', '0.1%'], liquidCarriers = getLiquidCarriers();
-      const rowsHtml = ordered.map(d => {
-        const neat = isNeatConc(d.conc), concPct = parseConcNumber(d.conc), concOpts = [...new Set([...baseDils, d.conc])].sort((a, b) => parseConcNumber(b) - parseConcNumber(a)), carrierOpts = (!neat && d.solvent && !liquidCarriers.includes(d.solvent)) ? [...liquidCarriers, d.solvent] : liquidCarriers, dateInfo = formatBottleDateAge(d.date);
-        return `<tr><td style="white-space:nowrap;"><select class="shelf-sel is-strength" onchange="updateDilutionField('${mat.id}', '${d.id}', 'conc', this.value)">${concOpts.map(c => `<option value="${escapeHtml(c)}" ${c === d.conc ? 'selected' : ''}>${isNeatConc(c) ? '100% Neat' : escapeHtml(c)}</option>`).join('')}</select></td><td style="white-space:nowrap;">${neat ? `<span class="font-mono" style="color:var(--slateink);">—</span>` : `<select class="shelf-sel" onchange="updateDilutionField('${mat.id}', '${d.id}', 'solvent', this.value)">${carrierOpts.map(c => `<option value="${escapeHtml(c)}" ${c === d.solvent ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}</select>`}</td><td class="num" style="white-space:nowrap;"><span class="shelf-gram-wrap"><input type="number" step="0.1" min="0" value="${d.grams !== undefined && d.grams !== null && d.grams !== '' ? d.grams : ''}" class="shelf-gram-inp" aria-label="Grams left" title="Grams left" onchange="updateDilutionGrams('${mat.id}', '${d.id}', this.value)" /><span class="shelf-of">of</span><input type="number" step="0.1" min="0" value="${bottleFull(d) || ''}" class="shelf-gram-inp" aria-label="Grams when full" title="Grams when full" onchange="updateBottleFull('${mat.id}', '${d.id}', this.value)" /><span class="shelf-of">g</span></span></td><td><div class="shelf-note-cell"><span class="shelf-date-chip" title="${escapeHtml(dateInfo.title)}">${escapeHtml(dateInfo.label)}</span><input type="text" class="shelf-note-inp" value="${escapeHtml(d.note || '')}" placeholder="Add note…" onchange="updateDilutionField('${mat.id}', '${d.id}', 'note', this.value)" /></div></td><td class="shelf-row-actions">${concPct > 0.1 ? `<button type="button" class="shelf-dilute-btn" onclick="openMakeDilutionDrawer('${d.id}')">Dilute →</button>` : ''}<button type="button" class="btn-ghost" style="padding:2px 5px;" onclick="removeDilutionFromMat('${mat.id}', '${d.id}')">✕</button></td></tr>`;
-      }).join('');
-      host.innerHTML = `<div class="shelf-table-wrap"><table class="shelf-table"><thead><tr><th style="width:124px;">Strength</th><th style="width:108px;">Carrier</th><th class="num" style="width:150px;">Left / full</th><th>Mixed / Note</th><th style="width:112px;"></th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
-      if (activeBottleDrawer === 'make') { populateMakeDilSourceSelect(); recalculateInlineMakeDilution(); }
+    /* ----- v5.6 BOTTLES UNDER THE SELECTED ROW -----
+       One panel, moved to whichever row is open: the selected one in Organ, the one pressed in Formulas (openPick).
+       On a phone in Organ, or when the list isn't showing that row, it sits at the top of the item's page instead. */
+    let openPick = '', openBottleId = '', bottlesFolded = false, bottleKey = '';
+    function openPickRow(id) { if (openPick === id) return; openPick = id; openBottleId = ''; closeBottleDrawers(); }
+    function markOpenPick() { document.querySelectorAll('#tm-body [data-pick]').forEach(r => r.classList.toggle('selected', r.dataset.pick === openPick)); }
+    function bottleMaterial() {
+      if (workspaceView !== 'formulas') return getActiveMaterial();
+      if (!openPick || (organMode === 'accords' && blindMode)) return null;
+      return organMode === 'accords' ? accordPageMaterial(openPick) : materials.find(m => m.id === openPick && !m.accordRecipe) || null;
     }
+    // Pressing the row that is already open folds its bottles away again
+    function pickOrganRow(id) {
+      const accords = organMode === 'accords', same = id === (accords ? selectedAccordId : selectedId);
+      if (same && !NARROW.matches) { bottlesFolded = !bottlesFolded; return renderBottlePanel(); }
+      if (accords) selectAccordLibraryRecord(id); else pickMaterial(id);
+      showOpenBottles();
+    }
+    // Rolls the list just enough to show the bottles that opened, without losing their row
+    function showOpenBottles() {
+      const row = bottleRow(), panel = document.getElementById('bottle-panel'), list = row?.parentElement; if (!list || panel.parentElement !== list) return;
+      const box = list.getBoundingClientRect(), over = panel.getBoundingClientRect().bottom - box.bottom, room = row.getBoundingClientRect().top - box.top - 4; if (over > 0 && room > 0) list.scrollTop += Math.min(over, room);
+    }
+    function pickTrialRow(id) {
+      if (organMode === 'accords') { peekAccord(id); if (peekAccordId) openPickRow(peekAccordId); else openPickRow(''); }
+      else openPickRow(openPick === id ? '' : id);
+      markOpenPick(); renderBottlePanel(); showOpenBottles();
+    }
+    // Going between Organ and Formulas keeps the same row open, so the list doesn't move
+    function carryOpenRow(view) {
+      closeBottleDrawers(); const accords = organMode === 'accords';
+      if (view === 'formulas') { if (!NARROW.matches) openPick = bottlesFolded ? '' : (accords ? selectedAccordId : selectedId) || ''; return; }
+      bottlesFolded = !openPick && !NARROW.matches; if (!openPick) return;
+      if (accords) selectedAccordId = openPick; else { selectedId = openPick; try { localStorage.setItem(LAST_SELECTED_KEY, openPick); } catch (_) {} }
+    }
+    function bottleRow() {
+      if (workspaceView === 'formulas') return openPick ? document.querySelector(`#tm-body [data-pick="${CSS.escape(openPick)}"]`) : null;
+      return document.querySelector(organMode === 'accords' ? '#accord-library-list [data-accord-id].selected' : '#material-list [data-mat-id].selected');
+    }
+    // Fills a list without lifting out the open panel, so the cursor and anything half typed stay put
+    function fillList(el, html) {
+      const panel = document.getElementById('bottle-panel'); if (panel.parentElement !== el) { el.innerHTML = html; return; }
+      const top = el.scrollTop, box = document.createElement('template'); box.innerHTML = html;
+      const rows = [...box.content.children], key = workspaceView === 'formulas' ? openPick : organMode === 'accords' ? selectedAccordId : selectedId, at = rows.findIndex(r => (r.dataset.pick || r.dataset.accordId || r.dataset.matId) === key);
+      [...el.childNodes].forEach(n => { if (n !== panel) n.remove(); });
+      panel.before(...rows.slice(0, at + 1)); panel.after(...rows.slice(at + 1)); el.scrollTop = top;
+    }
+    function renderBottlePanel(force = false) {
+      const panel = document.getElementById('bottle-panel'), mat = bottleMaterial(), inTrials = workspaceView === 'formulas', row = bottleRow();
+      const onPage = NARROW.matches && (!inTrials || peekAccordId === openPick), slot = document.getElementById(inTrials ? 'peek-bottle-slot' : organMode === 'accords' ? 'accord-bottle-slot' : 'mat-bottle-slot');
+      const inList = row && !(onPage && slot), show = mat && (inList ? inTrials || !bottlesFolded : slot && (!inTrials || onPage));
+      const busy = panel.contains(document.activeElement) ? document.activeElement : liftedFrom, move = go => { go(); if (busy?.isConnected && document.activeElement !== busy) busy.focus({ preventScroll: true }); }; liftedFrom = null;
+      if (!show) { const park = document.getElementById('bottle-park'); if (panel.parentElement !== park) park.append(panel); return; }
+      if (inList ? panel.previousElementSibling !== row || panel.parentElement !== row.parentElement : panel.parentElement !== slot) move(() => inList ? row.after(panel) : slot.append(panel));
+      panel.classList.toggle('on-page', !inList);
+      renderBottleLines(mat, force);
+    }
+    // Called before a page the panel may be sitting on is drawn again, which would throw the panel away with it
+    let liftedFrom = null;
+    function liftBottlePanel() { const panel = document.getElementById('bottle-panel'); if (!panel.closest('#accord-library-detail, #accord-peek')) return; if (panel.contains(document.activeElement)) liftedFrom = document.activeElement; document.getElementById('bottle-park').append(panel); }
+    function bottleName(d) { return isNeatConc(d.conc) ? 'Neat' : `${d.conc} ${d.solvent || ''}`.trim(); }
+    function renderBottleLines(mat, force) {
+      const host = document.getElementById('active-dilutions-list'), sumEl = document.getElementById('dilution-summary'), noteEl = document.getElementById('bottle-changed'), stockEl = document.getElementById('edit-stock-status'), dils = mat.dilutions || [], inTrial = workspaceView === 'formulas' && getActiveFormula();
+      document.getElementById('stock-status-row').classList.toggle('hidden', isMaterialMasked(mat)); if (document.activeElement !== stockEl) stockEl.value = mat.stockStatus || 'In Stock';
+      const neatEq = dils.reduce((n, d) => n + bottleGrams(d) * (parseConcNumber(d.conc) / 100), 0); sumEl.textContent = dils.length > 1 && neatEq > 0 ? `${neatEq >= 1 ? neatEq.toFixed(1) : formatBenchGrams(neatEq)} g neat in all` : '';
+      const changed = Boolean(mat.accordRecipe) && dils.length > 0 && accordRecipeChanged(mat); noteEl.classList.toggle('hidden', !changed);
+      noteEl.innerHTML = changed ? `The recipe has changed since you made this. <button type="button" class="link-btn amber" onclick="updateAccordMaterial('${escapeHtml(mat.id)}')">Use the current recipe</button>` : '';
+      const used = new Set(inTrial && !isVersionMasked(inTrial) ? inTrial.lines.map(l => lineBottle(l, mat)?.id).filter(Boolean) : []);
+      const baseDils = customLists.dilutions || ['100%', '20%', '10%', '5%', '1%', '0.1%'], carriers = getLiquidCarriers(), id = escapeHtml(mat.id);
+      const html = !dils.length ? `<div class="bl-none"><span>No bottles yet.</span><button type="button" class="link-btn amber" onclick="quickLogPresetBottle('100%', 'Neat', 10)">Log 10 g neat</button><button type="button" class="link-btn amber" onclick="openMakeDilutionDrawer(null, 10, 10)">Make 10 g at 10% ${escapeHtml(carriers[0])}</button></div>`
+        : [...dils].sort((a, b) => (parseConcNumber(b.conc) - parseConcNumber(a.conc)) || String(b.date || '').localeCompare(String(a.date || ''))).map(d => {
+        const did = escapeHtml(d.id), neat = isNeatConc(d.conc), age = formatBottleDateAge(d.date), open = d.id === openBottleId, call = (fn, extra = '') => `${fn}('${id}', '${did}'${extra}, this.value)`, opts = (list, cur, text) => list.map(c => `<option value="${escapeHtml(c)}" ${c === cur ? 'selected' : ''}>${escapeHtml(text(c))}</option>`).join('');
+        const line = `<div class="bl-line ${open ? 'open' : ''} ${used.has(d.id) ? 'in-trial' : ''}" data-bottle="${did}" title="${inTrial ? 'Drag it into the trial, or click to edit' : 'Click to edit'}" onclick="toggleBottleLine('${did}')">${inTrial ? `<button type="button" class="tm-add" aria-label="Add this ${escapeHtml(bottleName(d))} bottle to the trial" title="Add this bottle to the open trial" onclick="event.stopPropagation(); addBottleToTrial('${did}')">+</button>` : ''}${fillBarHtml({ dilutions: [d] })}<strong>${escapeHtml(bottleName(d))}</strong><span class="bl-info">${escapeHtml([d.date ? age.label : '', d.note].filter(Boolean).join(' · '))}</span><span class="bl-left">${Number(bottleGrams(d).toFixed(2))} g left</span><button type="button" class="bl-edit" aria-expanded="${open}" aria-label="Edit this ${escapeHtml(bottleName(d))} bottle" onclick="event.stopPropagation(); toggleBottleLine('${did}')">${open ? 'Done' : 'Edit'}</button></div>`;
+        if (!open) return line;
+        return line + `<div class="bl-edit-box" data-bottle-edit="${did}"><label>Strength<select data-f="conc" class="select-field is-strength" onchange="${call('updateDilutionField', ", 'conc'")}">${opts([...new Set([...baseDils, d.conc])].sort((a, b) => parseConcNumber(b) - parseConcNumber(a)), d.conc, c => isNeatConc(c) ? '100% Neat' : c)}</select></label>${neat ? '' : `<label>Carrier<select data-f="solvent" class="select-field" onchange="${call('updateDilutionField', ", 'solvent'")}">${opts([...new Set([...carriers, d.solvent].filter(Boolean))], d.solvent, c => c)}</select></label>`}<label>Grams left<input data-f="grams" type="number" step="0.1" min="0" inputmode="decimal" class="input-field" aria-label="Grams left" value="${d.grams ?? ''}" onchange="${call('updateDilutionGrams')}" /></label><label>When full<input data-f="full" type="number" step="0.1" min="0" inputmode="decimal" class="input-field" aria-label="Grams when full" value="${bottleFull(d) || ''}" onchange="${call('updateBottleFull')}" /></label><label class="bl-wide">Note<input data-f="note" type="text" class="input-field" placeholder="Add note…" value="${escapeHtml(d.note || '')}" onchange="${call('updateDilutionField', ", 'note'")}" /></label><div class="bl-actions">${d.date ? `<span title="${escapeHtml(age.title)}">${escapeHtml(age.title.replace(/ \(.*/, ''))}</span>` : ''}${parseConcNumber(d.conc) > 0.1 ? `<button type="button" class="btn-outline" onclick="openMakeDilutionDrawer('${did}')">Dilute</button>` : ''}<button type="button" class="btn-outline" onclick="removeDilutionFromMat('${id}', '${did}')">Delete</button></div></div>`;
+      }).join('');
+      const key = mat.id + html; if (!force && key === bottleKey) return; bottleKey = key;
+      const el = document.activeElement, field = host.contains(el) ? el.dataset.f : '', on = field && el.closest('[data-bottle-edit]').dataset.bottleEdit; host.innerHTML = html;
+      const back = field && host.querySelector(`[data-bottle-edit="${CSS.escape(on)}"] [data-f="${field}"]`);
+      if (back) { back.focus({ preventScroll: true }); if (el.tagName === 'INPUT') { if (!force && el.value !== el.defaultValue) back.value = el.value; else back.select(); } }
+      if (activeBottleDrawer === 'make') recalculateInlineMakeDilution();
+    }
+    function toggleBottleLine(id) { openBottleId = openBottleId === id ? '' : id; renderBottlePanel(true); if (openBottleId) document.querySelector('.bl-edit-box')?.scrollIntoView({ block: 'nearest' }); }
+    // Redraws once the cursor has reached the next box, so Tab goes from one to the other
+    function afterBottleEdit(force = true) {
+      const draw = () => { populateFormulaMaterialSelect(); renderFilteredViews(); renderBottlePanel(force); if (workspaceView === 'formulas') renderFormulaLinesAndKpis(); };
+      if (window.event?.type === 'change') setTimeout(draw); else draw();
+    }
+    function updateBottleStock(val) { const mat = bottleMaterial(); if (!mat) return; mat.stockStatus = val; saveData(); populateCompareSelect(); afterBottleEdit(); }
     function updateDilutionField(matId, dilId, field, val) {
       const m = materials.find(x => x.id === matId), entry = m?.dilutions.find(d => d.id === dilId); if (!entry) return;
       if (field === 'conc') { const neat = isNeatConc(val); entry.conc = neat ? '100%' : val; if (neat) entry.solvent = 'Neat'; else if (!entry.solvent || /^neat$/i.test(String(entry.solvent).trim())) entry.solvent = getLiquidCarriers()[0]; autoMarkInStockIfDiluted(m, entry.conc); }
       else if (field === 'solvent') entry.solvent = isNeatConc(entry.conc) ? 'Neat' : val;
       else if (field === 'note') entry.note = String(val || '').trim();
-      saveData(); populateFormulaMaterialSelect(); renderFilteredViews(); if (m.id === getActiveMaterial()?.id) renderActiveDilutions(m); if (workspaceView === 'formulas') renderFormulaLinesAndKpis();
+      saveData(); afterBottleEdit();
     }
-    function updateDilutionGrams(matId, dilId, val) { const m = materials.find(x => x.id === matId), entry = m?.dilutions.find(d => d.id === dilId); if (entry) { const fresh = entry.date === todayIsoDate() && bottleFull(entry) === bottleGrams(entry); entry.grams = Math.max(0, parseFloat(val) || 0); if (fresh) entry.full = entry.grams; /* still putting in the size of a new bottle */ saveData(); populateFormulaMaterialSelect(); renderFilteredViews(); if (m.id === getActiveMaterial()?.id) renderActiveDilutions(m); if (workspaceView === 'formulas') renderFormulaLinesAndKpis(); } }
-    function removeDilutionFromMat(matId, dilId) { const m = materials.find(x => x.id === matId); if (m) { m.dilutions = (m.dilutions || []).filter(d => d.id !== dilId); saveData(); populateFormulaMaterialSelect(); renderFilteredViews(); if (m.id === selectedId) renderDetailEditor(); if (workspaceView === 'formulas') renderFormulaLinesAndKpis(); } }
+    function updateDilutionGrams(matId, dilId, val) {
+      const entry = materials.find(x => x.id === matId)?.dilutions.find(d => d.id === dilId); if (!entry) return;
+      const fresh = entry.date === todayIsoDate() && bottleFull(entry) === bottleGrams(entry); entry.grams = Math.max(0, parseFloat(val) || 0); if (fresh) entry.full = entry.grams; // still putting in the size of a new bottle
+      saveData(); afterBottleEdit();
+    }
+    function removeDilutionFromMat(matId, dilId) {
+      const m = materials.find(x => x.id === matId), at = m ? m.dilutions.findIndex(d => d.id === dilId) : -1; if (at < 0) return;
+      const [gone] = m.dilutions.splice(at, 1); if (openBottleId === dilId) openBottleId = ''; saveData(); renderDetailEditor(); afterBottleEdit();
+      showToast(`Deleted the ${bottleName(gone)} bottle`, 'info', { label: 'Undo', run: () => { const now = materials.find(x => x.id === matId); if (!now || now.dilutions.some(d => d.id === dilId)) return; now.dilutions.splice(at, 0, gone); saveData(); renderDetailEditor(); afterBottleEdit(); } });
+    }
+    // The bottle a trial line was added from, while that bottle still exists at the line's strength
+    function lineBottle(l, mat) { return l.bottleId ? (mat?.dilutions || []).find(d => d.id === l.bottleId && Math.abs(parseConcNumber(d.conc) - (parseFloat(l.bottleConcPct) || 100)) < 0.05) || null : null; }
+    function addBottleToTrial(bottleId, nearLineId = '', pos = 'after') { if (openPick) addToTrial(openPick, nearLineId, pos, bottleId); }
     function stripCheckRowHtml(log, time, updateFn, removeFn) {
       return `<div class="strip-row"><span class="strip-time">${escapeHtml(time)}</span><span class="grow-text" data-value="${escapeHtml(log.text)}"><textarea rows="1" id="strip-${escapeHtml(log.id)}" aria-label="Strip check at ${escapeHtml(log.timestamp)}" placeholder="What do you smell?" class="input-field" oninput="this.parentNode.dataset.value = this.value; ${updateFn}('${escapeHtml(log.id)}', this.value)">${escapeHtml(log.text)}</textarea></span><button type="button" class="btn-ghost" aria-label="Remove strip check" onclick="${removeFn}('${escapeHtml(log.id)}')">✕</button></div>`;
     }
@@ -5666,7 +5754,7 @@
       saveData(); updateWheelAndReadouts(mat); renderPrecisionSliders(getEffectiveBearings(mat)); renderFilteredViews(); showToast('Centered');
     }
     function addDilutionToActive() {
-      const mat = getActiveMaterial(); if (!mat) return;
+      const mat = bottleMaterial(); if (!mat) return;
       const conc = document.getElementById('quick-dil-conc').value, neat = isNeatConc(conc), solvent = neat ? 'Neat' : document.getElementById('quick-dil-solvent').value;
       if (conc === EDIT_LIST_SENTINEL || (!neat && solvent === EDIT_LIST_SENTINEL)) return;
       const grams = Math.max(0, parseFloat(document.getElementById('quick-dil-grams').value) || 0), note = document.getElementById('quick-dil-note').value.trim();
@@ -6563,7 +6651,7 @@
       const f = getActiveFormula(), l = f?.lines.find(x => x.id === lineId); if (!l) return;
       if (field === 'bottleConcPct') {
         const prevPct = parseFloat(l.bottleConcPct) || 100, nextPct = parseFloat(value); if (!isFinite(nextPct) || nextPct <= 0 || nextPct > 100) return;
-        const prevGrams = parseFloat(l.grams) || 0; l.bottleConcPct = nextPct;
+        const prevGrams = parseFloat(l.grams) || 0; l.bottleConcPct = nextPct; delete l.bottleId; // another strength is another bottle
         if (prevGrams > 0 && prevPct > 0) {
           const neatGrams = prevGrams * (prevPct / 100), nextDose = Number((neatGrams / (nextPct / 100)).toFixed(6));
           l.grams = nextDose; const mat = materials.find(m => m.id === l.materialId);
@@ -6665,7 +6753,7 @@
       const f = getActiveFormula(); if (!f || nextVal === 'mixed') return;
       const nextDil = parseFloat(nextVal); if (isNaN(nextDil) || nextDil <= 0 || nextDil > 100) return;
       const lines = Array.isArray(f.lines) ? f.lines : [];
-      lines.forEach(l => { const curG = parseFloat(l.grams) || 0, curPct = parseFloat(l.bottleConcPct) || 100, neatG = curG * (curPct / 100); l.bottleConcPct = nextDil; l.grams = neatG > 0 ? Number((neatG / (nextDil / 100)).toFixed(6)) : 0; });
+      lines.forEach(l => { const curG = parseFloat(l.grams) || 0, curPct = parseFloat(l.bottleConcPct) || 100, neatG = curG * (curPct / 100); if (Math.abs(curPct - nextDil) > 0.001) delete l.bottleId; l.bottleConcPct = nextDil; l.grams = neatG > 0 ? Number((neatG / (nextDil / 100)).toFixed(6)) : 0; });
       f.accordDilutionPct = nextDil; saveFormulas(true); renderFormulaBench();
       toastRecipeChange(`All ${lines.length} row(s) set to ${nextDil === 100 ? '100% Neat' : nextDil + '%'} · Total DOSE now ${formatBenchGrams(lines.reduce((s, l) => s + (parseFloat(l.grams) || 0), 0))} g`);
     }
@@ -6915,7 +7003,7 @@
         const g = parseFloat(l.grams) || 0, bPct = parseFloat(l.bottleConcPct) || 100, neatG = g * (bPct / 100), pctOfNeat = totalNeatG > 0 ? (neatG / totalNeatG) * 100 : 0, pctInFinished = effectiveFinishedG > 0 ? (neatG / effectiveFinishedG) * 100 : 0, shareDisplay = isPermille ? (pctOfNeat * 10).toFixed(1) : pctOfNeat.toFixed(2);
         const note = mat ? (normalizePyramidNote(mat.pyramidNote) || inferPyramidNote(mat)) : 'Heart';
         partsOfMaterial(mat).forEach(p => { const n = p.mat ? (normalizePyramidNote(p.mat.pyramidNote) || inferPyramidNote(p.mat)) : 'Heart', x = neatG * p.share; if (n === 'Top') topG += x; else if (n === 'Base') baseG += x; else heartG += x; });
-        const unbottled = mat?.accordRecipe && !mat.dilutions.length, mismatch = unbottled ? '' : materialDilutionMismatch(mat, bPct); if (mismatch) bottleWarns.push(mismatch);
+        const own = lineBottle(l, mat), unbottled = mat?.accordRecipe && !mat.dilutions.length, mismatch = unbottled ? '' : materialDilutionMismatch(mat, bPct); if (mismatch) bottleWarns.push(mismatch);
         const loggedBottles = [...new Set((mat?.dilutions || []).map(d => d.conc).filter(Boolean))], stockLabel = mat?.stockStatus || 'In Stock', isStockWarn = stockLabel === 'Out of Stock' || stockLabel === 'Needs Dilution';
         let warnLine = ''; if (unbottled) warnLine = ''; else if (isStockWarn && !loggedBottles.length) warnLine = `${stockLabel} · no bottle logged`; else if (mismatch) warnLine = loggedBottles.length ? `Shelf: ${loggedBottles.join(', ')} (no ${bPct === 100 ? 'Neat' : bPct + '%'})` : `${stockLabel} · no bottle logged`; else if (isStockWarn) warnLine = `${stockLabel} · shelf: ${loggedBottles.join(', ')}`;
         const lineOver = overByLineId[l.id]; let ifraAlertPill = '';
@@ -6926,7 +7014,7 @@
         const displayName = !mat ? 'Unknown' : (masked ? `Blind Sample ${mat.code}` : (mat.name || 'Untitled'));
         const stockBtn = mat ? `<button type="button" class="ws-code-btn" title="${escapeHtml(mat.accordRecipe ? `Open ${displayName}` : `${mat.code} ${displayName} — ${stockLabel}. Click to inspect in Organ.`)}" onclick="${mat.accordRecipe ? 'openAccordSource' : 'jumpToOrganMaterialFromAccord'}('${mat.id}')">${mat.accordRecipe && !mat.dilutions.length ? '' : stockDotHtml(mat)}<span>${mat.accordRecipe && codeOf(mat) === mat.code ? 'Open' : escapeHtml(codeOf(mat))}</span></button>` : `<span>—</span>`;
         const rowClasses = [isAnchor ? 'ws-anchor-row' : '', l.id === activeFormulaLineId ? 'ws-active-row' : ''].filter(Boolean).join(' ');
-        return `<tr data-line-id="${escapeHtml(l.id)}" class="${rowClasses}" title="Right-click to remove · Drag up or down to reorder · Click to activate and use ↑/↓ keys"><td><div class="ws-code-cell"><span class="ws-drag-grip" aria-hidden="true">⋮⋮</span>${star}${stockBtn}</div></td><td><div class="ws-mat-row"><span class="ws-mat-name" style="${masked ? 'font-style:italic; color:var(--slateink);' : ''}">${escapeHtml(displayName)}</span>${masked ? '' : `<span class="accord-tier-pill ${note.toLowerCase()}">${mat?.accordRecipe ? mat.code : note.toUpperCase()}</span>`}${ifraAlertPill}</div>${mat?.accordRecipe && !masked && accordRecipeChanged(mat) ? `<div class="ws-warn-sub">The recipe changed since. <button type="button" class="link-btn amber" onclick="updateAccordMaterial('${escapeHtml(mat.id)}')">Update</button></div>` : ''}${warnLine ? `<div class="ws-warn-sub">⚠ ${escapeHtml(warnLine)}</div>` : ''}<div id="role-${l.id}" class="${l.roleNote ? '' : 'hidden'}" style="margin-top:4px;"><input type="text" class="tbl-input" style="width:100%; font-size:11px;" placeholder="Role note…" value="${escapeHtml(l.roleNote || '')}" onchange="updateFormulaLine('${l.id}', 'roleNote', this.value)" /></div></td><td class="num"><input type="number" step="any" min="0" class="ws-weigh-inp" value="${formatBenchGrams(g)}" onchange="updateFormulaLine('${l.id}', 'grams', this.value)" />${activeSubHtml}</td><td class="num"><select class="ws-dil-sel" onchange="updateFormulaLine('${l.id}', 'bottleConcPct', this.value)">${dilOpts.map(p => `<option value="${p}" ${Math.abs(bPct - p) < 0.001 ? 'selected' : ''}>${p === 100 ? '100%' : p + '%'}</option>`).join('')}</select></td><td class="num"><span class="ws-fin-pct">${pctInFinished.toFixed(2)}%</span></td><td class="num"><div class="ws-share-wrap"><input type="number" step="any" min="0" class="ws-share-inp" value="${shareDisplay}" onchange="updateFormulaLineShare('${l.id}', this.value)" /><span class="ws-share-unit">${isPermille ? '‰' : '%'}</span></div></td><td class="ws-row-actions"><button type="button" class="btn-ghost" title="Duplicate" onclick="duplicateFormulaLine('${l.id}')">⧉</button><button type="button" class="btn-ghost" title="Role note" onclick="(function(){const el=document.getElementById('role-${l.id}'); if(el) el.classList.toggle('hidden');})()">✎</button><button type="button" class="btn-ghost" title="Remove row" onclick="removeFormulaLine('${l.id}')">✕</button></td></tr>`;
+        return `<tr data-line-id="${escapeHtml(l.id)}" class="${rowClasses}" title="Right-click to remove · Drag up or down to reorder · Click to activate and use ↑/↓ keys"><td><div class="ws-code-cell"><span class="ws-drag-grip" aria-hidden="true">⋮⋮</span>${star}${stockBtn}</div></td><td><div class="ws-mat-row"><span class="ws-mat-name" style="${masked ? 'font-style:italic; color:var(--slateink);' : ''}">${escapeHtml(displayName)}</span>${masked ? '' : `<span class="accord-tier-pill ${note.toLowerCase()}">${mat?.accordRecipe ? mat.code : note.toUpperCase()}</span>`}${ifraAlertPill}</div>${mat?.accordRecipe && !masked && accordRecipeChanged(mat) ? `<div class="ws-warn-sub">The recipe changed since. <button type="button" class="link-btn amber" onclick="updateAccordMaterial('${escapeHtml(mat.id)}')">Update</button></div>` : ''}${own ? `<div class="ws-bottle-sub">${escapeHtml(`From your ${bottleName(own)} bottle · ${Number(bottleGrams(own).toFixed(2))} g left`)}</div>` : ''}${warnLine ? `<div class="ws-warn-sub">⚠ ${escapeHtml(warnLine)}</div>` : ''}<div id="role-${l.id}" class="${l.roleNote ? '' : 'hidden'}" style="margin-top:4px;"><input type="text" class="tbl-input" style="width:100%; font-size:11px;" placeholder="Role note…" value="${escapeHtml(l.roleNote || '')}" onchange="updateFormulaLine('${l.id}', 'roleNote', this.value)" /></div></td><td class="num"><input type="number" step="any" min="0" class="ws-weigh-inp" value="${formatBenchGrams(g)}" onchange="updateFormulaLine('${l.id}', 'grams', this.value)" />${activeSubHtml}</td><td class="num"><select class="ws-dil-sel" onchange="updateFormulaLine('${l.id}', 'bottleConcPct', this.value)">${dilOpts.map(p => `<option value="${p}" ${Math.abs(bPct - p) < 0.001 ? 'selected' : ''}>${p === 100 ? '100%' : p + '%'}</option>`).join('')}</select></td><td class="num"><span class="ws-fin-pct">${pctInFinished.toFixed(2)}%</span></td><td class="num"><div class="ws-share-wrap"><input type="number" step="any" min="0" class="ws-share-inp" value="${shareDisplay}" onchange="updateFormulaLineShare('${l.id}', this.value)" /><span class="ws-share-unit">${isPermille ? '‰' : '%'}</span></div></td><td class="ws-row-actions"><button type="button" class="btn-ghost" title="Duplicate" onclick="duplicateFormulaLine('${l.id}')">⧉</button><button type="button" class="btn-ghost" title="Role note" onclick="(function(){const el=document.getElementById('role-${l.id}'); if(el) el.classList.toggle('hidden');})()">✎</button><button type="button" class="btn-ghost" title="Remove row" onclick="removeFormulaLine('${l.id}')">✕</button></td></tr>`;
       }).join('') : `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--slateink);">Add lines above to build this sub trial.</td></tr>`;
 
       if (lines.length) {
@@ -7108,7 +7196,7 @@
       mixDraft = { formulaId: f.id, lines: lines.map(l => {
         const mat = materials.find(m => m.id === l.materialId), pct = parseFloat(l.bottleConcPct) || 100, grams = parseFloat(l.grams);
         const fits = (mat?.dilutions || []).filter(d => Math.abs(parseConcNumber(d.conc) - pct) < 0.05).map(d => { if (!left.has(d.id)) left.set(d.id, parseFloat(d.grams) || 0); return d; }).sort((a, b) => left.get(b.id) - left.get(a.id));
-        const pick = fits.find(d => left.get(d.id) > 0); if (pick) left.set(pick.id, left.get(pick.id) - grams);
+        const own = lineBottle(l, mat), pick = own && left.get(own.id) > 0 ? own : fits.find(d => left.get(d.id) > 0); if (pick) left.set(pick.id, left.get(pick.id) - grams);
         return { materialId: l.materialId, pct, grams, weighed: grams, roleNote: l.roleNote || '', bottles: fits.map(d => d.id), bottleId: pick?.id || '' };
       }) };
       document.getElementById('mix-title').textContent = formulaFullTitle(f); document.getElementById('mix-date').value = todayIsoDate(); document.getElementById('mix-remind').value = '';
