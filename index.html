@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.7)</title>
+  <title>Marlon’s Organ — private bench book (v6.7.1)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -899,9 +899,10 @@
     .bubble-hdr { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 18px; cursor: pointer; -webkit-user-select: none; user-select: none; } .bubble-hdr:hover { background: var(--row-hover); }
     .bubble-name { flex: 0 1 auto; min-width: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; } .bubble-hdr .formula-rename-input { flex: 1; } .bubble-count { flex: none; margin-left: auto; font-size: 11.5px; color: var(--slateink); }
     .bubble-trials { display: grid; grid-template-columns: minmax(0, 1fr); padding: 2px 4px 4px 0; }
-    .step { position: relative; padding: 4px 0 4px 34px; } .step::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--inst-cyan-border); } .step:first-child::before { top: 24px; } .step:last-child::before { bottom: auto; height: 24px; } .step:first-child:last-child::before { display: none; }
+    .step { position: relative; padding: 4px 0 4px 34px; } .step::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--inst-cyan-border); } .step:first-child::before { top: 24px; } .step:is(:last-child, :has(+ .bubble-add))::before { bottom: auto; height: 24px; } .step:first-child:is(:last-child, :has(+ .bubble-add))::before { display: none; }
     .step-dot { position: absolute; left: 9px; top: 17px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--slateink); background: var(--glass-solid); } .step-dot.keep { border-color: var(--botanical); background: var(--botanical); } .step-dot.rework { border-color: var(--warn); background: var(--warn); } .step-dot.drop { border-color: var(--danger); background: var(--danger); }
     .step-was { font-weight: 400; color: var(--slateink); } .step-name { flex: 1 0 100%; font-family: var(--font-sans); font-size: 12px; } .step-verdict { margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--slateink); overflow-wrap: anywhere; } .step-verdict b { font-weight: 600; } .step-verdict b.keep { color: var(--botanical); } .step-verdict b.rework { color: var(--warn); } .step-verdict b.drop { color: var(--danger); }
+    .bubble-add { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 0 4px 34px; } .bubble-add .btn-outline { padding: 7px 14px; font-size: 12.5px; } .bubble-add .link-btn { padding: 6px 2px; font-size: 12.5px; color: var(--slateink); }
     .step.drop-above::after, .step.drop-below::after { content: ''; position: absolute; left: 34px; right: 0; height: 3px; border-radius: 3px; background: var(--amberlab); } .step.drop-above::after { top: -1.5px; } .step.drop-below::after { bottom: -1.5px; } #formula-list .bubble .formula-group-card { background: var(--surface); }
     #formula-list .bubble-drop { outline: 2px solid var(--amberlab); outline-offset: -1px; } .formula-group-card.st-dragging { opacity: 0.4; }
     #bubble-out { display: none; } #trials-dock { position: relative; } body.bubble-leaving #bubble-out { display: block; position: absolute; left: 18px; right: 18px; bottom: 12px; z-index: 2; padding: 12px; background: var(--glass-solid); border: 1.5px dashed var(--slateink); border-radius: 18px; text-align: center; font-size: 13px; color: var(--slateink); } body.bubble-leaving #bubble-out.is-over { border: 1.5px solid var(--amberlab); color: var(--amberlab); font-weight: 600; }
@@ -4784,10 +4785,10 @@
       if (accordId || (pick && inAccords)) return [['Delete this accord', () => deleteLibraryAccord(accordId || pick)], ['Duplicate', () => duplicateAccord(accordId || pick)], ['Edit', () => startAccordEdit(accordId || pick)], ['Load all materials', () => beginLoadAccordIntoTrial(accordId || pick)]];
       if (matId || pick) return [['Delete this material', () => deleteRowById(matId || pick)]];
       if (lineId) return [['Remove from this sub trial', () => removeFormulaLine(lineId)]];
-      if (trialId) return [['Delete this sub trial', () => deleteFormulaById(trialId)], ['Save as an accord', () => saveTrialAsAccord(trialId)]];
-      if (row.dataset.bubble) return [['Ungroup', () => ungroupBubble(row.dataset.bubble)], ['Rename', () => startInlineRename(`bubgr:${row.dataset.bubble}`)]];
+      if (trialId) return [['Delete this sub trial', () => deleteFormulaById(trialId)], ['Duplicate', () => addVersion(trialId, true)], ['Save as an accord', () => saveTrialAsAccord(trialId)]];
+      if (row.dataset.bubble) return [['Ungroup', () => ungroupBubble(row.dataset.bubble)], ['Rename', () => startInlineRename(`bubgr:${row.dataset.bubble}`)], ['New trial in this bubble', () => createNewFormula(row.dataset.bubble, lastStepRecipe(row.dataset.bubble))]];
       const inside = bubbleOf(key), choices = bubbleChoices(key), line = inside ? bubbleTrials(inside) : [];
-      return [['Delete the whole trial', () => deleteAccord(key)], ['Save as an accord', () => saveTrialAsAccord(subTrialToSave(key))], ...(inside ? [['Take out of the bubble', () => leaveBubble(key)], ...(line.at(-1) !== key ? [['Move down', () => moveInBubble(key, 1)]] : []), ...(line[0] !== key ? [['Move up', () => moveInBubble(key, -1)]] : [])] : []), ...(choices.length ? [[inside ? 'Move to another bubble…' : 'Put in a bubble with…', (x, y) => { const now = document.querySelector(`#formula-list .formula-group-hdr[data-group-key="${CSS.escape(key)}"]`); if (now) openRowMenu(now, x, y, choices); }]] : [])];
+      return [['Delete the whole trial', () => deleteAccord(key)], ['Duplicate', () => duplicateTrial(key)], ['Save as an accord', () => saveTrialAsAccord(subTrialToSave(key))], ...(inside ? [['Take out of the bubble', () => leaveBubble(key)], ...(line.at(-1) !== key ? [['Move down', () => moveInBubble(key, 1)]] : []), ...(line[0] !== key ? [['Move up', () => moveInBubble(key, -1)]] : [])] : []), ...(choices.length ? [[inside ? 'Move to another bubble…' : 'Put in a bubble with…', (x, y) => { const now = document.querySelector(`#formula-list .formula-group-hdr[data-group-key="${CSS.escape(key)}"]`); if (now) openRowMenu(now, x, y, choices); }]] : [])];
     }
     function closeRowMenu() { document.getElementById('row-menu')?.remove(); document.querySelectorAll('.row-menu-target').forEach(r => r.classList.remove('row-menu-target')); }
     function openRowMenu(row, x, y, choices = null) {
@@ -6740,6 +6741,11 @@
       const b = accordIngredientMappings[BUBBLE_KEY + id], rest = bubbleTrials(id).filter(k => k !== key), at = rest.indexOf(next); if (!b) return;
       rest.splice(at < 0 ? rest.length : at + (below ? 1 : 0), 0, key); accordIngredientMappings[BUBBLE_KEY + id] = { ...b, order: rest.map(trialId).join(' ') };
     }
+    // The recipe that the next step starts from: in the last trial, the sub trial that is open, else the newest one you kept, else the newest
+    function lastStepRecipe(id) {
+      const last = accordMembers(bubbleTrials(id).at(-1)).filter(f => !isVersionMasked(f) && f.lines.length);
+      return last.find(f => f.id === selectedFormulaId) || last.findLast(f => f.verdict === 'keep') || last.at(-1) || null;
+    }
     function moveInBubble(key, by) {
       const id = bubbleOf(key), chain = bubbleTrials(id), next = chain[chain.indexOf(key) + by]; if (next) changeBubbles(() => placeInBubble(key, id, next, by > 0), `Moved ${trialName(key)} ${by > 0 ? 'down' : 'up'}`);
     }
@@ -6871,12 +6877,22 @@
       list.addEventListener('click', e => { if (stDragSuppressClick) { stDragSuppressClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
     }
     // Copies one version into the next number of the same accord. Notes and dilutions describe the old vial, so they stay behind.
-    function addVersion(sourceId) {
+    const BLANK_VERSION = { nameTyped: false, formerCode: '', versionPeak: 0, notes: '', subtractiveNotes: '', reSmellNote: '', timedLogs: [], reSmellOn: '', mixes: [], verdict: '', verdictNote: '', dilutions: [] };
+    function copyLines(lines, stamp) { return (lines || []).map((l, i) => ({ ...l, id: `fl-${stamp}-${i}-${Math.random().toString(36).slice(2, 5)}` })); }
+    // A copy of the whole trial, right after it and in the same bubble. Like a new sub trial, it takes the recipes and leaves the notes, verdicts and mixes.
+    function duplicateTrial(key) {
+      const members = accordMembers(key); if (!members.length) return; closeAccordPeek();
+      const now = Date.now(), name = freeAccordName(`${members[0].groupName} copy`), ids = new Map(members.map((f, i) => [f.id, `frm-${now}-${i}`])), bubble = bubbleOf(key), open = members.find(f => f.id === selectedFormulaId) || members[0];
+      const copies = members.map((f, i) => { const c = normalizeFormula({ ...f, ...BLANK_VERSION, nameTyped: f.nameTyped, id: ids.get(f.id), accordId: 'acc-' + now, accordNamedAt: now, groupName: name, copiedFrom: ids.get(f.copiedFrom) || '', lines: copyLines(f.lines, `${now}-${i}`) }, formulas.length + 1); delete c.vialPeak; return c; });
+      formulas.splice(formulas.indexOf(members.at(-1)) + 1, 0, ...copies); if (collapsedFormulaGroups.has(key)) collapsedFormulaGroups.add(accordKey(copies[0])); selectedFormulaId = ids.get(open.id); ensureFormulaVisibleInFilter(copies[0]);
+      if (bubble) { putInBubble(accordKey(copies[0]), bubble); if (accordIngredientMappings[BUBBLE_KEY + bubble].order) placeInBubble(accordKey(copies[0]), bubble, key, true); saveAccordIngredientMappings('bubbles'); }
+      saveFormulas(true); renderFormulaBench(); showItem(); showToast(`Copied ${members[0].groupName}${members.length > 1 ? ` with its ${members.length} sub trials` : ''}`); focusFormulaName('formula-group-name');
+    }
+    function addVersion(sourceId, beside = false) {
       const src = formulas.find(f => f.id === sourceId); if (!src) return;
       const from = versionLabel(src).main, stamp = Date.now(), code = 'v' + nextVersionNumber(accordMembers(accordKey(src)));
-      const lines = (src.lines || []).map((l, i) => ({ ...l, id: 'fl-' + stamp + '-' + i + '-' + Math.random().toString(36).slice(2, 5) }));
-      const f = normalizeFormula({ ...src, id: 'frm-' + stamp, code, name: code, nameTyped: false, copiedFrom: src.id, formerCode: '', versionPeak: 0, notes: '', subtractiveNotes: '', reSmellNote: '', timedLogs: [], reSmellOn: '', mixes: [], verdict: '', verdictNote: '', lines, dilutions: [] }, formulas.length + 1); delete f.vialPeak;
-      insertVersion(f); saveFormulas(true); setFormulaTab('weigh'); renderFormulaBench();
+      const f = normalizeFormula({ ...src, ...BLANK_VERSION, id: 'frm-' + stamp, code, name: code, copiedFrom: src.id, lines: copyLines(src.lines, stamp) }, formulas.length + 1); delete f.vialPeak;
+      insertVersion(f); if (beside) { formulas.splice(formulas.indexOf(f), 1); formulas.splice(formulas.indexOf(src) + 1, 0, f); } saveFormulas(true); setFormulaTab('weigh'); renderFormulaBench();
       showItem(); showToast(`Added a sub trial, copied from ${from}`); focusFormulaName();
     }
 
@@ -7002,11 +7018,14 @@
       if (trialDilDrawerOpen) { populateTrialDilSourceSelect(); recalculateTrialDilution(); }
     }
 
-    function createNewFormula() {
+    // In a bubble, the new trial is its next step: a copy of the recipe before it, or empty. Notes, verdict and mixes belong to the old one and stay there.
+    function createNewFormula(bubble = '', from = null) {
       closeAccordPeek();
-      const now = Date.now(), f = normalizeFormula({ id: 'frm-' + now, accordId: 'acc-' + now, accordNamedAt: now, code: 'v1', name: 'Original', groupName: freeAccordName('New trial'), stage: 'Accord Study', finishedPct: 20, targetGrams: 10, lines: [], dilutions: [] }, formulas.length + 1);
-      insertVersion(f); saveFormulas(true); setFormulaTab('weigh'); renderFormulaBench();
-      showItem(); showToast(`Started ${f.groupName}`); focusFormulaName('formula-group-name');
+      const now = Date.now(), copy = from ? { stage: from.stage, finishedPct: from.finishedPct, targetGrams: from.targetGrams, accordDilutionPct: from.accordDilutionPct, formulaUnit: from.formulaUnit, anchorMaterialId: from.anchorMaterialId, lines: copyLines(from.lines, now) } : {};
+      const f = normalizeFormula({ id: 'frm-' + now, accordId: 'acc-' + now, accordNamedAt: now, code: 'v1', name: 'Original', groupName: freeAccordName('New trial'), stage: 'Accord Study', finishedPct: 20, targetGrams: 10, lines: [], dilutions: [], ...copy }, formulas.length + 1);
+      insertVersion(f); if (bubble) { putInBubble(accordKey(f), bubble); foldedBubbles.delete(bubble); rememberFoldedBubbles(); saveAccordIngredientMappings('bubbles'); } saveFormulas(true); setFormulaTab('weigh'); renderFormulaBench();
+      showItem(); showToast(from ? `Started ${f.groupName} with a copy of ${formulaFullTitle(from)}` : `Started ${f.groupName}`); focusFormulaName('formula-group-name');
+      if (bubble) document.querySelector(`#formula-list [data-trial-id="${CSS.escape(f.id)}"]`)?.closest('.step').scrollIntoView({ block: 'nearest' });
     }
     function deleteFormulaById(id) {
       const f = formulas.find(x => x.id === id); if (!f) return;
@@ -7412,7 +7431,7 @@
       el.innerHTML = groupOrder.map(grp => {
         const id = bubbleOf(grp.key); if (!id) return cardHtml(grp); if (drawn.has(id)) return ''; drawn.add(id);
         const chain = bubbleTrials(id), inside = chain.map(k => groupOrder.find(g => g.key === k)).filter(Boolean), all = chain.length, folded = foldedBubbles.has(id) && !narrowed;
-        return `<div class="bubble" data-bubble-id="${escapeHtml(id)}"><div class="bubble-hdr" data-bubble="${escapeHtml(id)}" onclick="toggleBubble(this.dataset.bubble)"><span class="formula-group-caret">${folded ? '▸' : '▾'}</span><span class="bubble-name" data-rename="bubgr:${escapeHtml(id)}" title="Double-click to rename · right-click for more">${escapeHtml(bubbleName(id))}</span><span class="bubble-count">${inside.length < all ? `${inside.length} of ` : ''}${all} trial${all === 1 ? '' : 's'}</span></div>${folded ? '' : `<div class="bubble-trials">${inside.map(g => { const step = stepOf(chain, chain.indexOf(g.key)); return `<div class="step"><span class="step-dot ${step.verdict}" title="${step.verdict ? `Verdict: ${step.verdict}` : 'No verdict yet'}"></span>${cardHtml(g, step)}</div>`; }).join('')}</div>`}</div>`;
+        return `<div class="bubble" data-bubble-id="${escapeHtml(id)}"><div class="bubble-hdr" data-bubble="${escapeHtml(id)}" onclick="toggleBubble(this.dataset.bubble)"><span class="formula-group-caret">${folded ? '▸' : '▾'}</span><span class="bubble-name" data-rename="bubgr:${escapeHtml(id)}" title="Double-click to rename · right-click for more">${escapeHtml(bubbleName(id))}</span><span class="bubble-count">${inside.length < all ? `${inside.length} of ` : ''}${all} trial${all === 1 ? '' : 's'}</span></div>${folded ? '' : `<div class="bubble-trials">${inside.map(g => { const step = stepOf(chain, chain.indexOf(g.key)); return `<div class="step"><span class="step-dot ${step.verdict}" title="${step.verdict ? `Verdict: ${step.verdict}` : 'No verdict yet'}"></span>${cardHtml(g, step)}</div>`; }).join('')}${narrowed ? '' : `<div class="bubble-add"><button type="button" class="btn-outline" title="${lastStepRecipe(id) ? 'Starts with a copy of the last recipe' : 'Starts empty'}" onclick="createNewFormula('${escapeHtml(id)}', lastStepRecipe('${escapeHtml(id)}'))">+ New trial</button>${lastStepRecipe(id) ? `<button type="button" class="link-btn" onclick="createNewFormula('${escapeHtml(id)}')">or start empty</button>` : ''}</div>`}</div>`}</div>`;
       }).join('');
     }
 
