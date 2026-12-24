@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.6)</title>
+  <title>Marlon’s Organ — private bench book (v6.6.1)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -902,11 +902,14 @@
     .nb-day { margin-top: 26px; } .nb-day h3 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline); font-size: 14px; font-weight: 600; color: var(--charcoal); }
     .nb-note { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 12px; margin: 0 -10px; padding: 10px; border-radius: 14px; cursor: pointer; } .nb-note:hover { background: var(--row-hover); } .nb-note:focus-visible { outline: 2px solid var(--amberlab); }
     .nb-note time { padding-top: 2px; font-size: 12px; color: var(--slateink); white-space: nowrap; } .nb-text { font-size: 14.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .nb-link { padding: 0 6px; border: none; border-radius: 7px; background: var(--amberlight); color: var(--amberlab); font: inherit; font-weight: 600; cursor: pointer; } .nb-link:hover { text-decoration: underline; }
+    .nb-link { padding: 0 6px; border: none; border-radius: 7px; background: var(--amberlight); color: var(--amberlab); font: inherit; font-weight: 600; cursor: pointer; } .nb-link:hover { text-decoration: underline; } .nb-link.is-missing { background: none; color: var(--slateink); font-weight: 500; box-shadow: inset 0 0 0 1px var(--hairline); }
     .nb-empty { margin: 40px 0 24px; text-align: center; font-size: 14px; color: var(--slateink); }
-    .nb-box-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 20px; } #note-text { display: block; width: 100%; min-height: 150px; padding: 12px 14px; font-size: 15px; line-height: 1.5; resize: vertical; }
+    .nb-box-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 20px; } #note-paper { display: grid; height: auto; min-height: 160px; max-height: 46vh; padding: 0; overflow-y: auto; cursor: text; } #note-paper:focus-within { outline: 2px solid var(--amberlab); outline-offset: 1px; }
+    #note-mirror, body #note-text { grid-area: 1 / 1 / 2 / 2; display: block; width: 100%; min-width: 0; height: auto; margin: 0; padding: 12px 14px; border: none; border-radius: 0; background: none; box-shadow: none; outline: none; font-family: var(--font-sans); font-size: 15px; font-weight: 400; line-height: 1.5; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word; resize: none; overflow: hidden; }
+    #note-mirror { color: transparent; pointer-events: none; -webkit-user-select: none; user-select: none; } #note-mirror mark { border-radius: 5px; background: rgba(60, 130, 255, 0.24); box-shadow: 0 0 0 2px rgba(60, 130, 255, 0.24), 0 4px 0 -1px var(--amberlab); color: transparent; } #note-mirror mark.is-missing { background: none; box-shadow: 0 0 0 1px var(--slateink); }
+    #note-links { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; font-size: 12.5px; color: var(--slateink); } #note-links:empty { display: none; } #note-links .nb-link { padding: 3px 9px; }
     .nb-box-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; } #note-delete-btn { margin-right: auto; color: var(--danger); }
-    @media (pointer: coarse) { #note-text, #notebook-search { font-size: 16px; } .nb-note { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
+    @media (pointer: coarse) { #note-mirror, body #note-text, #notebook-search { font-size: 16px; } .nb-note { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
     @media (max-width: 760px) { .header-tools { display: contents; } header .brand { margin-right: auto; } header .view-switch { flex: 1 0 calc(100% - 96px); width: 0; } header .view-switch button { padding: 8px 0; } #add-note-btn { order: 4; padding: 10px 13px; }
       #notebook-view { padding: 16px 16px 22px; } .nb-top .search-box { flex: 1 0 100%; } .nb-note { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 385px) { header .header-top { column-gap: 4px; } .sync-light { padding: 10px 5px; } header :is(#blind-mode-btn, #app-menu > summary) { padding-inline: 9px; } .timer-capsule { padding-left: 8px; } .timer-capsule .btn-dark { padding-inline: 10px; } header .view-switch { flex-basis: calc(100% - 84px); } }
@@ -1948,7 +1951,8 @@
     <div class="modal-box" style="max-width:520px;">
       <div class="editor-section editor-top nb-box-top"><h3 id="note-modal-title" class="section-heading"></h3><span id="note-modal-day" class="section-sub"></span></div>
       <div class="editor-section" style="padding:16px 20px;">
-        <textarea id="note-text" class="input-field" rows="7" aria-label="Note" placeholder="Write anything. #A46 or #V04 becomes a link." oninput="keepNoteDraft()" onkeydown="if(event.key==='Enter' && (event.metaKey || event.ctrlKey)){event.preventDefault();saveNoteBox();}"></textarea>
+        <div id="note-paper" class="input-field" onclick="document.getElementById('note-text').focus()"><div id="note-mirror" aria-hidden="true"></div><textarea id="note-text" class="input-field" rows="7" aria-label="Note" placeholder="Write anything." oninput="keepNoteDraft(); showNoteLinks()" onkeydown="if(event.key==='Enter' && (event.metaKey || event.ctrlKey)){event.preventDefault();saveNoteBox();}"></textarea></div>
+        <div id="note-links" aria-live="polite"></div>
         <div class="nb-box-btns">
           <button type="button" id="note-delete-btn" class="btn-ghost" onclick="deleteOpenNote()">Delete</button>
           <button type="button" class="btn-outline" onclick="closeNoteBox()">Cancel</button>
@@ -5029,13 +5033,27 @@
       const n = Number(code.slice(2)); if (/^#a/i.test(code)) { const accord = accordLibrary.find(a => a.num === n); return accord ? { accord } : null; }
       const f = formulas.find(x => (x.mixes || []).some(m => m.vial === n)); return f ? { f, mix: f.mixes.find(m => m.vial === n) } : null;
     }
-    function noteHtml(text) {
-      let out = '', last = 0;
-      for (const m of text.matchAll(/#[AV]\d{1,5}(?!\w)/gi)) { if (/[\w#&\/]/.test(text[m.index - 1] || '') || !noteTarget(m[0])) continue; out += escapeHtml(text.slice(last, m.index)) + `<button type="button" class="nb-link" onclick="openNoteLink('${m[0]}')">${m[0]}</button>`; last = m.index + m[0].length; }
-      return out + escapeHtml(text.slice(last));
+    // Cuts a text into plain parts and codes: [{ text, code, to }]
+    function noteParts(text) {
+      const parts = []; let last = 0;
+      for (const m of text.matchAll(/#[AV]\d{1,5}(?!\w)/gi)) { if (/[\w#&\/]/.test(text[m.index - 1] || '')) continue; parts.push({ text: text.slice(last, m.index) }, { text: m[0], code: true, to: noteTarget(m[0]) }); last = m.index + m[0].length; }
+      return [...parts, { text: text.slice(last) }];
+    }
+    function noteHtml(text) { return noteParts(text).map(({ text: t, code, to }) => code ? `<button type="button" class="nb-link${to ? '' : ' is-missing'}" title="${to ? 'Open' : 'No such number yet'}" onclick="openNoteLink('${t}')">${t}</button>` : escapeHtml(t)).join(''); }
+    // While you write: codes light up in the text, and the line below says what each one opens
+    function showNoteLinks() {
+      const parts = noteParts(document.getElementById('note-text').value), codes = new Map(parts.filter(p => p.code).map(p => [p.text.toUpperCase(), p.to]));
+      document.getElementById('note-mirror').innerHTML = parts.map(p => p.code ? `<mark class="${p.to ? '' : 'is-missing'}">${p.text}</mark>` : escapeHtml(p.text)).join('') + '\u200b';
+      document.getElementById('note-links').innerHTML = [...codes].map(([code, to]) => to ? `<button type="button" class="nb-link" title="Save the note and open this" onclick="saveNoteAndOpen('${code}')">${code}${blindMode ? '' : ` ${escapeHtml(to.accord ? to.accord.name : formulaFullTitle(to.f))}`}</button>` : `<span>${missingCodeText(code)}</span>`).join('');
+    }
+    function saveNoteAndOpen(code) { saveNoteBox(); if (!openNote) openNoteLink(code); }
+    function noteCodes() { return [accordLibrary.map(a => a.num), vialsOf(formulas).map(m => m.vial)].map(all => all.filter(Boolean).sort((a, b) => a - b)); }
+    function missingCodeText(code) {
+      const isAccord = /^#a/i.test(code), have = noteCodes()[isAccord ? 0 : 1], name = isAccord ? n => accordNumber({ num: n }) : vialText, what = isAccord ? 'accords' : 'mixes';
+      return `There is no ${code.toUpperCase()} yet. ${!have.length ? `You have no ${what} so far.` : have.length === 1 ? `Your only ${what.slice(0, isAccord ? -1 : -2)} is ${name(have[0])}.` : `Your ${what} go from ${name(have[0])} to ${name(have[have.length - 1])}.`}`;
     }
     function openNoteLink(code) {
-      const to = noteTarget(code); if (!to) return showToast(`${code.toUpperCase()} isn’t here anymore`);
+      const to = noteTarget(code); if (!to) return showToast(missingCodeText(code));
       if (to.accord) return openAccordPage(to.accord.id);
       if (to.mix.recipe) openUsedMix(to.f.id, to.mix.id); else openVersion(to.f.id);
     }
@@ -5059,8 +5077,9 @@
       closePops(); openNote = { id: id || NOTE_KEY + Date.now() + Math.random().toString(36).slice(2, 7), was: was ? { ...was } : null, text: String(was?.notes || '') };
       document.getElementById('note-modal-title').textContent = was ? 'Edit note' : 'New note'; document.getElementById('note-delete-btn').classList.toggle('hidden', !was);
       document.getElementById('note-modal-day').textContent = noteDayText(was?.day || todayIsoDate());
-      box.value = text ?? (draft && draft.id === id && draft.text.trim() ? draft.text : openNote.text);
-      document.getElementById('note-modal').classList.remove('hidden'); box.focus(); box.setSelectionRange(box.value.length, box.value.length); box.scrollTop = box.scrollHeight; if (noteBoxChanged()) keepNoteDraft();
+      const [a, v] = noteCodes(), codes = [a.length && accordNumber({ num: a[a.length - 1] }), v.length && vialText(v[v.length - 1])].filter(Boolean); box.placeholder = `Write anything.${codes.length ? ` ${codes.join(' or ')} becomes a link.` : ''}`;
+      box.value = text ?? (draft && draft.id === id && draft.text.trim() ? draft.text : openNote.text); showNoteLinks();
+      document.getElementById('note-modal').classList.remove('hidden'); box.focus(); box.setSelectionRange(box.value.length, box.value.length); const paper = document.getElementById('note-paper'); paper.scrollTop = paper.scrollHeight; if (noteBoxChanged()) keepNoteDraft();
     }
     function shutNoteBox() { openNote = null; clearNoteDraft(); document.getElementById('note-modal').classList.add('hidden'); document.getElementById('note-text').blur(); }
     function closeNoteBox() {
