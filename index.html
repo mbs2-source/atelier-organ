@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.5)</title>
+  <title>Marlon’s Organ — private bench book (v6.6)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -894,6 +894,23 @@
       #trials-fold-btn { pointer-events: none; } #trials-fold-btn::before { display: none; } #trials-dock .formula-sidebar-list { grid-template-columns: minmax(0, 1fr); padding: 0 16px 16px; }
       #tm-open-btn { display: inline-flex; } .tm-head { display: block; padding: 14px 16px; } #tm-fold-btn { display: flex; padding: 4px 0; font-size: 16px; font-weight: 600; } #trial-materials:not(.open) :is(#tm-body, #tm-filters) { display: none; } #trial-materials #tm-body { max-height: 60vh; } #trial-card { order: 1; } #trial-materials { order: 2; } .tm-add { flex-basis: 34px; width: 34px; height: 34px; margin: -6px 0; }
     }
+    /* v6.6 notebook */
+    body.in-notebook main > :not(#notebook-view) { display: none !important; }
+    #add-note-btn { padding: 8px 14px; white-space: nowrap; }
+    #notebook-view { width: 100%; max-width: 820px; margin: 0 auto; padding: 20px 24px 28px; }
+    .nb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; } .nb-top h2 { margin: 0; } .nb-top .search-box { flex: 0 1 300px; order: 0; }
+    .nb-day { margin-top: 26px; } .nb-day h3 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline); font-size: 14px; font-weight: 600; color: var(--charcoal); }
+    .nb-note { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 12px; margin: 0 -10px; padding: 10px; border-radius: 14px; cursor: pointer; } .nb-note:hover { background: var(--row-hover); } .nb-note:focus-visible { outline: 2px solid var(--amberlab); }
+    .nb-note time { padding-top: 2px; font-size: 12px; color: var(--slateink); white-space: nowrap; } .nb-text { font-size: 14.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .nb-link { padding: 0 6px; border: none; border-radius: 7px; background: var(--amberlight); color: var(--amberlab); font: inherit; font-weight: 600; cursor: pointer; } .nb-link:hover { text-decoration: underline; }
+    .nb-empty { margin: 40px 0 24px; text-align: center; font-size: 14px; color: var(--slateink); }
+    .nb-box-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 20px; } #note-text { display: block; width: 100%; min-height: 150px; padding: 12px 14px; font-size: 15px; line-height: 1.5; resize: vertical; }
+    .nb-box-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; } #note-delete-btn { margin-right: auto; color: var(--danger); }
+    @media (pointer: coarse) { #note-text, #notebook-search { font-size: 16px; } .nb-note { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
+    @media (max-width: 760px) { .header-tools { display: contents; } header .brand { margin-right: auto; } header .view-switch { flex: 1 0 calc(100% - 96px); width: 0; } header .view-switch button { padding: 8px 0; } #add-note-btn { order: 4; padding: 10px 13px; }
+      #notebook-view { padding: 16px 16px 22px; } .nb-top .search-box { flex: 1 0 100%; } .nb-note { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 385px) { header .header-top { column-gap: 4px; } .sync-light { padding: 10px 5px; } header :is(#blind-mode-btn, #app-menu > summary) { padding-inline: 9px; } .timer-capsule { padding-left: 8px; } .timer-capsule .btn-dark { padding-inline: 10px; } header .view-switch { flex-basis: calc(100% - 84px); } }
+    @media (max-width: 355px) { #blind-dot, #timer-indicator { display: none; } } @media (min-width: 761px) and (max-width: 960px) { .brand h1 { display: none; } }
     @media (prefers-reduced-transparency: reduce) { :root { --glass: #F6F8FD; } body.dark-studio { --glass: #1B2136; } .detail-card, #organ-side, header .header-top, .blotter-inner { -webkit-backdrop-filter: none; backdrop-filter: none; } header .header-top, .blotter-inner { background: var(--glass-solid); } }
   </style>
 </head>
@@ -904,6 +921,7 @@
       <div class="view-switch" role="group" aria-label="Go to">
         <button type="button" id="view-organ-btn" class="active" onclick="openTab('organ')">Organ</button>
         <button type="button" id="view-formulas-btn" onclick="openTab('formulas')">Formulas</button>
+        <button type="button" id="view-notebook-btn" onclick="openNotebook()">Notebook</button>
       </div>
       <div class="header-tools">
         <button type="button" id="sync-light" class="sync-light" title="No Google Sheet connected. Saved on this device only. Click to connect one." onclick="syncNow()"><span id="sync-dot" class="status-dot off"></span><span id="sync-status-pill">This device only</span></button>
@@ -939,6 +957,7 @@
             <button type="button" onclick="exportCSV()">Export materials (CSV)</button>
           </div>
         </details>
+        <button type="button" id="add-note-btn" class="btn-amber" title="Write a note for the notebook" onclick="openNoteBox()">+ Note</button>
         <input type="file" id="import-file" accept=".json" class="hidden" onchange="importJSON(event)" />
       </div>
     </div>
@@ -962,6 +981,13 @@
   </div>
 
   <main class="container">
+    <section id="notebook-view" class="detail-card hidden" aria-label="Notebook">
+      <div class="nb-top">
+        <h2 class="section-heading">Notebook</h2>
+        <div class="search-box"><input type="text" id="notebook-search" aria-label="Search notes" placeholder="Search notes" oninput="renderNotebook()" /><span class="search-state"><span id="notebook-count" class="font-mono"></span></span></div>
+      </div>
+      <div id="notebook-days"></div>
+    </section>
     <!-- ==================== VIEW 2: ORGAN BENCH ==================== -->
     <section id="organ-bench-view" class="hidden bench-layout">
       <div id="organ-side">
@@ -1913,6 +1939,20 @@
             <button type="button" class="btn-outline" onclick="pullFromGoogleSheet()" title="Discard this device's copy and load the sheet">Replace from Sheet</button>
             <button type="button" class="btn-amber" onclick="saveSyncUrlAndPush()">Save &amp; Sync</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="note-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="note-modal-title" onclick="if(event.target===this && !noteBoxChanged()) closeNoteBox()">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="editor-section editor-top nb-box-top"><h3 id="note-modal-title" class="section-heading"></h3><span id="note-modal-day" class="section-sub"></span></div>
+      <div class="editor-section" style="padding:16px 20px;">
+        <textarea id="note-text" class="input-field" rows="7" aria-label="Note" placeholder="Write anything. #A46 or #V04 becomes a link." oninput="keepNoteDraft()" onkeydown="if(event.key==='Enter' && (event.metaKey || event.ctrlKey)){event.preventDefault();saveNoteBox();}"></textarea>
+        <div class="nb-box-btns">
+          <button type="button" id="note-delete-btn" class="btn-ghost" onclick="deleteOpenNote()">Delete</button>
+          <button type="button" class="btn-outline" onclick="closeNoteBox()">Cancel</button>
+          <button type="button" class="btn-amber" onclick="saveNoteBox()">Save</button>
         </div>
       </div>
     </div>
@@ -3562,9 +3602,9 @@
       try { localStorage.setItem(ACCORD_LIBRARY_KEY, JSON.stringify(accordLibrary)); } catch (e) { showToast('Could not save Accord Library locally. Browser storage may be full.', 'error'); return false; }
       scheduleAccordCloudSync('Saving Accord Library to Google Sheet...'); return true;
     }
-    function saveAccordIngredientMappings() {
-      try { localStorage.setItem(ACCORD_INGREDIENT_MAP_KEY, JSON.stringify(accordIngredientMappings)); } catch (_) { showToast('Could not save ingredient mappings locally.', 'error'); return; }
-      scheduleAccordCloudSync('Saving Accord ingredient mappings to Google Sheet...');
+    function saveAccordIngredientMappings(what = 'ingredient matches') {
+      try { localStorage.setItem(ACCORD_INGREDIENT_MAP_KEY, JSON.stringify(accordIngredientMappings)); } catch (_) { showToast(`Could not save your ${what}. This device’s storage may be full.`, 'error'); return false; }
+      scheduleAccordCloudSync(`Saving your ${what} to Google Sheet...`); return true;
     }
     function setFormulaWorkspaceTab(tab) {
       if (tab === 'library') return openAccordLibraryFromOrgan();
@@ -4033,7 +4073,7 @@
     /* ----- v5.2 EDITING: any accord, in Formulas, where its recipe is. Edit in Organ goes there -----
        Changes stay in accordEditDraft until Save. Bottles and trials keep the recipe they were made with (followLibraryAccord). */
     function openAccordEdit(a) { accordEditDraft = structuredClone(a); accordEditFrom = JSON.stringify(accordEditDraft); showAccordEditor(a.id); }
-    function showAccordEditor(id) { selectedAccordId = peekAccordId = id; organMode = 'accords'; openPickRow(id); if (workspaceView === 'formulas') applyOrganMode(); else { peekFromOrgan = id; setWorkspaceView('formulas'); } }
+    function showAccordEditor(id) { leaveNotebook(); selectedAccordId = peekAccordId = id; organMode = 'accords'; openPickRow(id); if (workspaceView === 'formulas') applyOrganMode(); else { peekFromOrgan = id; setWorkspaceView('formulas'); } }
     function blindStopsEdit() { if (blindMode) showToast('Turn Blind off to work on a recipe'); return blindMode; }
     function accordEditDirty() { return Boolean(accordEditDraft) && JSON.stringify(accordEditDraft) !== accordEditFrom; }
     function keepDirtyAccordEdit() { if (!accordEditDirty()) accordEditDraft = null; }
@@ -4355,6 +4395,7 @@
       if (ctx.noBase && rs === '') return local;
       if (NOTE_FIELDS.has(key) && ls !== '' && rs !== '') { ctx.conflicts++; return combineNotes(local, remote, key); }
       if (ctx.noBase) return remote;
+      if (String(key).startsWith(NOTE_KEY) && (ls === '' || rs === '')) return ls === '' ? remote : local; // a note deleted on one device and changed on the other stays
       ctx.conflicts++; return local;
     }
     function mergeKeyed(local, remote, base, ctx) {
@@ -4502,7 +4543,7 @@
       const out = {};
       ['materials', 'formulas', 'accordLibrary', 'accordIngredientMappings'].forEach(k => {
         // A list that had content and now reads back empty is treated as a failed read, not as "everything was deleted"
-        const vanished = !ctx.replace && k !== 'accordIngredientMappings' && !remote[k].length && ((b[k] && b[k].ids) || []).length > 1;
+        const vanished = !ctx.replace && (k === 'accordIngredientMappings' ? !Object.keys(remote[k]).length && Object.keys(b[k]?.o || {}).filter(n => n.startsWith(NOTE_KEY)).length > 1 : !remote[k].length && ((b[k] && b[k].ids) || []).length > 1);
         const c = { noBase: noBase || vanished, conflicts: 0 };
         out[k] = mergeValue(local[k], remote[k], b[k] || '', c, k) || (Array.isArray(local[k]) ? [] : {});
         ctx.conflicts += c.conflicts;
@@ -4568,6 +4609,7 @@
       clearTimeout(remoteRenderTimer);
       const el = document.activeElement, typing = document.hasFocus() && el && el !== document.body && el.matches('input:not([type="checkbox"]), textarea, select');
       if (typing || inlineRename || stDrag || wsDragState || pickDrag || ingDrag || activeDragAxis) { remoteRenderTimer = setTimeout(renderAfterSync, 400); return; }
+      if (inNotebook()) renderNotebook();
       applyCustomListsToSelects(); populateCompareSelect(); populateFormulaMaterialSelect(); renderFilteredViews(); renderDetailEditor(); renderFormulaBench();
       if (organMode === 'accords' && (workspaceView === 'organ' || !accordEditDraft)) renderAccordLibrary();
     }
@@ -4713,10 +4755,11 @@
 
     function closePops(except) { document.querySelectorAll('details.pop[open]').forEach(d => { if (d !== except) d.open = false; }); }
     /* ----- RIGHT-CLICK OR LONG PRESS TO DELETE ----- */
-    const DELETE_ROWS = '.bl-line, .mat-item:is([data-mat-id], [data-accord-id], [data-pick], [data-ing]), .list-row[data-option], .formula-child-row, .formula-group-hdr, #formula-lines-tbody tr[data-line-id]';
+    const DELETE_ROWS = '.nb-note, .bl-line, .mat-item:is([data-mat-id], [data-accord-id], [data-pick], [data-ing]), .list-row[data-option], .formula-child-row, .formula-group-hdr, #formula-lines-tbody tr[data-line-id]';
     let pressTimer = null, pressStart = null, pressOpenedAt = 0;
     function rowActions(row) {
       const { matId, accordId, pick, trialId, lineId, bottle, groupKey: key } = row.dataset, inAccords = organMode === 'accords', ing = Number(row.dataset.ing);
+      if (row.dataset.note) return [['Delete this note', () => deleteNote(row.dataset.note)], ['Edit', () => openNoteBox(row.dataset.note)]];
       if (row.dataset.option) return [['Delete', () => removeCustomListItem(activeListTab, Number(row.dataset.option))], ['Rename', () => startRenameListItem(activeListTab, Number(row.dataset.option))]];
       if (row.dataset.ing) return [['Remove from recipe', () => removeFromRecipe(ing)], ['Edit', () => editIngredient(ing)]];
       if (bottle) return [['Delete this bottle', () => removeDilutionFromMat(bottleMaterial().id, bottle)], ['Make a dilution from it', () => openMakeDilutionDrawer(bottle)], ['Edit', () => { openBottleId = ''; toggleBottleLine(bottle); }], ...(editingRecipe() || (workspaceView === 'formulas' && getActiveFormula()) ? [[editingRecipe() ? 'Add to this recipe' : 'Add to trial', () => addBottleToTrial(bottle)]] : [])];
@@ -4958,6 +5001,90 @@
       wheelUndo = null; saveData(); renderFilteredViews(); renderDetailEditor(); showToast('Wheel settings put back');
     }
 
+    /* v6.6: the notebook, for notes that don't belong to a trial.
+       Each note is kept as "note:<id>" beside the ingredient matches, a part of the Google Sheet that is stored as it is. */
+    const NOTE_KEY = 'note:', NOTE_DRAFT_KEY = 'atelier_organ_note_draft_v1';
+    let openNote = null, notebookFrom = 0; // openNote: the note in the box { id, was: the saved note, or null for a new one, text: what the box started with }
+    function inNotebook() { return document.body.classList.contains('in-notebook'); }
+    function leaveNotebook() { if (inNotebook()) setWorkspaceView(workspaceView); }
+    function openNotebook() {
+      if (!inNotebook()) {
+        showList(); notebookFrom = listBox().scrollTop; hideFormulaMatSearchMenu(); hideAccordIngAutocomplete(); closeRowMenu();
+        document.body.classList.add('in-notebook'); document.getElementById('notebook-view').classList.remove('hidden');
+        ['organ', 'formulas', 'notebook'].forEach(v => document.getElementById(`view-${v}-btn`).classList.toggle('active', v === 'notebook'));
+      }
+      renderNotebook(); window.scrollTo(0, 0);
+    }
+    function isoDay(ms) { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function notebookNotes() {
+      return Object.entries(accordIngredientMappings).filter(([id, n]) => id.startsWith(NOTE_KEY) && String(n?.notes || '').trim())
+        .map(([id, n]) => ({ id, at: Number(n.at) || 0, day: /^\d{4}-\d\d-\d\d$/.test(n.day) ? n.day : isoDay(Number(n.at) || 0), text: String(n.notes) }))
+        .sort((a, b) => b.day.localeCompare(a.day) || b.at - a.at || (a.id < b.id ? 1 : -1));
+    }
+    function noteDayText(iso) {
+      const [y, m, d] = iso.split('-').map(Number), now = new Date(), text = new Date(y, m - 1, d).toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', ...(y === now.getFullYear() ? {} : { year: 'numeric' }) });
+      return iso === todayIsoDate() ? `Today, ${text}` : iso === isoDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)) ? `Yesterday, ${text}` : text;
+    }
+    function noteTarget(code) {
+      const n = Number(code.slice(2)); if (/^#a/i.test(code)) { const accord = accordLibrary.find(a => a.num === n); return accord ? { accord } : null; }
+      const f = formulas.find(x => (x.mixes || []).some(m => m.vial === n)); return f ? { f, mix: f.mixes.find(m => m.vial === n) } : null;
+    }
+    function noteHtml(text) {
+      let out = '', last = 0;
+      for (const m of text.matchAll(/#[AV]\d{1,5}(?!\w)/gi)) { if (/[\w#&\/]/.test(text[m.index - 1] || '') || !noteTarget(m[0])) continue; out += escapeHtml(text.slice(last, m.index)) + `<button type="button" class="nb-link" onclick="openNoteLink('${m[0]}')">${m[0]}</button>`; last = m.index + m[0].length; }
+      return out + escapeHtml(text.slice(last));
+    }
+    function openNoteLink(code) {
+      const to = noteTarget(code); if (!to) return showToast(`${code.toUpperCase()} isn’t here anymore`);
+      if (to.accord) return openAccordPage(to.accord.id);
+      if (to.mix.recipe) openUsedMix(to.f.id, to.mix.id); else openVersion(to.f.id);
+    }
+    function renderNotebook() {
+      const all = notebookNotes(), words = document.getElementById('notebook-search').value.toLowerCase().split(/\s+/).filter(Boolean), days = new Map();
+      const found = all.filter(n => { const hay = `${n.text} ${noteDayText(n.day)}`.toLowerCase(); return words.every(w => hay.includes(w)); });
+      found.forEach(n => { if (!days.has(n.day)) days.set(n.day, []); days.get(n.day).push(n); });
+      document.getElementById('notebook-count').textContent = words.length ? `${found.length} of ${all.length}` : all.length || '';
+      document.getElementById('notebook-days').innerHTML = found.length ? [...days].map(([day, notes]) => `<section class="nb-day"><h3>${escapeHtml(noteDayText(day))}</h3>${notes.map(n => `<div class="nb-note" data-note="${escapeHtml(n.id)}" tabindex="0" onclick="pressNote(event, this.dataset.note)" onkeydown="if(event.key==='Enter' && event.target===this){event.preventDefault();openNoteBox(this.dataset.note);}"><time>${n.at ? escapeHtml(new Date(n.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : ''}</time><div class="nb-text">${noteHtml(n.text)}</div></div>`).join('')}</section>`).join('')
+        : `<p class="nb-empty">${all.length ? 'No notes match that search.' : 'Nothing here yet. Press + Note to write the first one.'}</p>`;
+    }
+    // Selecting words to copy them must not open the note
+    function pressNote(e, id) { if (e.target.closest('.nb-link') || String(window.getSelection())) return; openNoteBox(id); }
+    function noteDraft() { try { const d = JSON.parse(localStorage.getItem(NOTE_DRAFT_KEY)); return d && typeof d.text === 'string' ? d : null; } catch (_) { return null; } }
+    function clearNoteDraft() { try { localStorage.removeItem(NOTE_DRAFT_KEY); } catch (_) {} }
+    // What you are writing is kept as you type, so it is still there if the page closes before you save
+    function keepNoteDraft() { if (openNote) try { localStorage.setItem(NOTE_DRAFT_KEY, JSON.stringify({ id: openNote.was ? openNote.id : '', text: document.getElementById('note-text').value })); } catch (_) {} }
+    function noteBoxChanged() { return Boolean(openNote) && document.getElementById('note-text').value.trim() !== openNote.text.trim(); }
+    function openNoteBox(id = '', text = null) {
+      const was = id ? accordIngredientMappings[id] : null, draft = noteDraft(), box = document.getElementById('note-text'); if (id && !was) return renderNotebook();
+      closePops(); openNote = { id: id || NOTE_KEY + Date.now() + Math.random().toString(36).slice(2, 7), was: was ? { ...was } : null, text: String(was?.notes || '') };
+      document.getElementById('note-modal-title').textContent = was ? 'Edit note' : 'New note'; document.getElementById('note-delete-btn').classList.toggle('hidden', !was);
+      document.getElementById('note-modal-day').textContent = noteDayText(was?.day || todayIsoDate());
+      box.value = text ?? (draft && draft.id === id && draft.text.trim() ? draft.text : openNote.text);
+      document.getElementById('note-modal').classList.remove('hidden'); box.focus(); box.setSelectionRange(box.value.length, box.value.length); box.scrollTop = box.scrollHeight; if (noteBoxChanged()) keepNoteDraft();
+    }
+    function shutNoteBox() { openNote = null; clearNoteDraft(); document.getElementById('note-modal').classList.add('hidden'); document.getElementById('note-text').blur(); }
+    function closeNoteBox() {
+      const left = noteBoxChanged() && { id: openNote.was ? openNote.id : '', text: document.getElementById('note-text').value }; shutNoteBox();
+      if (left && left.text.trim()) showToast(left.id ? 'Your changes were not saved' : 'Note not saved', 'info', { label: 'Keep writing', run: () => openNoteBox(accordIngredientMappings[left.id] ? left.id : '', left.text) });
+    }
+    function saveNoteBox() {
+      if (!openNote) return; const { id, was, text: before } = openNote, now = accordIngredientMappings[id], text = document.getElementById('note-text').value.trim();
+      if (!noteBoxChanged()) return shutNoteBox();
+      if (!text) { shutNoteBox(); return was ? deleteNote(id) : undefined; }
+      const at = Date.now(), other = now && String(now.notes).trim() !== before.trim() ? now.notes : ''; // another device changed it while the box was open
+      accordIngredientMappings[id] = { ...(now || was || { at, day: isoDay(at) }), notes: other ? combineNotes(text, other, 'notes') : text };
+      if (!saveAccordIngredientMappings('notes')) { if (now) accordIngredientMappings[id] = now; else delete accordIngredientMappings[id]; return; }
+      shutNoteBox();
+      if (!inNotebook()) return showToast('Note saved', 'info', { label: 'Open notebook', run: openNotebook });
+      if (!was) document.getElementById('notebook-search').value = ''; renderNotebook(); if (!was) window.scrollTo(0, 0);
+    }
+    function deleteOpenNote() { const id = openNote?.id; shutNoteBox(); if (id) deleteNote(id); }
+    function deleteNote(id) {
+      const gone = accordIngredientMappings[id]; if (!gone) return renderNotebook();
+      delete accordIngredientMappings[id]; saveAccordIngredientMappings('notes'); renderNotebook();
+      showToast('Note deleted', 'info', { label: 'Undo', run: () => { if (accordIngredientMappings[id]) return; accordIngredientMappings[id] = gone; saveAccordIngredientMappings('notes'); renderNotebook(); } });
+    }
+
     /* v2.1: strip checks by day; one thing at a time on narrow screens */
     function stripDayText(d) { return d.toLocaleDateString([], { month: 'short', day: 'numeric' }); }
     function stripCheckDay(log) {
@@ -4985,6 +5112,7 @@
     const NARROW = window.matchMedia('(max-width: 960px)');
     let listScrollY = 0, openItemTimer = null;
     function showItem() {
+      leaveNotebook();
       if (!NARROW.matches || document.body.classList.contains('show-item')) return;
       listScrollY = window.scrollY; document.body.classList.add('show-item'); renderBottlePanel(); window.scrollTo(0, 0);
       // Lets the phone's own back gesture return to the list too.
@@ -5005,9 +5133,10 @@
       if (NARROW.matches && e?.target.closest('[data-rename]')) openItemTimer = setTimeout(showItem, 460); else showItem();
     }
 
+    function listBox() { return document.getElementById(workspaceView === 'formulas' ? 'tm-body' : document.body.dataset.list === 'accords' ? 'accord-library-list' : 'material-list'); }
     function setWorkspaceView(view) {
       // The list keeps its place when going between Organ and Formulas
-      const from = document.getElementById(workspaceView === 'formulas' ? 'tm-body' : document.body.dataset.list === 'accords' ? 'accord-library-list' : 'material-list').scrollTop;
+      const from = inNotebook() ? notebookFrom : listBox().scrollTop; document.body.classList.remove('in-notebook'); document.getElementById('notebook-view').classList.add('hidden'); document.getElementById('view-notebook-btn').classList.remove('active');
       document.body.dataset.view = view;
       workspaceView = view; hideFormulaMatSearchMenu(); if (view === 'organ') { liftBottlePanel(); document.getElementById('accord-peek').innerHTML = ''; hideAccordIngAutocomplete(); keepDirtyAccordEdit(); if (accordEditDraft && peekAccordId === accordEditDraft.id) { const left = accordEditDraft.id; showToast(`Your changes to ${accordEditDraft.name} aren’t saved yet`, 'info', { label: 'Keep editing', run: () => startAccordEdit(left) }); } peekFromOrgan = ''; }
       document.getElementById('view-organ-btn').classList.toggle('active', view === 'organ');
@@ -6904,8 +7033,8 @@
         document.addEventListener('pointerdown', (e) => { if (activeFormulaLineId && !e.target.closest('.ws-table')) setActiveFormulaLineUi(null); });
         window.addEventListener('keydown', (e) => {
           if (wsDragState && e.key === 'Escape') { e.preventDefault(); cleanupWeighSheetDrag(); return; }
-          if (workspaceView !== 'formulas' || !activeFormulaLineId) return;
-          const anyModalOpen = ['confirm-modal','accord-csv-import-modal','accord-mapping-modal','ratio-matrix-modal','lists-modal','sync-modal'].some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
+          if (workspaceView !== 'formulas' || inNotebook() || !activeFormulaLineId) return;
+          const anyModalOpen = ['confirm-modal','accord-csv-import-modal','accord-mapping-modal','ratio-matrix-modal','lists-modal','sync-modal','note-modal'].some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
           if (anyModalOpen) return;
           const inField = Boolean(e.target && e.target.closest('input, textarea, select, [contenteditable]'));
           if (e.key === 'Escape' && !inField) { setActiveFormulaLineUi(null); return; }
@@ -7766,7 +7895,7 @@
         const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`, parts = [`your ${count(materials.length, 'material')} with ${mats.length} from the file`];
         if (Array.isArray(imp.formulas)) parts.push(`your ${count(formulas.length, 'sub trial')} with ${imp.formulas.length}`);
         if (Array.isArray(imp.accordLibrary)) parts.push(`your ${count(accordLibrary.length, 'library accord')} with ${imp.accordLibrary.length}`);
-        openConfirmModal('Replace what you have now?', `“${file.name}” will replace ${parts.join(', ')}.${sheetsWebAppUrl ? ' Your Google Sheet will change too.' : ''} This can’t be undone, so save a backup file first if you’re not sure.`, () => applyBackup(imp, mats));
+        openConfirmModal('Replace what you have now?', `“${file.name}” will replace ${parts.join(', ')}.${sheetsWebAppUrl ? ' Your Google Sheet will change too.' : ''} Your notebook keeps every note. This can’t be undone, so save a backup file first if you’re not sure.`, () => applyBackup(imp, mats));
       };
       reader.readAsText(file);
     }
@@ -7780,7 +7909,7 @@
       materials = newMats; wheelUndo = null;
       if (newFormulas) { const codes = new Map(vialsOf(formulas).map(m => [m.id, m.vial])); rememberLastVial(formulas); formulas = organizeVersions(newFormulas); vialsOf(formulas).forEach(m => { if (!m.vial && codes.get(m.id)) m.vial = codes.get(m.id); }); numberVials(formulas); selectedFormulaId = formulas[0]?.id || null; trackRecipes(false); saveFormulas(false); }
       if (newAccords) { const nums = new Map(accordLibrary.map(a => [a.id, a.num])); accordLibrary = newAccords.map(a => a.num || !nums.get(a.id) ? a : { ...a, num: nums.get(a.id) }); saveAccordLibrary(); }
-      if (imp?.accordIngredientMappings && typeof imp.accordIngredientMappings === 'object') { accordIngredientMappings = imp.accordIngredientMappings; saveAccordIngredientMappings(); }
+      if (imp?.accordIngredientMappings && typeof imp.accordIngredientMappings === 'object') { accordIngredientMappings = { ...imp.accordIngredientMappings, ...Object.fromEntries(Object.entries(accordIngredientMappings).filter(([k]) => k.startsWith(NOTE_KEY))) }; saveAccordIngredientMappings(); if (inNotebook()) renderNotebook(); }
       mergeDataValuesIntoLists(); applyCustomListsToSelects(); selectedId = materials[0]?.id || null;
       saveData(); populateCompareSelect(); populateFormulaMaterialSelect(); renderFilteredViews(); renderDetailEditor(); renderFormulaBench();
       if (organMode === 'accords') renderAccordLibrary(); showToast(`Imported ${materials.length} materials`);
@@ -7826,7 +7955,7 @@
       window.addEventListener('resize', () => { if (accordIngAcRowIdx !== null) hideAccordIngAutocomplete(); hideFormulaMatSearchMenu(); });
       window.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
-        for (const [mid, fn] of [['confirm-modal', closeConfirmModal], ['accord-csv-import-modal', closeAccordCsvImportModal], ['accord-mapping-modal', closeAccordMappingModal], ['ratio-matrix-modal', closeRatioMatrixModal], ['lists-modal', closeListsModal], ['sync-modal', closeSyncModal], ['mix-recipe-modal', closeMixRecipe], ['mix-modal', closeMixModal], ['bottle-modal', closeBottleModal], ['compare-modal', closeCompareModal]]) {
+        for (const [mid, fn] of [['confirm-modal', closeConfirmModal], ['note-modal', closeNoteBox], ['accord-csv-import-modal', closeAccordCsvImportModal], ['accord-mapping-modal', closeAccordMappingModal], ['ratio-matrix-modal', closeRatioMatrixModal], ['lists-modal', closeListsModal], ['sync-modal', closeSyncModal], ['mix-recipe-modal', closeMixRecipe], ['mix-modal', closeMixModal], ['bottle-modal', closeBottleModal], ['compare-modal', closeCompareModal]]) {
           const el = document.getElementById(mid); if (el && !el.classList.contains('hidden')) { fn(); break; }
         }
       });
@@ -7835,7 +7964,7 @@
       window.addEventListener('online', retryPendingSyncWhenOnline);
       window.addEventListener('offline', () => { if (sheetsWebAppUrl && localDataDirty) updateSyncIndicators('local', 'Offline — local changes are saved and will sync when connectivity returns.'); });
       document.addEventListener('visibilitychange', syncWhenReturning); window.addEventListener('focus', syncWhenReturning);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickTimer(); renderDueStrip(); refreshStripDays(); } });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickTimer(); renderDueStrip(); refreshStripDays(); if (inNotebook()) renderNotebook(); } });
       if (sheetsWebAppUrl) await pushToGoogleSheet(true);
     }
     window.addEventListener('DOMContentLoaded', initApp);
