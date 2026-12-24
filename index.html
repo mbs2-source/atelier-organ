@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>Marlon’s Organ — private bench book (v6.6.1)</title>
+  <title>Marlon’s Organ — private bench book (v6.7)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -887,13 +887,26 @@
       .formula-trials-panel { height: max(620px, calc(100vh - var(--bench-top, 90px) - 40px)); grid-template-rows: minmax(0, 1fr) auto; } :is(#trial-card, #accord-peek) { grid-column: 2; grid-row: 1 / 3; } #trial-materials { grid-column: 1; grid-row: 1; } #trials-dock { grid-column: 1; grid-row: 2; } main:has(#formula-bench-view:not(.hidden)) { padding-bottom: 20px; }
       :is(#trial-card, #accord-peek) { overflow-y: auto; overscroll-behavior: contain; } #trial-card::-webkit-scrollbar-track { margin: 22px 0; }
       #trials-dock .formula-sidebar-list { height: max(150px, min(27vh + 88px, max(620px, 100vh - var(--bench-top, 90px) - 40px) - 371px)); max-height: none; }
-      .dock-head > .input-field { max-width: none; } .dock-head :is(#btn-formula-expand-all, .dock-actions) { order: 2; } #trials-dock:not(.folded) .dock-head::before { content: ''; flex: 0 0 100%; order: 1; margin-top: -8px; } #trials-dock.folded :is(.formula-sidebar-list, .dock-head > .input-field, #formula-stage-filters, #btn-formula-expand-all) { display: none; }
+      .dock-head > .input-field { max-width: none; } .dock-head :is(#btn-formula-expand-all, .dock-actions) { order: 2; } #trials-dock:not(.folded) .dock-head::before { content: ''; flex: 0 0 100%; order: 1; margin-top: -8px; } #trials-dock.folded :is(.formula-sidebar-list, .dock-head > .input-field, #formula-stage-filters, #btn-formula-expand-all, #bubble-out) { display: none; }
     }
     @media (max-width: 960px) {
       .formula-trials-panel { grid-template-columns: minmax(0, 1fr); } .dock-head { padding: 16px; } .dock-head .trials-hint { display: block; flex: 1 0 100%; margin: 0; } .dock-head > .input-field { flex: 1 0 100%; max-width: none; order: 2; } .dock-head #formula-stage-filters, .dock-head #btn-formula-expand-all { order: 3; }
       #trials-fold-btn { pointer-events: none; } #trials-fold-btn::before { display: none; } #trials-dock .formula-sidebar-list { grid-template-columns: minmax(0, 1fr); padding: 0 16px 16px; }
       #tm-open-btn { display: inline-flex; } .tm-head { display: block; padding: 14px 16px; } #tm-fold-btn { display: flex; padding: 4px 0; font-size: 16px; font-weight: 600; } #trial-materials:not(.open) :is(#tm-body, #tm-filters) { display: none; } #trial-materials #tm-body { max-height: 60vh; } #trial-card { order: 1; } #trial-materials { order: 2; } .tm-add { flex-basis: 34px; width: 34px; height: 34px; margin: -6px 0; }
     }
+    /* v6.7 trial bubbles */
+    .bubble { grid-column: 1 / -1; padding: 6px; border-radius: 26px; background: var(--amberlight); box-shadow: inset 0 0 0 1px var(--inst-cyan-border); }
+    .bubble-hdr { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 18px; cursor: pointer; -webkit-user-select: none; user-select: none; } .bubble-hdr:hover { background: var(--row-hover); }
+    .bubble-name { flex: 0 1 auto; min-width: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; } .bubble-hdr .formula-rename-input { flex: 1; } .bubble-count { flex: none; margin-left: auto; font-size: 11.5px; color: var(--slateink); }
+    .bubble-trials { display: grid; grid-template-columns: minmax(0, 1fr); padding: 2px 4px 4px 0; }
+    .step { position: relative; padding: 4px 0 4px 34px; } .step::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--inst-cyan-border); } .step:first-child::before { top: 24px; } .step:last-child::before { bottom: auto; height: 24px; } .step:first-child:last-child::before { display: none; }
+    .step-dot { position: absolute; left: 9px; top: 17px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--slateink); background: var(--glass-solid); } .step-dot.keep { border-color: var(--botanical); background: var(--botanical); } .step-dot.rework { border-color: var(--warn); background: var(--warn); } .step-dot.drop { border-color: var(--danger); background: var(--danger); }
+    .step-was { font-weight: 400; color: var(--slateink); } .step-name { flex: 1 0 100%; font-family: var(--font-sans); font-size: 12px; } .step-verdict { margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--slateink); overflow-wrap: anywhere; } .step-verdict b { font-weight: 600; } .step-verdict b.keep { color: var(--botanical); } .step-verdict b.rework { color: var(--warn); } .step-verdict b.drop { color: var(--danger); }
+    .step.drop-above::after, .step.drop-below::after { content: ''; position: absolute; left: 34px; right: 0; height: 3px; border-radius: 3px; background: var(--amberlab); } .step.drop-above::after { top: -1.5px; } .step.drop-below::after { bottom: -1.5px; } #formula-list .bubble .formula-group-card { background: var(--surface); }
+    #formula-list .bubble-drop { outline: 2px solid var(--amberlab); outline-offset: -1px; } .formula-group-card.st-dragging { opacity: 0.4; }
+    #bubble-out { display: none; } #trials-dock { position: relative; } body.bubble-leaving #bubble-out { display: block; position: absolute; left: 18px; right: 18px; bottom: 12px; z-index: 2; padding: 12px; background: var(--glass-solid); border: 1.5px dashed var(--slateink); border-radius: 18px; text-align: center; font-size: 13px; color: var(--slateink); } body.bubble-leaving #bubble-out.is-over { border: 1.5px solid var(--amberlab); color: var(--amberlab); font-weight: 600; }
+    #row-menu { max-height: calc(100vh - 16px); overflow-y: auto; } #row-menu button { max-width: 300px; }
+    @media (pointer: coarse) { .bubble-hdr { -webkit-touch-callout: none; min-height: 44px; } }
     /* v6.6 notebook */
     body.in-notebook main > :not(#notebook-view) { display: none !important; }
     #add-note-btn { padding: 8px 14px; white-space: nowrap; }
@@ -1686,7 +1699,7 @@
 
         <div id="trials-dock" class="detail-card">
           <div class="dock-head">
-            <h2 class="section-heading"><button type="button" id="trials-fold-btn" class="fold-btn" aria-expanded="true" aria-controls="formula-list" title="Drag to reorder, or onto Accords to save a copy there. Double-click to rename. Right-click or hold for more." onclick="foldTrials(!trialsFolded, true)">My Trials</button></h2>
+            <h2 class="section-heading"><button type="button" id="trials-fold-btn" class="fold-btn" aria-expanded="true" aria-controls="formula-list" title="Drag a trial onto another to put them in a bubble, or onto Accords to save a copy there. Double-click to rename. Right-click or hold for more." onclick="foldTrials(!trialsFolded, true)">My Trials</button></h2>
             <input type="search" id="formula-list-search" class="input-field" aria-label="Search trials" placeholder="Search trials, vials, materials…" oninput="setFormulaListSearch(this.value)" />
             <div id="formula-stage-filters" style="display:flex; flex-wrap:wrap; gap:5px;">
               <button type="button" class="btn-preset btn-dark" data-frm-filter="all" onclick="setFormulaListFilter('all')">All</button>
@@ -1700,9 +1713,10 @@
               <button type="button" class="btn-outline" onclick="openRatioMatrixModal()" title="Make a 9:1 to 1:9 two-material strip series as five sub trials">2-Strip Matrix</button>
               <button type="button" class="btn-amber" onclick="createNewFormula()" title="Start a new trial">+ New trial</button>
             </div>
-            <p class="section-sub trials-hint">Drag to reorder, or onto Accords to save a copy there. Double-click to rename. Right-click or hold for more.</p>
+            <p class="section-sub trials-hint"><span class="for-mouse">Drag a trial onto another to put them in a bubble, or onto Accords to save a copy there. Double-click to rename. Right-click for more.</span><span class="for-touch">Hold a trial to put it in a bubble, delete it and more. Double-tap a name to rename it.</span></p>
           </div>
           <div id="formula-list" class="formula-sidebar-list"></div>
+          <div id="bubble-out">Drop here to take it out of the bubble</div>
         </div>
       </div>
     </section>
@@ -4759,7 +4773,7 @@
 
     function closePops(except) { document.querySelectorAll('details.pop[open]').forEach(d => { if (d !== except) d.open = false; }); }
     /* ----- RIGHT-CLICK OR LONG PRESS TO DELETE ----- */
-    const DELETE_ROWS = '.nb-note, .bl-line, .mat-item:is([data-mat-id], [data-accord-id], [data-pick], [data-ing]), .list-row[data-option], .formula-child-row, .formula-group-hdr, #formula-lines-tbody tr[data-line-id]';
+    const DELETE_ROWS = '.nb-note, .bl-line, .mat-item:is([data-mat-id], [data-accord-id], [data-pick], [data-ing]), .list-row[data-option], .formula-child-row, .formula-group-hdr, .bubble-hdr, #formula-lines-tbody tr[data-line-id]';
     let pressTimer = null, pressStart = null, pressOpenedAt = 0;
     function rowActions(row) {
       const { matId, accordId, pick, trialId, lineId, bottle, groupKey: key } = row.dataset, inAccords = organMode === 'accords', ing = Number(row.dataset.ing);
@@ -4771,15 +4785,17 @@
       if (matId || pick) return [['Delete this material', () => deleteRowById(matId || pick)]];
       if (lineId) return [['Remove from this sub trial', () => removeFormulaLine(lineId)]];
       if (trialId) return [['Delete this sub trial', () => deleteFormulaById(trialId)], ['Save as an accord', () => saveTrialAsAccord(trialId)]];
-      return [['Delete the whole trial', () => deleteAccord(key)], ['Save as an accord', () => saveTrialAsAccord(subTrialToSave(key))]];
+      if (row.dataset.bubble) return [['Ungroup', () => ungroupBubble(row.dataset.bubble)], ['Rename', () => startInlineRename(`bubgr:${row.dataset.bubble}`)]];
+      const inside = bubbleOf(key), choices = bubbleChoices(key), line = inside ? bubbleTrials(inside) : [];
+      return [['Delete the whole trial', () => deleteAccord(key)], ['Save as an accord', () => saveTrialAsAccord(subTrialToSave(key))], ...(inside ? [['Take out of the bubble', () => leaveBubble(key)], ...(line.at(-1) !== key ? [['Move down', () => moveInBubble(key, 1)]] : []), ...(line[0] !== key ? [['Move up', () => moveInBubble(key, -1)]] : [])] : []), ...(choices.length ? [[inside ? 'Move to another bubble…' : 'Put in a bubble with…', (x, y) => { const now = document.querySelector(`#formula-list .formula-group-hdr[data-group-key="${CSS.escape(key)}"]`); if (now) openRowMenu(now, x, y, choices); }]] : [])];
     }
     function closeRowMenu() { document.getElementById('row-menu')?.remove(); document.querySelectorAll('.row-menu-target').forEach(r => r.classList.remove('row-menu-target')); }
-    function openRowMenu(row, x, y) {
+    function openRowMenu(row, x, y, choices = null) {
       closeRowMenu(); closePops(); endSubTrialDrag(); endPickDrag(); cleanupWeighSheetDrag();
       const menu = document.createElement('div');
       menu.id = 'row-menu'; menu.className = 'pop-panel'; menu.setAttribute('role', 'menu');
       // The first action is always the delete. It sits at the bottom, in red.
-      rowActions(row).forEach(([text, run], i) => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = i ? '' : 'danger'; btn.setAttribute('role', 'menuitem'); btn.textContent = text; btn.onclick = () => { closeRowMenu(); run(); }; menu.prepend(btn); });
+      (choices || rowActions(row)).forEach(([text, run], i) => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = i || choices ? '' : 'danger'; btn.setAttribute('role', 'menuitem'); btn.textContent = text; btn.onclick = () => { const at = menu.getBoundingClientRect(); closeRowMenu(); run(at.left, at.top); }; if (choices) menu.append(btn); else menu.prepend(btn); });
       document.body.append(menu); row.classList.add('row-menu-target'); menu.rowTop = row.getBoundingClientRect().top;
       menu.style.left = Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8)) + 'px'; menu.style.top = Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8)) + 'px'; menu.firstElementChild.focus({ preventScroll: true });
     }
@@ -5007,7 +5023,8 @@
 
     /* v6.6: the notebook, for notes that don't belong to a trial.
        Each note is kept as "note:<id>" beside the ingredient matches, a part of the Google Sheet that is stored as it is. */
-    const NOTE_KEY = 'note:', NOTE_DRAFT_KEY = 'atelier_organ_note_draft_v1';
+    const NOTE_KEY = 'note:', BUBBLE_KEY = 'bubble:', IN_BUBBLE_KEY = 'inbubble:', NOTE_DRAFT_KEY = 'atelier_organ_note_draft_v1';
+    function isOwnKey(k) { return [NOTE_KEY, BUBBLE_KEY, IN_BUBBLE_KEY].some(p => k.startsWith(p)); }
     let openNote = null, notebookFrom = 0; // openNote: the note in the box { id, was: the saved note, or null for a new one, text: what the box started with }
     function inNotebook() { return document.body.classList.contains('in-notebook'); }
     function leaveNotebook() { if (inNotebook()) setWorkspaceView(workspaceView); }
@@ -6565,13 +6582,14 @@
     function getInlineRenameTarget(key) {
       const isGroup = key.startsWith('group:'), id = key.slice(6);
       if (isGroup) { const first = accordMembers(id)[0]; return first ? { isGroup, value: first.groupName } : null; }
+      if (key.startsWith('bubgr:')) { const b = accordIngredientMappings[BUBBLE_KEY + id]; return b ? { isGroup, bubble: id, value: String(b.name || '') } : null; }
       const f = formulas.find(x => x.id === id); return f && !isVersionMasked(f) ? { isGroup, f, value: typedVersionName(f) } : null;
     }
     function startInlineRename(key) {
       if (inlineRename) finishInlineRename(true);
       const label = document.querySelector(`#formula-list [data-rename="${CSS.escape(key)}"]`), target = getInlineRenameTarget(key); if (!label || !target) return;
       const input = document.createElement('input');
-      input.type = 'text'; input.className = 'formula-rename-input'; input.value = target.value; input.setAttribute('aria-label', 'New name'); if (!target.isGroup) input.placeholder = autoVersionLabel(target.f).main || 'Name (optional)';
+      input.type = 'text'; input.className = 'formula-rename-input'; input.value = target.value; input.setAttribute('aria-label', 'New name'); if (target.bubble) input.placeholder = 'Bubble name'; else if (!target.isGroup) input.placeholder = autoVersionLabel(target.f).main || 'Name (optional)';
       ['click', 'dblclick'].forEach(t => input.addEventListener(t, e => e.stopPropagation()));
       input.addEventListener('keydown', e => {
         e.stopPropagation();
@@ -6588,6 +6606,7 @@
       const { key, input, value } = inlineRename; inlineRename = null;
       const next = input.value.trim(), target = save && next !== value.trim() ? getInlineRenameTarget(key) : null;
       if (target?.isGroup) renameAccord(key.slice(6), next);
+      else if (target?.bubble) { if (next) { accordIngredientMappings[BUBBLE_KEY + target.bubble] = { ...accordIngredientMappings[BUBBLE_KEY + target.bubble], name: next }; saveAccordIngredientMappings('bubbles'); } }
       else if (target) { setVersionName(target.f, next); saveFormulas(true); }
       renderFormulaBench();
     }
@@ -6600,6 +6619,7 @@
     }
     function listVerdict(f) { return (!isVersionMasked(f) && f.verdict) || 'none'; }
     function ensureFormulaVisibleInFilter(f) {
+      if (foldedBubbles.delete(bubbleOf(accordKey(f)))) rememberFoldedBubbles();
       if (formulaListFilter !== 'all' && formulaListFilter !== listVerdict(f)) {
         formulaListFilter = 'all';
         document.querySelectorAll('#formula-stage-filters [data-frm-filter]').forEach(btn => { btn.classList.toggle('btn-dark', btn.getAttribute('data-frm-filter') === 'all'); });
@@ -6670,7 +6690,8 @@
     }
     function toggleAllFormulaGroups() {
       const multiKeys = [...new Set(formulas.map(accordKey))];
-      const anyCollapsed = multiKeys.some(k => collapsedFormulaGroups.has(k));
+      const anyCollapsed = multiKeys.some(k => collapsedFormulaGroups.has(k) || foldedBubbles.has(bubbleOf(k)));
+      if (anyCollapsed) { foldedBubbles.clear(); rememberFoldedBubbles(); }
       if (anyCollapsed) multiKeys.forEach(k => collapsedFormulaGroups.delete(k));
       else multiKeys.forEach(k => collapsedFormulaGroups.add(k));
       renderFormulaList();
@@ -6687,12 +6708,108 @@
       slots.forEach((slot, i) => { formulas[slot] = order[i]; });
       saveFormulas(true); renderFormulaList(); return true;
     }
+    /* ----- v6.7 BUBBLES -----
+       A bubble is a named group of trials. Which trial is in which bubble is kept beside the notes ("inbubble:<trial>" holds the bubble's id), so the trials themselves never change. */
+    const FOLDED_BUBBLES_KEY = 'atelier_organ_bubbles_folded_v1';
+    const foldedBubbles = new Set((() => { try { return JSON.parse(localStorage.getItem(FOLDED_BUBBLES_KEY)) || []; } catch (_) { return []; } })());
+    function rememberFoldedBubbles() { try { localStorage.setItem(FOLDED_BUBBLES_KEY, JSON.stringify([...foldedBubbles])); } catch (_) {} }
+    function trialId(key) { return accordMembers(key)[0]?.accordId || ''; }
+    function bubbleOf(key) { const id = accordIngredientMappings[IN_BUBBLE_KEY + trialId(key)]; return id && accordIngredientMappings[BUBBLE_KEY + id] ? id : ''; }
+    function bubbleName(id) { return String(accordIngredientMappings[BUBBLE_KEY + id]?.name || '') || 'Bubble'; }
+    // In the order you put them. Without one, the oldest trial comes first.
+    function bubbleTrials(id) {
+      const order = String(accordIngredientMappings[BUBBLE_KEY + id]?.order || '').split(' '), place = k => { const at = order.indexOf(trialId(k)); return at < 0 ? order.length : at; };
+      return [...new Set(formulas.map(accordKey))].filter(k => bubbleOf(k) === id).map((k, i) => ({ k, i, at: place(k) })).sort((a, b) => a.at - b.at || a.i - b.i).map(x => x.k);
+    }
+    // What a trial adds to, or leaves out of, the one above it
+    function trialMaterials(key) { return [...new Set(accordMembers(key).flatMap(f => f.lines.filter(l => parseFloat(l.grams) > 0).map(l => l.materialId)))]; }
+    function stepOf(chain, at) {
+      const key = chain[at], open = accordMembers(key).filter(f => !isVersionMasked(f)), judged = ['keep', 'rework', 'drop'].map(v => open.findLast(f => f.verdict === v)).find(Boolean), verdict = judged?.verdict || '';
+      const verdictHtml = judged ? `<div class="step-verdict"><b class="${verdict}">${{ keep: 'Keep', rework: 'Rework', drop: 'Drop' }[verdict]}</b>${String(judged.verdictNote || '').trim() ? ` · ${escapeHtml(String(judged.verdictNote).trim())}` : ''}</div>` : '';
+      const say = (text, named) => ({ lead: named ? text : `<span class="step-was">${text}</span> `, named, verdict, verdictHtml });
+      if (!at) return say('Start:', false); if (blindMode) return say(`Step ${at + 1}:`, false);
+      const now = trialMaterials(key), was = trialMaterials(chain[at - 1]); if (!now.length || !was.length) return say(`Step ${at + 1}:`, false);
+      const added = now.filter(id => !was.includes(id)), gone = was.filter(id => !now.includes(id)), names = shortMaterialNames([...new Set([...now, ...was])]), titles = `${trialName(key)} ${trialName(chain[at - 1])}`.toLowerCase();
+      const shortOf = id => { const n = names.get(id), first = String(n || '').split(' ')[0]; return !n ? 'a removed material' : first.length > 3 && titles.includes(first.toLowerCase()) && [...names.values()].filter(x => x.split(' ')[0] === first).length === 1 ? first : n; }; // the way you call it in the trial’s name
+      if (added.length === now.length) return say('New start:', false); if (!added.length && !gone.length) return say('Same materials:', false);
+      const list = ids => escapeHtml(ids.slice(0, 3).map(shortOf).join(', ')) + (ids.length > 3 ? ` and ${ids.length - 3} more` : '');
+      return say([added.length && `+ ${list(added)}`, gone.length && `<span class="step-was">− ${list(gone)}</span>`].filter(Boolean).join(' '), true);
+    }
+    // Puts a trial above or below another one of its bubble
+    function placeInBubble(key, id, next, below) {
+      const b = accordIngredientMappings[BUBBLE_KEY + id], rest = bubbleTrials(id).filter(k => k !== key), at = rest.indexOf(next); if (!b) return;
+      rest.splice(at < 0 ? rest.length : at + (below ? 1 : 0), 0, key); accordIngredientMappings[BUBBLE_KEY + id] = { ...b, order: rest.map(trialId).join(' ') };
+    }
+    function moveInBubble(key, by) {
+      const id = bubbleOf(key), chain = bubbleTrials(id), next = chain[chain.indexOf(key) + by]; if (next) changeBubbles(() => placeInBubble(key, id, next, by > 0), `Moved ${trialName(key)} ${by > 0 ? 'down' : 'up'}`);
+    }
+    function toggleBubble(id) {
+      if (formulaListSearch.trim() || formulaListFilter !== 'all') return;
+      if (!foldedBubbles.delete(id)) foldedBubbles.add(id); rememberFoldedBubbles(); renderFormulaList();
+    }
+    // Changes bubbles, saves, and offers Undo for exactly what changed
+    function changeBubbles(change, said) {
+      const was = { ...accordIngredientMappings }; change();
+      const now = { ...accordIngredientMappings }, moved = [...new Set([...Object.keys(was), ...Object.keys(now)])].filter(k => stableJson(was[k]) !== stableJson(now[k])); if (!moved.length) return;
+      saveAccordIngredientMappings('bubbles'); renderFormulaList();
+      showToast(said, 'info', { label: 'Undo', run: () => {
+        finishInlineRename(false);
+        moved.forEach(k => { const gone = now[k] === undefined; if (gone ? accordIngredientMappings[k] !== undefined : k.startsWith(IN_BUBBLE_KEY) && accordIngredientMappings[k] !== now[k]) return; if (was[k] === undefined) delete accordIngredientMappings[k]; else accordIngredientMappings[k] = was[k]; });
+        saveAccordIngredientMappings('bubbles'); renderFormulaList();
+      } });
+    }
+    // The last trial to leave takes the empty bubble with it
+    function putInBubble(key, id) {
+      const from = bubbleOf(key), slot = IN_BUBBLE_KEY + trialId(key); if (id) accordIngredientMappings[slot] = id; else delete accordIngredientMappings[slot];
+      if (from && from !== id && !bubbleTrials(from).length) { delete accordIngredientMappings[BUBBLE_KEY + from]; Object.keys(accordIngredientMappings).forEach(k => { if (k.startsWith(IN_BUBBLE_KEY) && accordIngredientMappings[k] === from) delete accordIngredientMappings[k]; }); }
+    }
+    // The materials that both trials share, such as "Bergamot + Lavender"
+    function suggestBubbleName(a, b) {
+      const held = k => new Set(accordMembers(k).flatMap(f => isVersionMasked(f) ? [] : f.lines.map(l => l.materialId))), other = held(b), ids = [...held(a)].filter(id => other.has(id) && !isMaterialMasked(materials.find(m => m.id === id)));
+      return ids.length && ids.length < 4 ? [...shortMaterialNames(ids).values()].join(' + ') : 'New bubble';
+    }
+    function makeBubble(key, withKey) {
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name = suggestBubbleName(withKey, key);
+      changeBubbles(() => { accordIngredientMappings[BUBBLE_KEY + id] = { name }; putInBubble(withKey, id); putInBubble(key, id); }, 'Made a bubble. Type a name for it');
+      startInlineRename(`bubgr:${id}`); document.querySelector(`#formula-list [data-bubble-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest' });
+    }
+    function trialName(key) { return accordMembers(key)[0]?.groupName || 'Trial'; }
+    function joinBubble(key, id, next = '', below = true) {
+      const same = bubbleOf(key) === id, chain = bubbleTrials(id); if (same && (!next || chain[chain.indexOf(key) + (below ? -1 : 1)] === next)) return;
+      changeBubbles(() => { putInBubble(key, id); if (next) placeInBubble(key, id, next, below); }, same ? `Moved ${trialName(key)}` : `${trialName(key)} is now in ${bubbleName(id)}`);
+    }
+    function leaveBubble(key) { const id = bubbleOf(key); if (id) changeBubbles(() => putInBubble(key, ''), `Took ${trialName(key)} out of ${bubbleName(id)}`); }
+    function ungroupBubble(id) { changeBubbles(() => bubbleTrials(id).forEach(k => putInBubble(k, '')), `Ungrouped ${bubbleName(id)}. Its trials are all still here`); }
+    // For the right-click menu, and phones, where there is nothing to drag: every bubble first, then every loose trial
+    function bubbleChoices(key) {
+      const keys = [...new Set(formulas.map(accordKey))], mine = bubbleOf(key);
+      return [...[...new Set(keys.map(bubbleOf))].filter(id => id && id !== mine).map(id => [`${bubbleName(id)} (bubble)`, () => joinBubble(key, id)]), ...keys.filter(k => k !== key && !bubbleOf(k)).map(k => [trialName(k), () => makeBubble(key, k)])];
+    }
+    function clearBubbleDrop() { document.querySelectorAll('.bubble-drop, .formula-group-card.st-dragging, .step.drop-above, .step.drop-below').forEach(e => e.classList.remove('bubble-drop', 'st-dragging', 'drop-above', 'drop-below')); document.getElementById('bubble-out').classList.remove('is-over'); }
+    function markBubbleDrop() {
+      clearBubbleDrop(); stDrag.drop = null; const { key, x, y } = stDrag, mine = bubbleOf(key), list = document.getElementById('formula-list'), out = document.getElementById('bubble-out');
+      const header = [...list.querySelectorAll('.formula-group-hdr')].find(h => h.dataset.groupKey === key); header?.parentElement.classList.add('st-dragging'); if (stDrag.save) return;
+      if (mine && isInside(out, x, y)) { out.classList.add('is-over'); stDrag.drop = { out: true }; stDrag.ghost.textContent = `Take out of ${bubbleName(mine)}`; return; }
+      if (!isInside(list, x, y)) return;
+      const bubble = [...list.querySelectorAll('.bubble')].find(b => isInside(b, x, y));
+      if (bubble) { const id = bubble.dataset.bubbleId; 
+        // Inside its own bubble, a line shows where the trial will land. A new one finds its place by age.
+        const steps = [...bubble.querySelectorAll('.step')], keyOf = el => el.querySelector('.formula-group-hdr').dataset.groupKey, inSteps = id === mine && steps.length && y > steps[0].getBoundingClientRect().top; if (id === mine && !inSteps) return;
+        let step = null, below = false; if (inSteps) { step = steps.find(el => { const b = el.getBoundingClientRect(); return y < b.top + b.height / 2; }); if (!step) { step = steps[steps.length - 1]; below = true; } }
+        if (id !== mine) bubble.classList.add('bubble-drop'); if (step && keyOf(step) !== key) step.classList.add(below ? 'drop-below' : 'drop-above');
+        stDrag.drop = { bubble: id, next: step ? keyOf(step) : '', below }; stDrag.ghost.textContent = id === mine ? trialName(key) : `Add to ${bubbleName(id)}`; return; }
+      const card = [...list.querySelectorAll(':scope > .formula-group-card')].find(c => isInside(c, x, y));
+      if (!card) { if (mine) { stDrag.drop = { out: true }; stDrag.ghost.textContent = `Take out of ${bubbleName(mine)}`; } return; }
+      const other = card.querySelector('.formula-group-hdr').dataset.groupKey; if (other === key) return;
+      card.classList.add('bubble-drop'); stDrag.drop = { trial: other }; stDrag.ghost.textContent = `Make a bubble with ${trialName(other)}`;
+    }
+    function dropOnBubble(key, drop) { if (drop.out) leaveBubble(key); else if (drop.bubble) { if (drop.next !== key) joinBubble(key, drop.bubble, drop.next, drop.below); } else makeBubble(key, drop.trial); }
     let stDrag = null, stDragSuppressClick = false;
     function endSubTrialDrag() {
       if (!stDrag) return;
       const st = stDrag; stDrag = null;
       document.body.classList.remove('ws-is-dragging', 'trial-dragging'); document.querySelectorAll('.accord-drop').forEach(e => e.classList.remove('accord-drop')); st.ghost?.remove(); cancelAnimationFrame(st.scrollRaf);
-      document.querySelectorAll('.formula-child-row').forEach(r => r.classList.remove('st-dragging', 'st-drop-above', 'st-drop-below'));
+      document.querySelectorAll('.formula-child-row').forEach(r => r.classList.remove('st-dragging', 'st-drop-above', 'st-drop-below')); clearBubbleDrop(); document.body.classList.remove('bubble-leaving');
       window.removeEventListener('pointermove', onSubTrialPointerMove); window.removeEventListener('pointerup', onSubTrialPointerUp); window.removeEventListener('pointercancel', endSubTrialDrag); window.removeEventListener('keydown', onSubTrialDragKey, true);
     }
     function onSubTrialPointerDown(e) {
@@ -6700,7 +6817,7 @@
       if (stDrag || (e.pointerType === 'mouse' && e.button !== 0)) return;
       const row = e.target.closest('.formula-child-row[data-trial-id], .formula-group-hdr[data-group-key]'); if (!row || e.target.closest('button, input')) return;
       if (e.pointerType !== 'mouse' && !e.target.closest('.st-drag-grip')) return;
-      stDrag = { pointerId: e.pointerId, id: row.dataset.trialId || subTrialToSave(row.dataset.groupKey), group: Boolean(row.dataset.groupKey), save: false, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, started: false, ghost: null, targetId: null, pos: null, scrollRaf: 0 };
+      stDrag = { pointerId: e.pointerId, id: row.dataset.trialId || subTrialToSave(row.dataset.groupKey), group: Boolean(row.dataset.groupKey), key: row.dataset.groupKey || '', drop: null, save: false, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, started: false, ghost: null, targetId: null, pos: null, scrollRaf: 0 };
       window.addEventListener('pointermove', onSubTrialPointerMove); window.addEventListener('pointerup', onSubTrialPointerUp); window.addEventListener('pointercancel', endSubTrialDrag); window.addEventListener('keydown', onSubTrialDragKey, true);
     }
     function getSubTrialDragRow() { return stDrag ? document.querySelector(`#formula-list .formula-child-row[data-trial-id="${CSS.escape(stDrag.id)}"]`) : null; }
@@ -6713,7 +6830,7 @@
       stDrag.ghost.textContent = stDrag.save ? `Save ${f?.groupName} as an accord` : name || '';
     }
     function updateSubTrialDropTarget() {
-      markAccordDrop(); const row = getSubTrialDragRow(); stDrag.targetId = null; if (stDrag.group || !row) return;
+      markAccordDrop(); if (stDrag.group) return markBubbleDrop(); const row = getSubTrialDragRow(); stDrag.targetId = null; if (!row) return;
       const rows = [...row.parentElement.querySelectorAll('.formula-child-row[data-trial-id]')];
       rows.forEach(r => r.classList.remove('st-drop-above', 'st-drop-below')); row.classList.add('st-dragging');
       if (stDrag.save || !isInside(document.getElementById('trials-dock'), stDrag.x, stDrag.y, 40)) return;
@@ -6724,7 +6841,7 @@
     }
     function autoScrollSubTrialDrag() {
       if (!stDrag) return; stDrag.scrollRaf = requestAnimationFrame(autoScrollSubTrialDrag);
-      if (stDrag.group || !isInside(document.getElementById('trials-dock'), stDrag.x, stDrag.y, 40)) return;
+      if (!isInside(document.getElementById('trials-dock'), stDrag.x, stDrag.y, 40)) return;
       const list = document.getElementById('formula-list'), b = list.getBoundingClientRect(), top = Math.max(b.top, 0), bottom = Math.min(b.bottom, window.innerHeight);
       const step = stDrag.y < top + 32 ? -8 : (stDrag.y > bottom - 32 ? 8 : 0);
       if (step) { const was = list.scrollTop; list.scrollTop += step; if (list.scrollTop === was && (stDrag.y < 32 || stDrag.y > window.innerHeight - 32)) window.scrollBy(0, step); updateSubTrialDropTarget(); }
@@ -6735,7 +6852,7 @@
       if (!stDrag.started) {
         if (Math.abs(e.clientY - stDrag.startY) < 5 && Math.abs(e.clientX - stDrag.startX) < 5) return;
         const f = formulas.find(x => x.id === stDrag.id); if (!f) return endSubTrialDrag();
-        stDrag.started = true; document.body.classList.add('ws-is-dragging', 'trial-dragging');
+        stDrag.started = true; document.body.classList.add('ws-is-dragging', 'trial-dragging'); document.body.classList.toggle('bubble-leaving', Boolean(stDrag.group && bubbleOf(stDrag.key)));
         const ghost = document.createElement('div'); ghost.className = 'ws-drag-ghost';
         document.body.appendChild(ghost); stDrag.ghost = ghost; stDrag.scrollRaf = requestAnimationFrame(autoScrollSubTrialDrag);
       }
@@ -6744,8 +6861,8 @@
     }
     function onSubTrialPointerUp(e) {
       if (!stDrag || e.pointerId !== stDrag.pointerId) return;
-      const { started, id, targetId, pos, save } = stDrag; endSubTrialDrag();
-      if (started) { stDragSuppressClick = true; if (save) saveTrialAsAccord(id); else if (targetId) reorderSubTrial(id, targetId, pos); }
+      const { started, id, targetId, pos, save, key, drop } = stDrag; endSubTrialDrag();
+      if (started) { stDragSuppressClick = true; if (save) saveTrialAsAccord(id); else if (drop) dropOnBubble(key, drop); else if (targetId) reorderSubTrial(id, targetId, pos); }
     }
     function onSubTrialDragKey(e) { if (stDrag && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (stDrag.started) stDragSuppressClick = true; endSubTrialDrag(); } }
     function initSubTrialDrag() {
@@ -7243,17 +7360,17 @@
 
       if (expandBtn) {
         expandBtn.classList.toggle('hidden', groupOrder.length < 2);
-        expandBtn.textContent = groupOrder.some(g => collapsedFormulaGroups.has(g.key)) ? 'Expand all' : 'Collapse all';
+        expandBtn.textContent = groupOrder.some(g => collapsedFormulaGroups.has(g.key) || foldedBubbles.has(bubbleOf(g.key))) ? 'Expand all' : 'Collapse all';
       }
 
-      el.innerHTML = groupOrder.map(grp => {
+      const cardHtml = (grp, step = null) => {
         const hasSelected = grp.items.some(f => f.id === selectedFormulaId), isCollapsed = collapsedFormulaGroups.has(grp.key);
         const totalDils = grp.items.reduce((s, f) => s + (f.dilutions || []).length, 0);
         const dots = grp.items.map(getFormulaIfraDotColor);
         const grpDot = dots.includes('var(--danger)') ? 'var(--danger)' : (dots.includes('var(--warn)') ? 'var(--warn)' : (dots.includes('var(--slateink)') ? 'var(--slateink)' : 'var(--botanical)'));
         const stages = [...new Set(grp.items.map(f => String(f.stage || 'Study').replace('Ratio Trial (A/B)', 'Ratio').replace('Accord Study', 'Study').replace('Finished Trial', 'Finished').replace('Subtractive Edit', 'Cuts')))];
         const safeKey = escapeHtml(grp.key).replace(/'/g, "\\'");
-        const all = accordMembers(grp.key);
+        const all = accordMembers(grp.key), nameHtml = `<span data-rename="group:${escapeHtml(grp.key)}" title="Double-click to rename · right-click to delete">${escapeHtml(grp.label)}</span>`;
 
         const childrenHtml = isCollapsed ? '' : `<div class="formula-group-children">${grp.items.map(f => {
           const sel = f.id === selectedFormulaId, totG = (f.lines || []).reduce((s, l) => s + (parseFloat(l.grams) || 0), 0), nDils = (f.dilutions || []).length;
@@ -7276,19 +7393,26 @@
             <div class="formula-group-hdr-left">
               <span class="formula-group-caret">${isCollapsed ? '▸' : '▾'}</span>
               <div style="min-width:0; flex:1;">
-                <div class="formula-group-title"><span data-rename="group:${escapeHtml(grp.key)}" title="Double-click to rename · right-click to delete">${escapeHtml(grp.label)}</span></div>
-                <div class="formula-group-meta">
+                <div class="formula-group-title">${step ? step.lead : ''}${step?.named ? '' : nameHtml}</div>
+                <div class="formula-group-meta">${step?.named ? `<span class="step-name">${nameHtml}</span>` : ''}
                   <span style="width:7px; height:7px; border-radius:50%; background:${grpDot}; display:inline-block;"></span>
-                  <span>${grp.items.length} sub trial${grp.items.length === 1 ? '' : 's'}</span>
+                  <span>${step && grp.items.length < all.length ? `${grp.items.length} of ` : ''}${step ? all.length : grp.items.length} sub trial${(step ? all.length : grp.items.length) === 1 ? '' : 's'}</span>
                   <span>·</span>
                   <span>${escapeHtml(stages.join('/'))}</span>
                   ${totalDils ? `<span class="formula-dil-pill">${totalDils} dil${totalDils === 1 ? '' : 's'}</span>` : ''}
-                </div>
+                </div>${step ? step.verdictHtml : ''}
               </div>
             </div>
           </div>
           ${childrenHtml}
         </div>`;
+      };
+      // A bubble sits where its first trial is. While you search or filter it opens by itself, so nothing found stays hidden.
+      const drawn = new Set(), narrowed = Boolean(q) || formulaListFilter !== 'all';
+      el.innerHTML = groupOrder.map(grp => {
+        const id = bubbleOf(grp.key); if (!id) return cardHtml(grp); if (drawn.has(id)) return ''; drawn.add(id);
+        const chain = bubbleTrials(id), inside = chain.map(k => groupOrder.find(g => g.key === k)).filter(Boolean), all = chain.length, folded = foldedBubbles.has(id) && !narrowed;
+        return `<div class="bubble" data-bubble-id="${escapeHtml(id)}"><div class="bubble-hdr" data-bubble="${escapeHtml(id)}" onclick="toggleBubble(this.dataset.bubble)"><span class="formula-group-caret">${folded ? '▸' : '▾'}</span><span class="bubble-name" data-rename="bubgr:${escapeHtml(id)}" title="Double-click to rename · right-click for more">${escapeHtml(bubbleName(id))}</span><span class="bubble-count">${inside.length < all ? `${inside.length} of ` : ''}${all} trial${all === 1 ? '' : 's'}</span></div>${folded ? '' : `<div class="bubble-trials">${inside.map(g => { const step = stepOf(chain, chain.indexOf(g.key)); return `<div class="step"><span class="step-dot ${step.verdict}" title="${step.verdict ? `Verdict: ${step.verdict}` : 'No verdict yet'}"></span>${cardHtml(g, step)}</div>`; }).join('')}</div>`}</div>`;
       }).join('');
     }
 
@@ -7928,7 +8052,7 @@
       materials = newMats; wheelUndo = null;
       if (newFormulas) { const codes = new Map(vialsOf(formulas).map(m => [m.id, m.vial])); rememberLastVial(formulas); formulas = organizeVersions(newFormulas); vialsOf(formulas).forEach(m => { if (!m.vial && codes.get(m.id)) m.vial = codes.get(m.id); }); numberVials(formulas); selectedFormulaId = formulas[0]?.id || null; trackRecipes(false); saveFormulas(false); }
       if (newAccords) { const nums = new Map(accordLibrary.map(a => [a.id, a.num])); accordLibrary = newAccords.map(a => a.num || !nums.get(a.id) ? a : { ...a, num: nums.get(a.id) }); saveAccordLibrary(); }
-      if (imp?.accordIngredientMappings && typeof imp.accordIngredientMappings === 'object') { accordIngredientMappings = { ...imp.accordIngredientMappings, ...Object.fromEntries(Object.entries(accordIngredientMappings).filter(([k]) => k.startsWith(NOTE_KEY))) }; saveAccordIngredientMappings(); if (inNotebook()) renderNotebook(); }
+      if (imp?.accordIngredientMappings && typeof imp.accordIngredientMappings === 'object') { const own = Object.entries(accordIngredientMappings).filter(([k]) => isOwnKey(k)); accordIngredientMappings = { ...Object.fromEntries(own), ...imp.accordIngredientMappings, ...Object.fromEntries(own.filter(([k]) => k.startsWith(NOTE_KEY))) }; saveAccordIngredientMappings(); if (inNotebook()) renderNotebook(); }
       mergeDataValuesIntoLists(); applyCustomListsToSelects(); selectedId = materials[0]?.id || null;
       saveData(); populateCompareSelect(); populateFormulaMaterialSelect(); renderFilteredViews(); renderDetailEditor(); renderFormulaBench();
       if (organMode === 'accords') renderAccordLibrary(); showToast(`Imported ${materials.length} materials`);
